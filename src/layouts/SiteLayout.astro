@@ -27,8 +27,38 @@ const { locale, title, description, showChrome = true } = Astro.props;
 				<header class="site-header">
 					<a class="wordmark" href={`/${locale}/`}>howtobe</a>
 					<nav class="main-nav" aria-label={locale === 'be' ? 'Галоўнае меню' : locale === 'ru' ? 'Главное меню' : 'Main menu'}>
-						<a href={`/${locale}/theory/`}>{messages[locale].navigation.theory}</a>
-						<a href={`/${locale}/practice/`}>{messages[locale].navigation.practice}</a>
+						{locale === 'be' ? (
+							<>
+								<details class="nav-group">
+									<summary>{messages[locale].navigation.theory}</summary>
+									<div class="nav-submenu">
+										<a href="/be/theory/">Пра тэорыю</a>
+										<a href="/be/approach/">Мой падыход</a>
+										<a href="/be/first-step/">Першы крок</a>
+										<a href="/be/motivation/">Матывацыя</a>
+										<a href="/be/locate/">Дзе я зараз?</a>
+										<a href="/be/journey/">Шлях</a>
+										<a href="/be/theory/mind/">Розум</a>
+										<a href="/be/theory/spirit/">Духоўнасць і дух</a>
+										<a href="/be/glossary/">Гласарый</a>
+									</div>
+								</details>
+								<details class="nav-group">
+									<summary>{messages[locale].navigation.practice}</summary>
+									<div class="nav-submenu">
+										<a href="/be/practice/">Пра практыку</a>
+										<a href="/be/first-step/">Першы крок</a>
+										<a href="/be/breathing/">Дыханне</a>
+										<a href="/be/awareness/">Прысутнасць</a>
+									</div>
+								</details>
+							</>
+						) : (
+							<>
+								<a href={`/${locale}/theory/`}>{messages[locale].navigation.theory}</a>
+								<a href={`/${locale}/practice/`}>{messages[locale].navigation.practice}</a>
+							</>
+						)}
 						<a href={`/${locale}/cook/`}>{messages[locale].navigation.cook}</a>
 						<a href={`/${locale}/faq/`}>{messages[locale].navigation.faq}</a>
 					</nav>
@@ -130,6 +160,58 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
 	}
 
+	.nav-group {
+		position: relative;
+	}
+
+	.nav-group summary {
+		cursor: pointer;
+		list-style: none;
+		text-underline-offset: 0.3em;
+	}
+
+	.nav-group summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.nav-group summary::after {
+		margin-left: 0.3em;
+		color: var(--accent);
+		content: '+';
+	}
+
+	.nav-group[open] summary::after {
+		content: '−';
+	}
+
+	.nav-submenu {
+		position: absolute;
+		z-index: 2;
+		top: calc(100% + 0.75rem);
+		left: -0.75rem;
+		display: grid;
+		gap: 0.15rem;
+		width: max-content;
+		min-width: 10rem;
+		max-width: min(21rem, 85vw);
+		padding: 0.45rem;
+		border: 1px solid rgb(116 107 92 / 20%);
+		border-radius: 0.4rem;
+		background: var(--sand-light);
+		box-shadow: 0 0.75rem 2rem rgb(63 52 35 / 12%);
+	}
+
+	.nav-submenu a {
+		padding: 0.45rem 0.55rem;
+		border-radius: 0.2rem;
+		white-space: nowrap;
+	}
+
+	.nav-submenu a:hover {
+		background: rgb(139 108 66 / 10%);
+		text-decoration: none;
+	}
+
 	.wordmark {
 		font-family: Georgia, 'Times New Roman', serif;
 		font-size: 1.35rem;
@@ -176,6 +258,11 @@ const { locale, title, description, showChrome = true } = Astro.props;
 			max-width: 65%;
 			gap: 0.55rem 0.8rem;
 			font-size: 0.68rem;
+		}
+
+		.nav-submenu {
+			right: 0;
+			left: auto;
 		}
 
 		.site-footer {

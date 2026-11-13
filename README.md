@@ -27,7 +27,7 @@ Astro запусціць лакальны сервер, звычайна на <h
 - `src/pages/` і шлях Markdown-файлаў вызначаюць URL-адрасы сайта.
 - `package.json` — назва праекта, залежнасці і каманды `dev`, `build`, `preview`.
 
-Каб змяніць тэкст, адкрый адпаведны Markdown-файл у `src/content/pages/<мова>/`. Напрыклад, галоўная старонка — `src/content/pages/be/home.md`, а практыка — `src/content/pages/be/practice.md`. У пачатку файла ёсць метаданыя `title` і `description`; ніжэй ідзе тэкст Markdown. Старонка відэа таксама мае асобны файл тэксту `awareness.md`. Ствары файлы з тым самым шляхам у `ru/` і `en/`, каб дадаць пераклады. Новая тэма ў `theory/` аўтаматычна атрымае асобны URL; спасылку на яе трэба дадаць у `theory.md`.
+Каб змяніць тэкст, адкрый адпаведны Markdown-файл у `src/content/pages/<мова>/`. Напрыклад, галоўная старонка — `src/content/pages/be/home.md`, а практыка — `src/content/pages/be/practice.md`. У пачатку файла ёсць метаданыя `title` і `description`; ніжэй ідзе тэкст Markdown. Старонка відэа таксама мае асобны файл тэксту `awareness.md`. Новыя тэксты зараз дадаюцца толькі ў `be/`; пераклады можна будзе дадаць пазней у `ru/` і `en/`. Новая старонка ў `theory/` аўтаматычна атрымае URL; дадай на яе спасылку ў `theory.md` і ў беларускі спіс навігацыі ў `src/layouts/SiteLayout.astro`.
 
 Загатоўка новай старонкі, напрыклад `src/content/pages/be/theory/my-topic.md`:
 
@@ -41,7 +41,7 @@ description: Кароткае апісанне старонкі.
 Тэкст старонкі ў Markdown.
 ```
 
-Для перакладу ствары такі ж файл у `ru/` і `en/` і змяні `lang`, назву, апісанне і тэкст. URL утвараецца з моўнай тэчкі і шляху файла: гэты прыклад будзе даступны як `/be/theory/my-topic/`.
+Для будучага перакладу ствары такі ж файл у `ru/` і `en/` і змяні `lang`, назву, апісанне і тэкст. URL утвараецца з моўнай тэчкі і шляху файла: гэты прыклад будзе даступны як `/be/theory/my-topic/`. Няскончаныя аўтарскія нататкі можна часова пакідаць у HTML-каментарыях `<!-- ... -->`: яны застануцца ў Markdown, але не будуць паказвацца на сайце.
 
 Галоўнае меню і яго назвы для кожнай мовы знаходзяцца ў `src/layouts/SiteLayout.astro` і `src/i18n/ui.ts`. Старонкі «Тэорыя» і «Практыка» ўтрымліваюць спісы спасылак у сваіх Markdown-файлах. Фота для старонкі «Повар» можна пакласці ў `public/images/` і ўставіць у Markdown як `![Апісанне фота](/images/cook.jpg)`. На старонцы «Повар» ёсць `mailto:`-спасылка: яна адкрывае паштовую праграму наведвальніка і не адпраўляе паведамленне без яго пацвярджэння.
 
@@ -72,7 +72,7 @@ npm run preview
 
 ### Падключэнне `demo_be.mp4`
 
-Чаканы ключ у прыватным bucket: `awareness/demo_be.mp4`. Ні bucket, ні яго аб'екты не павінны мець публічны URL. Доступ да файла дае асобны Cloudflare Worker з R2 binding; сайт выкарыстоўвае URL Worker-а праз `PUBLIC_VIDEO_BASE_URL` у лакальным `.env.local` або праз GitHub Actions variable `VIDEO_WORKER_BASE_URL` у рэпазіторыі `jathpr.github.io`.
+Відэа захоўваюцца ў прыватным bucket `howtobe-media`: старое — `awareness/demo_be.mp4`, беларуская практыка прысутнасці — `awareness/awareness.mp4`. Ні bucket, ні яго аб'екты не павінны мець публічны URL. Доступ да гэтых двух файлаў дае асобны Cloudflare Worker з R2 binding; сайт выкарыстоўвае URL Worker-а праз `PUBLIC_VIDEO_BASE_URL` у лакальным `.env.local` або праз GitHub Actions variable `VIDEO_WORKER_BASE_URL` у рэпазіторыі `jathpr.github.io`.
 
 Для лакальнага запуску ствары файл `.env.local` у корані праекта:
 
@@ -83,6 +83,30 @@ PUBLIC_VIDEO_BASE_URL=https://howtobe-video.jathpr.workers.dev
 Пасля змены `.env.local` перазапусці `npm run dev`. Файл выключаны з Git; перадаецца толькі публічная базавая URL Worker-а.
 
 Worker знаходзіцца ў `cloudflare/video-worker/`; яго можна разгарнуць камандай `npx wrangler deploy --config cloudflare/video-worker/wrangler.jsonc`. Worker дазваляе чытаць толькі зададзенае відэа і падтрымлівае `Range`-запыты, патрэбныя для перамоткі. Пакінь Worker на Workers Free: 100 000 запытаў за дзень, пасля чаго Cloudflare вяртае блакіроўку да наступнага дня. Прыватны bucket не дазваляе абыйсці гэта абмежаванне прамым URL.
+
+#### Як дадаць відэа самастойна
+
+1. Адкрый Cloudflare Dashboard → **R2** → bucket `howtobe-media`. Пакінь bucket прыватным і не ўключай `r2.dev` public access.
+2. Загрузі файл у адпаведны шлях, напрыклад `awareness/new-video.mp4`. У Dashboard гэта можна зрабіць кнопкай загрузкі; шлях задаецца імем аб'екта.
+3. Дадай дакладны ключ аб'екта ў спіс `VIDEO_KEYS` у `cloudflare/video-worker/src/index.js`.
+4. Разгарні Worker з кораня рэпазіторыя:
+
+   ```sh
+   npx wrangler deploy --config cloudflare/video-worker/wrangler.jsonc
+   ```
+
+5. Абнаві `videoKey` для патрэбнай мовы ў `src/pages/[lang]/awareness.astro`, затым правер лакальна і зрабі зборку сайта.
+
+Для загрузкі з тэрмінала можна выкарыстаць Wrangler (замяні шлях да файла і ключ):
+
+```sh
+npx wrangler r2 object put howtobe-media/awareness/new-video.mp4 \
+  --file "/absolute/path/to/video.mp4" \
+  --content-type video/mp4 \
+  --remote
+```
+
+`--remote` важны: без яго Wrangler можа запісаць файл толькі ў лакальнае сховішча для распрацоўкі. Вялікі файл можа загружацца доўга; калі Cloudflare адказвае `429 Too Many Requests`, пачакай перад паўторнай спробай або загрузі яго праз Dashboard. Пасля загрузкі правер, што Worker аддае `200` для `HEAD` і `206` для запыту з `Range`.
 
 R2 — не hard cap па кошце: падпіска каштуе $0 у межах квоты, але Cloudflare спаганяе плату за выкарыстанне звыш яе. Захоўвай сумарна менш за 10 GB у Standard storage. Бясплатныя 10 GB-месяцаў — гэта сярэдні аб'ём захоўвання за месяц; цяперашні файл займае каля 0,035 GB. Перадача з R2 не мае платы за bandwidth. Не пераключай Worker на платны план, калі патрэбная блакіроўка пасля бясплатнага ліміту.
 

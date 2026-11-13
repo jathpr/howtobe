@@ -1,8 +1,12 @@
-const VIDEO_KEY = 'awareness/demo_be.mp4';
-const VIDEO_PATH = `/${VIDEO_KEY}`;
+const VIDEO_KEYS = new Set([
+	'awareness/demo_be.mp4',
+	'awareness/awareness.mp4',
+]);
 const ALLOWED_ORIGINS = new Set([
 	'https://jathpr.github.io',
 	'http://localhost:4321',
+	'http://localhost:4337',
+	'http://127.0.0.1:4337',
 ]);
 
 function corsHeaders(origin) {
@@ -29,10 +33,11 @@ function errorResponse(message, status, headers) {
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
+		const videoKey = url.pathname.slice(1);
 		const origin = request.headers.get('Origin') ?? '';
 		const headers = corsHeaders(origin);
 
-		if (url.pathname !== VIDEO_PATH) {
+		if (!VIDEO_KEYS.has(videoKey)) {
 			return errorResponse('Not found', 404, headers);
 		}
 
@@ -47,9 +52,9 @@ export default {
 
 		const object =
 			request.method === 'HEAD'
-				? await env.MEDIA.head(VIDEO_KEY)
+				? await env.MEDIA.head(videoKey)
 				: await env.MEDIA.get(
-						VIDEO_KEY,
+						videoKey,
 						request.headers.has('Range') ? { range: request.headers } : undefined,
 					);
 

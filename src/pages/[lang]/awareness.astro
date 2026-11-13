@@ -22,7 +22,8 @@ if (!contentPage) {
 }
 const { Content } = await render(contentPage);
 const mediaBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
-const videoUrl = mediaBaseUrl ? `${mediaBaseUrl}/awareness/demo_be.mp4` : undefined;
+const videoKey = locale === 'be' ? 'awareness/awareness.mp4' : 'awareness/demo_be.mp4';
+const videoUrl = mediaBaseUrl ? `${mediaBaseUrl}/${videoKey}` : undefined;
 ---
 
 <SiteLayout

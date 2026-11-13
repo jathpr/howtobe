@@ -21,12 +21,14 @@ function createObject({ body = 'video-data', size = 10, range } = {}) {
 
 test('streams only the configured video path', async () => {
 	let getCalls = 0;
+	let receivedKey;
 	const response = await worker.fetch(
 		new Request('https://video.example/other.mp4'),
 		{
 			MEDIA: {
-				async get() {
+				async get(key) {
 					getCalls += 1;
+					receivedKey = key;
 					return createObject();
 				},
 			},
@@ -35,6 +37,28 @@ test('streams only the configured video path', async () => {
 
 	assert.equal(response.status, 404);
 	assert.equal(getCalls, 0);
+	assert.equal(receivedKey, undefined);
+});
+
+test('streams the awareness video from its configured R2 key', async () => {
+	let receivedKey;
+	const response = await worker.fetch(
+		new Request('https://video.example/awareness/awareness.mp4', {
+			headers: { Origin: 'http://127.0.0.1:4337' },
+		}),
+		{
+			MEDIA: {
+				async get(key) {
+					receivedKey = key;
+					return createObject();
+				},
+			},
+		},
+	);
+
+	assert.equal(response.status, 200);
+	assert.equal(receivedKey, 'awareness/awareness.mp4');
+	assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'http://127.0.0.1:4337');
 });
 
 test('passes byte ranges to R2 and returns a partial response', async () => {
