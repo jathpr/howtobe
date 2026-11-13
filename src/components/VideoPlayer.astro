@@ -1,0 +1,44 @@
+---
+interface Props {
+	src?: string;
+	unavailableText: string;
+}
+
+const { src, unavailableText } = Astro.props;
+---
+
+<div class="video-frame" data-video-player>
+	{src ? (
+		<video controls preload="metadata" playsinline>
+			<source src={src} type="video/mp4" />
+		</video>
+	) : (
+		<p class="notice">{unavailableText}</p>
+	)}
+</div>
+
+<style>
+	.video-frame {
+		overflow: hidden;
+		padding: clamp(0.35rem, 1vw, 0.7rem);
+		border: 1px solid rgb(116 107 92 / 20%);
+		border-radius: 0.5rem;
+		background: rgb(243 237 223 / 76%);
+		box-shadow: 0 1.25rem 3.5rem rgb(63 52 35 / 10%);
+	}
+
+	video {
+		display: block;
+		width: 100%;
+		max-height: 75vh;
+		border-radius: 0.2rem;
+		background: #161616;
+	}
+
+	.notice {
+		margin: 0;
+		color: var(--muted);
+		font-size: 1.1rem;
+		line-height: 1.6;
+	}
+</style>

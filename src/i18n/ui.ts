@@ -18,11 +18,14 @@ export const messages: Record<
 		awarenessLink: string;
 		videoUnavailable: string;
 		backHome: string;
+		toggleTheme: string;
+		startBoat: string;
+		stopBoat: string;
+		resumeBoat: string;
 		navigation: {
 			theory: string;
 			practice: string;
-			cook: string;
-			faq: string;
+			about: string;
 		};
 	}
 > = {
@@ -34,11 +37,14 @@ export const messages: Record<
 		awarenessLink: 'Прысутнасць',
 		videoUnavailable: 'Відэа пакуль не падключана.',
 		backHome: 'На галоўную',
+		toggleTheme: 'Змяніць тэму сайта',
+		startBoat: 'Пачаць рух чоўна',
+		stopBoat: 'Спыніць рух чоўна',
+		resumeBoat: 'Працягнуць рух чоўна',
 		navigation: {
 			theory: 'Тэорыя',
 			practice: 'Практыка',
-			cook: 'Повар',
-			faq: 'Чаво?',
+			about: 'Пра мяне',
 		},
 	},
 	ru: {
@@ -49,11 +55,14 @@ export const messages: Record<
 		awarenessLink: 'Присутствие',
 		videoUnavailable: 'Видео пока не подключено.',
 		backHome: 'На главную',
+		toggleTheme: 'Сменить тему сайта',
+		startBoat: 'Запустить лодку',
+		stopBoat: 'Остановить лодку',
+		resumeBoat: 'Продолжить движение лодки',
 		navigation: {
 			theory: 'Теория',
 			practice: 'Практика',
-			cook: 'Повар',
-			faq: 'ЧаВо?',
+			about: 'Обо мне',
 		},
 	},
 	en: {
@@ -64,11 +73,14 @@ export const messages: Record<
 		awarenessLink: 'Awareness',
 		videoUnavailable: 'The video is not connected yet.',
 		backHome: 'Back to home',
+		toggleTheme: 'Toggle site theme',
+		startBoat: 'Start the boat',
+		stopBoat: 'Stop the boat',
+		resumeBoat: 'Resume the boat',
 		navigation: {
 			theory: 'Theory',
 			practice: 'Practice',
-			cook: 'Cook',
-			faq: 'FAQ',
+			about: 'About me',
 		},
 	},
 };

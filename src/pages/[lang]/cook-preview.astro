@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import AboutProfile from '../../components/AboutProfile.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+	return [{ params: { lang: 'be' } }];
+}
+
+const page = (await getCollection('pages')).find((entry) => entry.id === 'be/cook');
+if (!page) {
+	throw new Error('Missing Belarusian cook page content.');
+}
+const { Content } = await render(page);
+---
+
+<SiteLayout
+	locale="be"
+	title={`${page.data.title} — каляровая версія`}
+	description={page.data.description}
+	theme="sketch"
+>
+	<AboutProfile title={page.data.title} locale="be" variant="sketch">
+		<Content />
+	</AboutProfile>
+</SiteLayout>

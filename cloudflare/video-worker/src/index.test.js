@@ -19,11 +19,11 @@ function createObject({ body = 'video-data', size = 10, range } = {}) {
 	};
 }
 
-test('streams only the configured video path', async () => {
+test('rejects a misspelled video key', async () => {
 	let getCalls = 0;
 	let receivedKey;
 	const response = await worker.fetch(
-		new Request('https://video.example/other.mp4'),
+		new Request('https://video.example/awareness/awarness.mp4'),
 		{
 			MEDIA: {
 				async get(key) {
@@ -40,7 +40,7 @@ test('streams only the configured video path', async () => {
 	assert.equal(receivedKey, undefined);
 });
 
-test('streams the awareness video from its configured R2 key', async () => {
+test('serves awareness from its canonical path while the R2 copy is pending', async () => {
 	let receivedKey;
 	const response = await worker.fetch(
 		new Request('https://video.example/awareness/awareness.mp4', {
@@ -57,8 +57,26 @@ test('streams the awareness video from its configured R2 key', async () => {
 	);
 
 	assert.equal(response.status, 200);
-	assert.equal(receivedKey, 'awareness/awareness.mp4');
+	assert.equal(receivedKey, 'awareness/awarness.mp4');
 	assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'http://127.0.0.1:4337');
+});
+
+test('streams the breathing video from its configured R2 key', async () => {
+	let receivedKey;
+	const response = await worker.fetch(
+		new Request('https://video.example/awareness/breath.mp4'),
+		{
+			MEDIA: {
+				async get(key) {
+					receivedKey = key;
+					return createObject();
+				},
+			},
+		},
+	);
+
+	assert.equal(response.status, 200);
+	assert.equal(receivedKey, 'awareness/breath.mp4');
 });
 
 test('passes byte ranges to R2 and returns a partial response', async () => {

@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { locales, messages, type Locale } from '../../i18n/ui';
+import VideoPlayer from '../../components/VideoPlayer.astro';
 
 interface Props {
 	locale: Locale;
@@ -37,18 +38,15 @@ const videoUrl = mediaBaseUrl ? `${mediaBaseUrl}/${videoKey}` : undefined;
 		<div class="video-intro">
 			<Content />
 		</div>
-
-		{videoUrl ? (
-			<div class="video-frame">
-				<video controls preload="metadata" playsinline>
-					<source src={videoUrl} type="video/mp4" />
-				</video>
-			</div>
-		) : (
-			<p class="notice">{page.videoUnavailable}</p>
-		)}
+		<VideoPlayer src={videoUrl} unavailableText={page.videoUnavailable} />
 	</main>
 </SiteLayout>
+
+<script>
+	const slot = document.querySelector('[data-video-slot]');
+	const player = document.querySelector('[data-video-player]');
+	if (slot && player) slot.replaceWith(player);
+</script>
 
 <style>
 	.awareness-page {
@@ -78,30 +76,6 @@ const videoUrl = mediaBaseUrl ? `${mediaBaseUrl}/${videoKey}` : undefined;
 		line-height: 0.98;
 	}
 
-	.video-frame {
-		overflow: hidden;
-		padding: clamp(0.35rem, 1vw, 0.7rem);
-		border: 1px solid rgb(116 107 92 / 20%);
-		border-radius: 0.5rem;
-		background: rgb(243 237 223 / 76%);
-		box-shadow: 0 1.25rem 3.5rem rgb(63 52 35 / 10%);
-	}
-
-	video {
-		display: block;
-		width: 100%;
-		max-height: 75vh;
-		border-radius: 0.2rem;
-		background: #161616;
-	}
-
-	.notice {
-		margin: 0;
-		color: var(--muted);
-		font-size: 1.1rem;
-		line-height: 1.6;
-	}
-
 	.video-intro {
 		color: var(--muted);
 		font-size: clamp(1.05rem, 2vw, 1.25rem);
@@ -110,6 +84,10 @@ const videoUrl = mediaBaseUrl ? `${mediaBaseUrl}/${videoKey}` : undefined;
 
 	.video-intro :global(p) {
 		margin: 0;
+	}
+
+	.awareness-page :global([data-video-player]) {
+		width: min(100%, 56rem);
 	}
 
 	@media (max-width: 600px) {

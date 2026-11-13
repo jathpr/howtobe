@@ -1,6 +1,6 @@
 ---
 lang: en
-title: The cook
+title: About me
 description: About the author and personal experience.
 ---
 

@@ -1,6 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import AboutProfile from '../../components/AboutProfile.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import { messages } from '../../i18n/ui';
 
 interface Props {
 	entry: CollectionEntry<'pages'>;
@@ -22,20 +25,36 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const locale = entry.data.lang;
 const { Content } = await render(entry);
+const isAboutPage = entry.id === 'be/cook';
+const breathingVideoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
+const breathingVideoUrl =
+	entry.id === 'be/breathing' && breathingVideoBaseUrl
+		? `${breathingVideoBaseUrl}/awareness/breath.mp4`
+		: undefined;
 ---
 
 <SiteLayout
 	locale={locale}
 	title={entry.data.title}
 	description={entry.data.description}
+	theme="sand"
 >
-	<main class="content-page">
-		<a class="back-link" href={`/${locale}/`}>← {locale === 'be' ? 'На галоўную' : locale === 'ru' ? 'На главную' : 'Back to home'}</a>
-		<h1>{entry.data.title}</h1>
-		<article class="page-content">
+	{isAboutPage ? (
+		<AboutProfile title={entry.data.title} locale={locale}>
 			<Content />
-		</article>
-	</main>
+		</AboutProfile>
+	) : (
+		<main class="content-page">
+			<a class="back-link" href={`/${locale}/`}>← {locale === 'be' ? 'На галоўную' : locale === 'ru' ? 'На главную' : 'Back to home'}</a>
+			<h1>{entry.data.title}</h1>
+			<article class="page-content">
+				<Content />
+				{entry.id === 'be/breathing' && (
+					<VideoPlayer src={breathingVideoUrl} unavailableText={messages[locale].videoUnavailable} />
+				)}
+			</article>
+		</main>
+	)}
 </SiteLayout>
 
 <style>
@@ -94,5 +113,9 @@ const { Content } = await render(entry);
 		color: var(--ink);
 		text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 		text-underline-offset: 0.25em;
+	}
+
+	.page-content :global([data-video-player]) {
+		margin-top: 2rem;
 	}
 </style>

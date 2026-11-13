@@ -7,25 +7,86 @@ interface Props {
 	title: string;
 	description: string;
 	showChrome?: boolean;
+	theme?: 'sand' | 'sketch';
 }
 
-const { locale, title, description, showChrome = true } = Astro.props;
+const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-default-theme={theme}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title} — howtobe</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem('site-theme');
+			document.documentElement.dataset.theme =
+				savedTheme === 'sand' || savedTheme === 'sketch'
+					? savedTheme
+					: document.documentElement.dataset.defaultTheme ?? 'sand';
+		</script>
 	</head>
 	<body>
 		{showChrome ? (
 			<div class="site-shell">
 				<header class="site-header">
-					<a class="wordmark" href={`/${locale}/`}>howtobe</a>
+					<button class="theme-toggle" type="button" aria-label={messages[locale].toggleTheme}>
+						<svg class="header-moon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+							<circle cx="24" cy="24" r="15" />
+						</svg>
+					</button>
+				</header>
+
+				<slot />
+
+				<footer class="site-footer">
+					<div class="boat-track">
+						{Array.from({ length: 8 }, (_, index) => (
+							<svg
+								class:list={[
+									'boat-wave',
+									index === 0 && 'boat-wave--start',
+								]}
+								data-wave-position={index / 7}
+								style={`left: calc(${10 + index * (80 / 7)}% + ${8 - index * (40 / 7)}px);`}
+								viewBox="0 0 48 16"
+								aria-hidden="true"
+							>
+								<path d="M1 8c6-6 12 6 18 0s12 6 18 0 4 0 6 0" />
+							</svg>
+						))}
+						<button
+							class="footer-boat"
+							type="button"
+							aria-label={messages[locale].startBoat}
+							aria-pressed="false"
+							data-start-label={messages[locale].startBoat}
+							data-stop-label={messages[locale].stopBoat}
+							data-resume-label={messages[locale].resumeBoat}
+						>
+							<svg viewBox="0 0 48 36" fill="none" aria-hidden="true">
+								<path class="boat-hull" d="M7 25h34l-6 7H14l-7-7Z" />
+								<path class="boat-mast" d="M24 24V4" />
+								<path class="boat-sail" d="M21 7 11 22h10V7Zm5 2 9 13h-9V9Z" />
+							</svg>
+						</button>
+					</div>
+					<nav class="language-nav" aria-label={messages[locale].languageSelection}>
+						{locales.map((language) => (
+							<a
+								href={`/${language}/`}
+								lang={language}
+								aria-label={languageNames[language]}
+								aria-current={language === locale ? 'page' : undefined}
+							>
+								<span class="language-name">{languageNames[language]}</span>
+								<span class="language-short" aria-hidden="true">{language}</span>
+							</a>
+						))}
+					</nav>
 					<nav class="main-nav" aria-label={locale === 'be' ? 'Галоўнае меню' : locale === 'ru' ? 'Главное меню' : 'Main menu'}>
 						{locale === 'be' ? (
 							<>
@@ -59,24 +120,7 @@ const { locale, title, description, showChrome = true } = Astro.props;
 								<a href={`/${locale}/practice/`}>{messages[locale].navigation.practice}</a>
 							</>
 						)}
-						<a href={`/${locale}/cook/`}>{messages[locale].navigation.cook}</a>
-						<a href={`/${locale}/faq/`}>{messages[locale].navigation.faq}</a>
-					</nav>
-				</header>
-
-				<slot />
-
-				<footer class="site-footer">
-					<nav aria-label={messages[locale].languageSelection}>
-						{locales.map((language) => (
-							<a
-								href={`/${language}/`}
-								lang={language}
-								aria-current={language === locale ? 'page' : undefined}
-							>
-								{languageNames[language]}
-							</a>
-						))}
+						<a href={`/${locale}/cook/`}>{messages[locale].navigation.about}</a>
 					</nav>
 				</footer>
 			</div>
@@ -93,11 +137,27 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		--ink: #302c25;
 		--muted: #746b5c;
 		--accent: #8b6c42;
+		--site-background:
+			radial-gradient(ellipse at 82% 18%, rgb(255 255 255 / 38%), transparent 29%),
+			linear-gradient(145deg, rgb(255 255 255 / 22%), transparent 62%),
+			var(--sand);
 		font-family: Georgia, 'Times New Roman', serif;
 		color: var(--ink);
 		background: var(--sand);
 		font-synthesis: none;
 		text-rendering: optimizeLegibility;
+	}
+
+	:root[data-theme='sketch'] {
+		--sand: #d1d1d0;
+		--sand-light: #e2e1df;
+		--ink: #38383b;
+		--muted: #65656a;
+		--accent: #766b6b;
+		--site-background:
+			radial-gradient(ellipse at 82% 18%, rgb(255 255 255 / 55%), transparent 29%),
+			linear-gradient(145deg, rgb(255 255 255 / 26%), transparent 62%),
+			var(--sand);
 	}
 
 	* {
@@ -120,18 +180,14 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		min-height: 100vh;
 		min-height: 100svh;
 		overflow: hidden;
-		padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 7vw, 7rem);
-		background:
-			radial-gradient(ellipse at 82% 18%, rgb(255 255 255 / 38%), transparent 29%),
-			linear-gradient(145deg, rgb(255 255 255 / 22%), transparent 62%),
-			var(--sand);
+		padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 7vw, 7rem) 6rem;
+		background: var(--site-background);
 	}
 
 	.site-header,
 	.site-footer {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
 		gap: 1rem;
 		font-family: system-ui, sans-serif;
 	}
@@ -139,14 +195,52 @@ const { locale, title, description, showChrome = true } = Astro.props;
 	.site-header {
 		width: min(100%, 68rem);
 		margin-inline: auto;
+		justify-content: flex-end;
+	}
+
+	.theme-toggle {
+		display: grid;
+		width: 5rem;
+		height: 5rem;
+		place-items: center;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.header-moon {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.header-moon circle {
+		fill: rgb(255 255 255 / 52%);
+		stroke: var(--accent);
+		stroke-width: 1.3;
+	}
+
+	.boat-hull,
+	.boat-sail {
+		fill: color-mix(in srgb, var(--accent) 13%, transparent);
+		stroke: var(--accent);
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.boat-mast {
+		stroke: var(--accent);
+		stroke-linecap: round;
+		stroke-width: 1.4;
 	}
 
 	.main-nav {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: 0.6rem clamp(0.75rem, 2.5vw, 2rem);
-		font-size: 0.76rem;
+		gap: 0.6rem clamp(0.75rem, 2vw, 1.5rem);
+		font-size: 0.78rem;
 		letter-spacing: 0.04em;
 	}
 
@@ -174,20 +268,10 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		display: none;
 	}
 
-	.nav-group summary::after {
-		margin-left: 0.3em;
-		color: var(--accent);
-		content: '+';
-	}
-
-	.nav-group[open] summary::after {
-		content: '−';
-	}
-
 	.nav-submenu {
 		position: absolute;
 		z-index: 2;
-		top: calc(100% + 0.75rem);
+		bottom: calc(100% + 0.75rem);
 		left: -0.75rem;
 		display: grid;
 		gap: 0.15rem;
@@ -212,29 +296,105 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		text-decoration: none;
 	}
 
-	.wordmark {
-		font-family: Georgia, 'Times New Roman', serif;
-		font-size: 1.35rem;
-		letter-spacing: -0.04em;
-		text-decoration: none;
-	}
-
 	.site-footer {
-		width: min(100%, 68rem);
-		margin-inline: auto;
-		padding-top: 1rem;
-		border-top: 1px solid rgb(116 107 92 / 24%);
+		position: fixed;
+		z-index: 10;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		justify-content: space-between;
+		padding: 0.9rem clamp(1.25rem, 7vw, 7rem);
+		border-top: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
+		background: color-mix(in srgb, var(--sand) 86%, transparent);
+		backdrop-filter: blur(14px);
 		color: var(--muted);
 		font-size: 0.75rem;
-		letter-spacing: 0.08em;
+		letter-spacing: 0.06em;
 	}
 
-	.site-footer nav {
+	.boat-track {
+		position: absolute;
+		top: -1.75rem;
+		right: 0;
+		left: 0;
+		height: 1.75rem;
+		pointer-events: none;
+	}
+
+	.boat-wave {
+		position: absolute;
+		z-index: 1;
+		bottom: -0.45rem;
+		width: 1.5rem;
+		height: 0.7rem;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.boat-wave path {
+		fill: none;
+		stroke: var(--accent);
+		stroke-linecap: round;
+		stroke-width: 1;
+	}
+
+	.boat-wave--start {
+		opacity: 1;
+	}
+
+	.footer-boat {
+		position: absolute;
+		z-index: 2;
+		bottom: -0.534rem;
+		left: 10%;
+		width: 2.5rem;
+		height: auto;
+		overflow: visible;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		pointer-events: auto;
+	}
+
+	.footer-boat svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	.boat-track.is-sailing .footer-boat {
+		animation: footer-boat-sail 420s linear infinite;
+	}
+
+	.boat-track.is-paused .footer-boat,
+	.boat-track.is-paused .boat-wave path {
+		animation-play-state: paused;
+	}
+
+	@keyframes footer-boat-sail {
+		from {
+			left: 10%;
+		}
+
+		to {
+			left: calc(90% - 2.5rem);
+		}
+	}
+
+	.language-nav,
+	.main-nav {
 		display: flex;
 		gap: 1rem;
 	}
 
-	.site-footer a {
+	.language-nav {
+		margin-right: auto;
+	}
+
+	.site-footer a,
+	.nav-group summary {
 		text-decoration: none;
 		text-underline-offset: 0.25em;
 	}
@@ -245,19 +405,28 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		text-decoration-thickness: 1px;
 	}
 
+	.language-short {
+		display: none;
+	}
+
 	@media (max-width: 600px) {
 		.site-shell {
 			padding-inline: 1.35rem;
+			padding-bottom: 5.25rem;
 		}
 
 		.site-header {
-			align-items: flex-start;
+			align-items: center;
+		}
+
+		.theme-toggle {
+			width: 5rem;
+			height: 5rem;
 		}
 
 		.main-nav {
-			max-width: 65%;
 			gap: 0.55rem 0.8rem;
-			font-size: 0.68rem;
+			font-size: 0.72rem;
 		}
 
 		.nav-submenu {
@@ -266,7 +435,104 @@ const { locale, title, description, showChrome = true } = Astro.props;
 		}
 
 		.site-footer {
+			gap: 0.85rem;
+			padding-inline: 1rem;
 			font-size: 0.68rem;
 		}
+
+		.language-nav,
+		.site-footer .main-nav {
+			gap: 0.65rem;
+		}
+
+		.language-name {
+			display: none;
+		}
+
+		.language-short {
+			display: inline;
+		}
+
 	}
+
 </style>
+
+<script>
+	const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	themeToggle?.addEventListener('click', () => {
+		const nextTheme = document.documentElement.dataset.theme === 'sketch' ? 'sand' : 'sketch';
+		document.documentElement.dataset.theme = nextTheme;
+		localStorage.setItem('site-theme', nextTheme);
+	});
+
+	const boatTrack = document.querySelector<HTMLElement>('.boat-track');
+	const boatButton = boatTrack?.querySelector<HTMLButtonElement>('.footer-boat');
+	const wavePaths = Array.from(boatTrack?.querySelectorAll<SVGPathElement>('.boat-wave path') ?? []);
+	const waveLength = wavePaths.map((path) => {
+		const length = path.getTotalLength();
+		path.style.strokeDasharray = `${length}`;
+		path.style.strokeDashoffset = `${length}`;
+		return length;
+	});
+	if (wavePaths[0]) {
+		wavePaths[0].style.strokeDashoffset = '0';
+	}
+	let waveFrame = 0;
+
+	const updateWaves = () => {
+		if (!boatTrack || !boatButton || boatTrack.classList.contains('is-paused')) {
+			waveFrame = 0;
+			return;
+		}
+
+		const trackRect = boatTrack.getBoundingClientRect();
+		const boatRect = boatButton.getBoundingClientRect();
+		const boatCenter = boatRect.left + boatRect.width / 2 - trackRect.left;
+
+		wavePaths.forEach((path, index) => {
+			const wave = path.closest<SVGSVGElement>('.boat-wave');
+			if (!wave) return;
+
+			const waveRect = wave.getBoundingClientRect();
+			const waveCenter = waveRect.left + waveRect.width / 2 - trackRect.left;
+			const distance = boatCenter - waveCenter;
+			let progress = 0;
+
+			if (distance >= -20 && distance < -10) {
+				progress = (distance + 20) / 10;
+			} else if (distance >= -10 && distance <= 10) {
+				progress = 1;
+			} else if (distance > 10 && distance <= 20) {
+				progress = (20 - distance) / 10;
+			}
+
+			path.style.strokeDashoffset = `${waveLength[index] * (1 - progress)}`;
+		});
+
+		waveFrame = requestAnimationFrame(updateWaves);
+	};
+
+	boatButton?.addEventListener('click', () => {
+		if (!boatTrack.classList.contains('is-sailing')) {
+			boatTrack.classList.add('is-sailing');
+			boatButton.setAttribute('aria-pressed', 'true');
+			boatButton.setAttribute('aria-label', boatButton.dataset.stopLabel ?? '');
+			waveFrame = requestAnimationFrame(updateWaves);
+			return;
+		}
+
+		const isPaused = boatTrack.classList.toggle('is-paused');
+		boatButton.setAttribute('aria-pressed', String(!isPaused));
+		boatButton.setAttribute(
+			'aria-label',
+			isPaused ? boatButton.dataset.resumeLabel ?? '' : boatButton.dataset.stopLabel ?? '',
+		);
+		if (isPaused) {
+			cancelAnimationFrame(waveFrame);
+			waveFrame = 0;
+		} else if (!waveFrame) {
+			waveFrame = requestAnimationFrame(updateWaves);
+		}
+	});
+
+</script>

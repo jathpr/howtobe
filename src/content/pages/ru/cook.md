@@ -1,6 +1,6 @@
 ---
 lang: ru
-title: Повар
+title: Обо мне
 description: Об авторе сайта и личном опыте.
 ---
 
