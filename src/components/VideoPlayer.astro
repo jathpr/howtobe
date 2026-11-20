@@ -52,17 +52,14 @@ const { src, unavailableText, placeholderSubtitle } = Astro.props;
 		};
 		video.addEventListener('error', showUnavailable);
 		source?.addEventListener('error', showUnavailable);
-		if (video.error) showUnavailable();
-		if (source) {
-			fetch(source.src, { method: 'HEAD' })
-				.then((response) => {
-					if (!response.ok) showUnavailable();
-				})
-				.catch((error: unknown) => {
-					console.error('Unable to check video availability.', error);
-					showUnavailable();
-				});
+		if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+			showUnavailable();
 		}
+		window.setTimeout(() => {
+			if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+				showUnavailable();
+			}
+		}, 1500);
 	});
 </script>
 
