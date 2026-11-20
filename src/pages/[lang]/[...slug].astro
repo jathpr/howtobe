@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const locale = entry.data.lang;
 const { Content } = await render(entry);
-const isAboutPage = entry.id === 'be/about';
+const isAboutPage = entry.id.endsWith('/about');
 const breathingVideoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
 const breathingVideoUrl =
 	entry.id === 'be/breathing' && breathingVideoBaseUrl
@@ -40,7 +40,7 @@ const breathingVideoUrl =
 	theme="sand"
 >
 	{isAboutPage ? (
-		<AboutProfile title={entry.data.title} locale={locale}>
+		<AboutProfile title={entry.data.title} locale={locale} epigraph={entry.data.epigraph}>
 			<Content />
 		</AboutProfile>
 	) : (

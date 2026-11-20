@@ -11,6 +11,8 @@ interface Props {
 }
 
 const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.props;
+const pathForLocale = (language: (typeof locales)[number]) =>
+	Astro.url.pathname.replace(/^\/(be|ru|en)(?=\/|$)/, `/${language}`);
 ---
 
 <!doctype html>
@@ -78,7 +80,7 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 						<nav class="language-nav" aria-label={messages[locale].languageSelection}>
 							{locales.map((language) => (
 								<a
-									href={`/${language}/`}
+									href={pathForLocale(language)}
 									lang={language}
 									aria-label={languageNames[language]}
 									aria-current={language === locale ? 'page' : undefined}
