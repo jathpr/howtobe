@@ -1,28 +1,22 @@
 ---
 import type { Locale } from '../i18n/ui';
+import { messages } from '../i18n/ui';
 
 interface Props {
 	title: string;
 	locale: Locale;
-	variant?: 'sand' | 'sketch';
 }
 
-const { title, locale, variant = 'sand' } = Astro.props;
-const isBelarusian = locale === 'be';
+const { title, locale } = Astro.props;
 ---
 
 <main class="about-page">
 	<a class="back-link" href={`/${locale}/`}>
-		← {isBelarusian ? 'На галоўную' : locale === 'ru' ? 'На главную' : 'Back to home'}
+		← {messages[locale].backHome}
 	</a>
-	<div class="page-heading">
-		<h1>{title}</h1>
-		<a class="compare-link" href={variant === 'sand' ? '/be/cook-preview/' : '/be/cook/'}>
-			{variant === 'sand' ? 'Параўнаць каляровую версію' : 'Вярнуцца да пясочнай версіі'}
-		</a>
-	</div>
+	<h1>{title}</h1>
 
-	<figure class="epigraph">
+	<figure class="epigraph epigraph--top">
 		<blockquote>
 			Можа<br />
 			Можа верыш так сабе<br />
@@ -49,13 +43,28 @@ const isBelarusian = locale === 'be';
 		</article>
 	</section>
 
-	<figure class="boat-sketch">
-		<img
-			src="/images/boat-sketch.jpg"
-			alt="Малюнак чоўна, які плыве да месяца"
-			loading="lazy"
-		/>
-	</figure>
+	<section class="boat-scene" aria-label="Верш і малюнак чоўна">
+		<figure class="boat-sketch">
+			<img
+				src="/images/boat-sketch.jpg"
+				alt="Малюнак чоўна, які плыве да месяца"
+				loading="lazy"
+			/>
+		</figure>
+		<figure class="epigraph epigraph--side">
+			<blockquote>
+				Можа<br />
+				Можа верыш так сабе<br />
+				лепш<br />
+				горш<br />
+				як чарапаха памаленьку<br />
+				<br />
+				павер нарэшце па-сапраўднаму<br />
+				ўпоцемку
+			</blockquote>
+			<figcaption>Ян Твардоўскі</figcaption>
+		</figure>
+	</section>
 </main>
 
 <style>
@@ -66,21 +75,10 @@ const isBelarusian = locale === 'be';
 		width: min(100%, 68rem);
 		flex: 1;
 		margin-inline: auto;
-		padding-block: clamp(4rem, 12vh, 8rem);
+		padding-block: clamp(5rem, 10vh, 7rem);
 	}
 
-	.page-heading {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: end;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.back-link,
-	.compare-link {
+	.back-link {
 		width: fit-content;
 		color: var(--muted);
 		font-family: system-ui, sans-serif;
@@ -98,9 +96,13 @@ const isBelarusian = locale === 'be';
 	}
 
 	.epigraph {
-		width: fit-content;
-		margin: 0 0 0 clamp(0rem, 8vw, 7rem);
+		margin: 0;
 		color: var(--muted);
+	}
+
+	.epigraph--top {
+		width: fit-content;
+		margin-left: clamp(0rem, 8vw, 7rem);
 	}
 
 	.epigraph blockquote {
@@ -137,14 +139,17 @@ const isBelarusian = locale === 'be';
 
 	.profile-photo::after {
 		position: absolute;
+		z-index: 1;
 		inset: 0;
 		background:
-			linear-gradient(90deg, var(--sand) 0%, color-mix(in srgb, var(--sand) 78%, transparent) 35%, transparent 78%),
-			linear-gradient(0deg, var(--sand), transparent 28%, transparent 78%, var(--sand));
+			linear-gradient(90deg, var(--sand) 0%, color-mix(in srgb, var(--sand) 45%, transparent) 16%, transparent 48%),
+			linear-gradient(0deg, var(--sand), transparent 18%, transparent 82%, var(--sand));
 		content: '';
 	}
 
 	.profile-photo img {
+		position: relative;
+		z-index: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -186,25 +191,52 @@ const isBelarusian = locale === 'be';
 
 	.boat-sketch {
 		position: relative;
-		width: min(100%, 52rem);
-		margin: clamp(1rem, 4vw, 3rem) auto 0;
+		width: 100%;
+		margin: 0;
 	}
 
 	.boat-sketch::after {
 		position: absolute;
+		z-index: 1;
 		inset: 0;
 		background:
 			linear-gradient(90deg, var(--sand) 0%, transparent 20%, transparent 80%, var(--sand) 100%),
 			linear-gradient(0deg, var(--sand) 0%, transparent 10%, transparent 90%, var(--sand) 100%);
 		content: '';
-		filter: blur(5px);
 		pointer-events: none;
 	}
 
 	.boat-sketch img {
+		position: relative;
+		z-index: 0;
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+
+	.boat-scene {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.6fr);
+		align-items: center;
+		gap: clamp(1.5rem, 5vw, 4rem);
+		width: min(100%, 60rem);
+		margin: clamp(1rem, 4vw, 3rem) auto 0;
+	}
+
+	.epigraph--side {
+		width: min(100%, 16rem);
+		justify-self: end;
+		padding-left: 1rem;
+		border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+	}
+
+	.epigraph--side blockquote {
+		font-size: clamp(0.85rem, 1.15vw, 1rem);
+		line-height: 1.55;
+	}
+
+	.epigraph--side figcaption {
+		font-size: 0.68rem;
 	}
 
 	@media (max-width: 600px) {
@@ -212,12 +244,7 @@ const isBelarusian = locale === 'be';
 			padding-block: 5rem 3rem;
 		}
 
-		.page-heading {
-			align-items: start;
-			flex-direction: column;
-		}
-
-		.epigraph {
+		.epigraph--top {
 			margin-left: 1rem;
 		}
 
@@ -229,6 +256,14 @@ const isBelarusian = locale === 'be';
 
 		.page-content {
 			max-width: 100%;
+		}
+
+		.boat-scene {
+			grid-template-columns: 1fr;
+		}
+
+		.epigraph--side {
+			justify-self: end;
 		}
 	}
 </style>

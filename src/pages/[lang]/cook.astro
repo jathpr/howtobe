@@ -1,0 +1,10 @@
+---
+import { locales, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+	return locales.map((locale) => ({ params: { lang: locale } }));
+}
+
+const locale = Astro.params.lang as Locale;
+return Astro.redirect(`/${locale}/about/`, 301);
+---

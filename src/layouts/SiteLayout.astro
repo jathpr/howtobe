@@ -31,7 +31,7 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 	</head>
 	<body>
 		{showChrome ? (
-			<div class="site-shell">
+			<>
 				<header class="site-header">
 					<button class="theme-toggle" type="button" aria-label={messages[locale].toggleTheme}>
 						<svg class="header-moon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -40,90 +40,97 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 					</button>
 				</header>
 
-				<slot />
+				<div class="site-shell">
+					<slot />
 
-				<footer class="site-footer">
-					<div class="boat-track">
-						{Array.from({ length: 8 }, (_, index) => (
-							<svg
-								class:list={[
-									'boat-wave',
-									index === 0 && 'boat-wave--start',
-								]}
-								data-wave-position={index / 7}
-								style={`left: calc(${10 + index * (80 / 7)}% + ${8 - index * (40 / 7)}px);`}
-								viewBox="0 0 48 16"
-								aria-hidden="true"
+					<footer class="site-footer">
+						<div class="boat-track">
+							{Array.from({ length: 8 }, (_, index) => (
+								<svg
+									class:list={[
+										'boat-wave',
+										index === 0 && 'boat-wave--start',
+									]}
+									data-wave-position={index / 7}
+									style={`left: calc(${10 + index * (80 / 7)}% + ${8 - index * (40 / 7)}px);`}
+									viewBox="0 0 48 16"
+									aria-hidden="true"
+								>
+									<path d="M1 8c6-6 12 6 18 0s12 6 18 0 4 0 6 0" />
+								</svg>
+							))}
+							<button
+								class="footer-boat"
+								type="button"
+								aria-label={messages[locale].startBoat}
+								aria-pressed="false"
+								data-start-label={messages[locale].startBoat}
+								data-stop-label={messages[locale].stopBoat}
+								data-resume-label={messages[locale].resumeBoat}
 							>
-								<path d="M1 8c6-6 12 6 18 0s12 6 18 0 4 0 6 0" />
-							</svg>
-						))}
-						<button
-							class="footer-boat"
-							type="button"
-							aria-label={messages[locale].startBoat}
-							aria-pressed="false"
-							data-start-label={messages[locale].startBoat}
-							data-stop-label={messages[locale].stopBoat}
-							data-resume-label={messages[locale].resumeBoat}
-						>
-							<svg viewBox="0 0 48 36" fill="none" aria-hidden="true">
-								<path class="boat-hull" d="M7 25h34l-6 7H14l-7-7Z" />
-								<path class="boat-mast" d="M24 24V4" />
-								<path class="boat-sail" d="M21 7 11 22h10V7Zm5 2 9 13h-9V9Z" />
-							</svg>
-						</button>
-					</div>
-					<nav class="language-nav" aria-label={messages[locale].languageSelection}>
-						{locales.map((language) => (
-							<a
-								href={`/${language}/`}
-								lang={language}
-								aria-label={languageNames[language]}
-								aria-current={language === locale ? 'page' : undefined}
-							>
-								<span class="language-name">{languageNames[language]}</span>
-								<span class="language-short" aria-hidden="true">{language}</span>
-							</a>
-						))}
-					</nav>
-					<nav class="main-nav" aria-label={locale === 'be' ? 'Галоўнае меню' : locale === 'ru' ? 'Главное меню' : 'Main menu'}>
-						{locale === 'be' ? (
-							<>
-								<details class="nav-group">
-									<summary>{messages[locale].navigation.theory}</summary>
-									<div class="nav-submenu">
-										<a href="/be/theory/">Пра тэорыю</a>
-										<a href="/be/approach/">Мой падыход</a>
-										<a href="/be/first-step/">Першы крок</a>
-										<a href="/be/motivation/">Матывацыя</a>
-										<a href="/be/locate/">Дзе я зараз?</a>
-										<a href="/be/journey/">Шлях</a>
-										<a href="/be/theory/mind/">Розум</a>
-										<a href="/be/theory/spirit/">Духоўнасць і дух</a>
-										<a href="/be/glossary/">Гласарый</a>
-									</div>
-								</details>
-								<details class="nav-group">
-									<summary>{messages[locale].navigation.practice}</summary>
-									<div class="nav-submenu">
-										<a href="/be/practice/">Пра практыку</a>
-										<a href="/be/first-step/">Першы крок</a>
-										<a href="/be/breathing/">Дыханне</a>
-										<a href="/be/awareness/">Прысутнасць</a>
-									</div>
-								</details>
-							</>
-						) : (
-							<>
-								<a href={`/${locale}/theory/`}>{messages[locale].navigation.theory}</a>
-								<a href={`/${locale}/practice/`}>{messages[locale].navigation.practice}</a>
-							</>
-						)}
-						<a href={`/${locale}/cook/`}>{messages[locale].navigation.about}</a>
-					</nav>
-				</footer>
-			</div>
+								<svg viewBox="0 0 48 36" fill="none" aria-hidden="true">
+									<path class="boat-hull" d="M7 25h34l-6 7H14l-7-7Z" />
+									<path class="boat-mast" d="M24 24V4" />
+									<path class="boat-sail" d="M21 7 11 22h10V7Zm5 2 9 13h-9V9Z" />
+								</svg>
+							</button>
+						</div>
+						<nav class="language-nav" aria-label={messages[locale].languageSelection}>
+							{locales.map((language) => (
+								<a
+									href={`/${language}/`}
+									lang={language}
+									aria-label={languageNames[language]}
+									aria-current={language === locale ? 'page' : undefined}
+								>
+									<span class="language-name">{languageNames[language]}</span>
+									<span class="language-short" aria-hidden="true">{language}</span>
+								</a>
+							))}
+						</nav>
+						<nav class="main-nav" aria-label={locale === 'be' ? 'Галоўнае меню' : locale === 'ru' ? 'Главное меню' : 'Main menu'}>
+							{locale === 'be' ? (
+								<>
+									<details class="nav-group">
+										<summary>{messages[locale].navigation.theory}</summary>
+										<div class="nav-submenu">
+											<a href="/be/theory/">Пра тэорыю</a>
+											<a href="/be/approach/">Мой падыход</a>
+											<a href="/be/journey/">Шлях</a>
+											<a href="/be/first-step/">Першы крок</a>
+											<a href="/be/preliminary/">Папярэдні этап</a>
+											<a href="/be/motivation/">Матывацыя</a>
+											<a href="/be/locate/">Дзе я зараз?</a>
+											<a href="/be/theory/kindness/">Дабрата</a>
+											<a href="/be/theory/faith/">Вера</a>
+											<a href="/be/theory/wisdom/">Мудрасць</a>
+											<a href="/be/theory/happiness/">Шчасце</a>
+											<a href="/be/theory/mind/">Розум</a>
+											<a href="/be/theory/spirit/">Духоўнасць і дух</a>
+											<a href="/be/glossary/">Гласарый</a>
+										</div>
+									</details>
+									<details class="nav-group">
+										<summary>{messages[locale].navigation.practice}</summary>
+										<div class="nav-submenu">
+											<a href="/be/practice/">Пра практыку</a>
+											<a href="/be/first-step/">Першы крок</a>
+											<a href="/be/breathing/">Дыханне</a>
+											<a href="/be/awareness/">Прысутнасць</a>
+										</div>
+									</details>
+								</>
+							) : (
+								<>
+									<a href={`/${locale}/theory/`}>{messages[locale].navigation.theory}</a>
+									<a href={`/${locale}/practice/`}>{messages[locale].navigation.practice}</a>
+								</>
+							)}
+							<a href={`/${locale}/about/`}>{messages[locale].navigation.about}</a>
+						</nav>
+					</footer>
+				</div>
+			</>
 		) : (
 			<slot />
 		)}
@@ -180,7 +187,7 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 		min-height: 100vh;
 		min-height: 100svh;
 		overflow: hidden;
-		padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 7vw, 7rem) 6rem;
+		padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 7vw, 7rem) 7rem;
 		background: var(--site-background);
 	}
 
@@ -193,9 +200,13 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 	}
 
 	.site-header {
-		width: min(100%, 68rem);
-		margin-inline: auto;
-		justify-content: flex-end;
+		position: fixed;
+		z-index: 20;
+		top: clamp(1.25rem, 4vw, 3rem);
+		right: clamp(1.25rem, 7vw, 7rem);
+		width: 5rem;
+		height: 5rem;
+		pointer-events: none;
 	}
 
 	.theme-toggle {
@@ -207,6 +218,7 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 		border: 0;
 		background: transparent;
 		cursor: pointer;
+		pointer-events: auto;
 	}
 
 	.header-moon {
@@ -278,6 +290,8 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 		width: max-content;
 		min-width: 10rem;
 		max-width: min(21rem, 85vw);
+		max-height: min(70vh, 32rem);
+		overflow-y: auto;
 		padding: 0.45rem;
 		border: 1px solid rgb(116 107 92 / 20%);
 		border-radius: 0.4rem;
@@ -304,6 +318,7 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 		left: 0;
 		justify-content: space-between;
 		padding: 0.9rem clamp(1.25rem, 7vw, 7rem);
+		min-height: 3.5rem;
 		border-top: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
 		background: color-mix(in srgb, var(--sand) 86%, transparent);
 		backdrop-filter: blur(14px);
@@ -412,11 +427,7 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 	@media (max-width: 600px) {
 		.site-shell {
 			padding-inline: 1.35rem;
-			padding-bottom: 5.25rem;
-		}
-
-		.site-header {
-			align-items: center;
+			padding-bottom: 6.25rem;
 		}
 
 		.theme-toggle {
@@ -463,6 +474,16 @@ const { locale, title, description, showChrome = true, theme = 'sand' } = Astro.
 		const nextTheme = document.documentElement.dataset.theme === 'sketch' ? 'sand' : 'sketch';
 		document.documentElement.dataset.theme = nextTheme;
 		localStorage.setItem('site-theme', nextTheme);
+	});
+
+	const navGroups = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-group'));
+	navGroups.forEach((group) => {
+		group.addEventListener('toggle', () => {
+			if (!group.open) return;
+			navGroups.forEach((otherGroup) => {
+				if (otherGroup !== group) otherGroup.open = false;
+			});
+		});
 	});
 
 	const boatTrack = document.querySelector<HTMLElement>('.boat-track');

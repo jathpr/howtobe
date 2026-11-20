@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const locale = entry.data.lang;
 const { Content } = await render(entry);
-const isAboutPage = entry.id === 'be/cook';
+const isAboutPage = entry.id === 'be/about';
 const breathingVideoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
 const breathingVideoUrl =
 	entry.id === 'be/breathing' && breathingVideoBaseUrl
@@ -45,7 +45,7 @@ const breathingVideoUrl =
 		</AboutProfile>
 	) : (
 		<main class="content-page">
-			<a class="back-link" href={`/${locale}/`}>← {locale === 'be' ? 'На галоўную' : locale === 'ru' ? 'На главную' : 'Back to home'}</a>
+			<a class="back-link" href={`/${locale}/`}>← {messages[locale].backHome}</a>
 			<h1>{entry.data.title}</h1>
 			<article class="page-content">
 				<Content />
@@ -65,7 +65,7 @@ const breathingVideoUrl =
 		width: min(100%, 56rem);
 		flex: 1;
 		margin-inline: auto;
-		padding-block: clamp(4rem, 12vh, 8rem);
+		padding-block: clamp(5rem, 10vh, 7rem);
 	}
 
 	.back-link {

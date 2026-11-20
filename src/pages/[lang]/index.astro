@@ -49,11 +49,15 @@ const { Content } = await render(homePage);
     width: min(100%, 68rem);
     flex: 1;
     margin-inline: auto;
-    padding-block: clamp(7rem, 19vh, 12rem) clamp(3rem, 10vh, 7rem);
+    padding-block: clamp(4.5rem, 10vh, 7.5rem) clamp(6rem, 12vh, 8rem);
   }
 
   .welcome {
-    max-width: 39rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(12rem, 0.7fr);
+    align-content: center;
+    column-gap: clamp(2rem, 8vw, 7rem);
+    row-gap: 1.6rem;
   }
 
   .eyebrow {
@@ -66,6 +70,7 @@ const { Content } = await render(homePage);
   }
 
   h1 {
+    grid-column: 1 / -1;
     margin: 0;
     font-size: clamp(4.5rem, 12vw, 9.5rem);
     font-weight: 400;
@@ -74,15 +79,32 @@ const { Content } = await render(homePage);
   }
 
   .home-copy {
-    max-width: 34rem;
-    margin-top: 2rem;
+    display: contents;
     color: var(--muted);
     font-size: clamp(1.1rem, 2.2vw, 1.45rem);
     line-height: 1.55;
   }
 
   .home-copy :global(p) {
+    grid-column: 1;
+    max-width: 34rem;
     margin: 0 0 1rem;
+  }
+
+  .home-copy :global(blockquote) {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    margin: 0;
+    padding-left: 1.25rem;
+    border-left: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--muted);
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    line-height: 1.8;
+  }
+
+  .home-copy :global(blockquote p) {
+    margin: 0;
   }
 
   :global(.home-copy .journey-link) {
@@ -110,15 +132,33 @@ const { Content } = await render(homePage);
     .home-page {
       grid-template-columns: 1fr;
       gap: 1.2rem;
-      padding-block: clamp(6rem, 18vh, 9.5rem) 2.5rem;
+      padding-block: clamp(4rem, 10vh, 6rem) 6.25rem;
+    }
+
+    .welcome {
+      grid-template-columns: 1fr;
+      row-gap: 1.1rem;
     }
 
     h1 {
       font-size: clamp(4.25rem, 19vw, 7rem);
     }
 
-    .intro {
-      margin-top: 1.4rem;
+    .home-copy :global(p),
+    .home-copy :global(blockquote) {
+      grid-column: 1;
+    }
+
+    .home-copy :global(blockquote) {
+      grid-row: auto;
+      justify-self: center;
+      max-width: 28rem;
+      margin-top: 0.75rem;
+      padding: 1rem 0 0;
+      border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-left: 0;
+      font-size: 0.9rem;
+      text-align: center;
     }
 
     .journey-link {

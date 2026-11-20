@@ -2,20 +2,69 @@
 interface Props {
 	src?: string;
 	unavailableText: string;
+	placeholderSubtitle?: string;
 }
 
-const { src, unavailableText } = Astro.props;
+const { src, unavailableText, placeholderSubtitle } = Astro.props;
 ---
 
 <div class="video-frame" data-video-player>
 	{src ? (
-		<video controls preload="metadata" playsinline>
-			<source src={src} type="video/mp4" />
-		</video>
+		<>
+			<video controls preload="metadata" playsinline>
+				<source src={src} type="video/mp4" />
+			</video>
+			{placeholderSubtitle && (
+				<div class="video-placeholder" data-video-error hidden>
+					<div class="video-placeholder__screen">
+						<p class="video-placeholder__caption">{placeholderSubtitle}</p>
+					</div>
+					<p class="notice" role="status" aria-live="polite">{unavailableText}</p>
+				</div>
+			)}
+			{!placeholderSubtitle && (
+				<p class="notice" data-video-error role="status" aria-live="polite" hidden>
+					{unavailableText}
+				</p>
+			)}
+		</>
 	) : (
-		<p class="notice">{unavailableText}</p>
+		placeholderSubtitle ? (
+			<div class="video-placeholder">
+				<div class="video-placeholder__screen">
+					<p class="video-placeholder__caption">{placeholderSubtitle}</p>
+				</div>
+				<p class="notice" role="status" aria-live="polite">{unavailableText}</p>
+			</div>
+		) : (
+			<p class="notice" role="status">{unavailableText}</p>
+		)
 	)}
 </div>
+
+<script>
+	document.querySelectorAll<HTMLVideoElement>('[data-video-player] video').forEach((video) => {
+		const notice = video.parentElement?.querySelector<HTMLElement>('[data-video-error]');
+		const source = video.querySelector('source');
+		const showUnavailable = () => {
+			video.hidden = true;
+			if (notice) notice.hidden = false;
+		};
+		video.addEventListener('error', showUnavailable);
+		source?.addEventListener('error', showUnavailable);
+		if (video.error) showUnavailable();
+		if (source) {
+			fetch(source.src, { method: 'HEAD' })
+				.then((response) => {
+					if (!response.ok) showUnavailable();
+				})
+				.catch((error: unknown) => {
+					console.error('Unable to check video availability.', error);
+					showUnavailable();
+				});
+		}
+	});
+</script>
 
 <style>
 	.video-frame {
@@ -35,10 +84,33 @@ const { src, unavailableText } = Astro.props;
 		background: #161616;
 	}
 
+	video[hidden] {
+		display: none;
+	}
+
 	.notice {
-		margin: 0;
+		margin: 0.75rem 0 0;
 		color: var(--muted);
 		font-size: 1.1rem;
 		line-height: 1.6;
+	}
+
+	.video-placeholder__screen {
+		display: grid;
+		min-height: 10rem;
+		aspect-ratio: 16 / 9;
+		align-items: end;
+		background: #fff;
+	}
+
+	.video-placeholder__caption {
+		margin: 0;
+		padding: 0.9rem 1rem;
+		background: rgb(0 0 0 / 72%);
+		color: #fff;
+		font-family: system-ui, sans-serif;
+		font-size: clamp(0.8rem, 1.7vw, 1rem);
+		line-height: 1.45;
+		text-align: center;
 	}
 </style>

@@ -17,6 +17,7 @@ export const messages: Record<
 		languageSelection: string;
 		awarenessLink: string;
 		videoUnavailable: string;
+		videoPlaceholderSubtitle: string;
 		backHome: string;
 		toggleTheme: string;
 		startBoat: string;
@@ -35,8 +36,9 @@ export const messages: Record<
 		intro: 'Гэта пачатак новага сайта.',
 		languageSelection: 'Выбраць мову',
 		awarenessLink: 'Прысутнасць',
-		videoUnavailable: 'Відэа пакуль не падключана.',
-		backHome: 'На галоўную',
+		videoUnavailable: 'Відэа часова недаступнае.',
+		videoPlaceholderSubtitle: 'Гэта навык быць. Тое, што ўжо ёсць у кожнага, але не кожны заўважае.',
+		backHome: 'Дамоў',
 		toggleTheme: 'Змяніць тэму сайта',
 		startBoat: 'Пачаць рух чоўна',
 		stopBoat: 'Спыніць рух чоўна',
@@ -53,7 +55,8 @@ export const messages: Record<
 		intro: 'Это начало нового сайта.',
 		languageSelection: 'Выбрать язык',
 		awarenessLink: 'Присутствие',
-		videoUnavailable: 'Видео пока не подключено.',
+		videoUnavailable: 'Видео временно недоступно.',
+		videoPlaceholderSubtitle: 'Это навык быть. Он уже есть у каждого, но не каждый его замечает.',
 		backHome: 'На главную',
 		toggleTheme: 'Сменить тему сайта',
 		startBoat: 'Запустить лодку',
@@ -71,7 +74,8 @@ export const messages: Record<
 		intro: 'A new site begins here.',
 		languageSelection: 'Choose a language',
 		awarenessLink: 'Awareness',
-		videoUnavailable: 'The video is not connected yet.',
+		videoUnavailable: 'The video is temporarily unavailable.',
+		videoPlaceholderSubtitle: 'Presence is the ability to be. It is already here in everyone, though not everyone notices it.',
 		backHome: 'Back to home',
 		toggleTheme: 'Toggle site theme',
 		startBoat: 'Start the boat',
