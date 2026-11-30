@@ -92,8 +92,7 @@ const breathingVideoUrl =
 	}
 
 	.content-page--practice {
-		grid-template-columns: max-content minmax(0, 1fr);
-		column-gap: clamp(1.5rem, 4vw, 3rem);
+		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
 	}
 
@@ -105,12 +104,11 @@ const breathingVideoUrl =
 		grid-column: 1;
 		grid-row: 2;
 		align-self: start;
-		font-size: clamp(3rem, 7vw, 5rem);
 	}
 
 	.content-page--practice .page-content {
-		grid-column: 2;
-		grid-row: 2;
+		grid-column: 1;
+		grid-row: 3;
 		max-width: none;
 	}
 
@@ -138,6 +136,10 @@ const breathingVideoUrl =
 
 	.page-content :global(details.quiet-disclosure) {
 		margin-block: 1.5rem;
+	}
+
+	.page-content :global(details.journey-step) {
+		margin-left: clamp(1rem, 3vw, 2rem);
 	}
 
 	.page-content :global(details.quiet-disclosure > summary) {
@@ -194,15 +196,4 @@ const breathingVideoUrl =
 		margin-top: 2rem;
 	}
 
-	@media (max-width: 850px) {
-		.content-page--practice {
-			grid-template-columns: 1fr;
-		}
-
-		.content-page--practice h1,
-		.content-page--practice .page-content {
-			grid-column: 1;
-			grid-row: auto;
-		}
-	}
 </style>

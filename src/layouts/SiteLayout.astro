@@ -65,7 +65,8 @@ const pathForLocale = (language: (typeof locales)[number]) =>
                   cy="24"
                   r="15"
                   clip-path="url(#moon-disc-clip)"
-                />
+                >
+                </circle>
                 <circle class="moon-outline" cx="24" cy="24" r="15" />
               </svg>
             </button>
@@ -299,7 +300,6 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   .header-moon .moon-phase {
     fill: var(--sand);
     stroke: none;
-    transform-box: view-box;
   }
 
   .header-moon .moon-outline {
@@ -307,23 +307,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   }
 
   .theme-toggle:disabled {
-    cursor: wait;
-    opacity: 0.8;
-  }
-
-  .theme-toggle.is-transitioning .moon-phase {
-    animation: moon-cycle var(--theme-transition-duration) ease-in-out;
-  }
-
-  @keyframes moon-cycle {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-
-    50% {
-      transform: translateX(-75%);
-    }
+    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -334,7 +318,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
 
   .boat-hull,
   .boat-sail {
-    fill: color-mix(in srgb, var(--accent) 13%, transparent);
+    fill: var(--sand);
     stroke: var(--accent);
     stroke-linejoin: round;
     stroke-width: 1.5;
@@ -525,6 +509,8 @@ const pathForLocale = (language: (typeof locales)[number]) =>
 <script>
   const themeToggle =
     document.querySelector<HTMLButtonElement>(".theme-toggle");
+  const moonPhase = document.querySelector<SVGCircleElement>(".moon-phase");
+  const moonSvg = document.querySelector<SVGSVGElement>(".header-moon");
   themeToggle?.addEventListener("click", () => {
     if (themeToggle.disabled) return;
 
@@ -539,12 +525,21 @@ const pathForLocale = (language: (typeof locales)[number]) =>
       : Number.parseFloat(durationValue) * 1000;
 
     themeToggle.disabled = true;
-    themeToggle.classList.add("is-transitioning");
+    if (moonPhase && moonSvg) {
+      const travelDistance = 36 * (moonSvg.getBoundingClientRect().width / 48);
+      moonPhase.animate(
+        [
+          { transform: "translateX(0px)" },
+          { transform: `translateX(-${travelDistance}px)` },
+          { transform: "translateX(0px)" },
+        ],
+        { duration: durationMs, easing: "ease-in-out" },
+      );
+    }
     document.documentElement.dataset.theme = nextTheme;
     localStorage.setItem("site-theme", nextTheme);
     window.setTimeout(() => {
       themeToggle.disabled = false;
-      themeToggle.classList.remove("is-transitioning");
     }, durationMs);
   });
 

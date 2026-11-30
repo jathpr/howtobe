@@ -29,7 +29,7 @@ description: Напрамак, няўхільнасць і паслядоўна�
 
 </details>
 
-<details class="quiet-disclosure">
+<details class="quiet-disclosure journey-step">
 <summary>Першы крок — заўважыць розум</summary>
 
 <p>Тут самае важнае — спачатку <strong>пражыць розніцу паміж сваім розумам і ўяўленнямі пра яго</strong>. Для гэтага не трэба шмат ведаў: гэта можна зразумець на прыкладах і практыкаваць.</p>
@@ -38,7 +38,7 @@ description: Напрамак, няўхільнасць і паслядоўна�
 
 </details>
 
-<details class="quiet-disclosure">
+<details class="quiet-disclosure journey-step">
 <summary>Другі крок — супакоіць розум</summary>
 
 <p>Спачатку розум будзе сціхаць на кароткі час, а потым зноў спрабаваць зразумець, утрымаць і змяніць. Мы працягваем практыку і заўважаем, як паступова яна становіцца надзейнейшай і ўплывае на наша жыццё.</p>
@@ -47,7 +47,7 @@ description: Напрамак, няўхільнасць і паслядоўна�
 
 </details>
 
-<details class="quiet-disclosure">
+<details class="quiet-disclosure journey-step">
 <summary>Трэці крок — даследаваць дух</summary>
 
 <p>Трэці этап — пачаць даследаваць прастору духу. Тут большую ролю адыгрываюць веды, погляды і настаўнік.</p>
