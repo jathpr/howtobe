@@ -3,336 +3,325 @@ import type { Locale } from "../i18n/ui";
 import { messages } from "../i18n/ui";
 
 interface Props {
-	title: string;
-	locale: Locale;
-	epigraph?: {
-		author: string;
-		lines: string[];
-	};
+  title: string;
+  locale: Locale;
+  epigraph?: {
+    author: string;
+    lines: string[];
+  };
 }
 
 const { title, locale, epigraph } = Astro.props;
 ---
 
 <main class="about-page">
-	<a class="back-link" href={`/${locale}/`}>
-		← {messages[locale].backHome}
-	</a>
-	<h1>{title}</h1>
+  <a class="back-link" href={`/${locale}/`}>
+    ← {messages[locale].backHome}
+  </a>
+  <h1>{title}</h1>
 
-	{epigraph && (
-		<figure class="epigraph epigraph--top">
-			<blockquote>
-				{epigraph.lines.map((line) => <span>{line || "\u00a0"}</span>)}
-			</blockquote>
-			<figcaption>{epigraph.author}</figcaption>
-		</figure>
-	)}
+  <section class="profile">
+    <div class="profile-photo">
+      <img
+        src="/images/mitya-field.jpg"
+        alt={locale === "be"
+          ? "Міця на фоне поля ўвечары"
+          : locale === "ru"
+            ? "Митя на фоне поля вечером"
+            : "Mitya in a field at dusk"}
+        loading="eager"
+      />
+    </div>
+    <article class="page-content">
+      <slot />
+    </article>
+  </section>
 
-	<section class="profile">
-		<div class="profile-photo">
-			<img
-				src="/images/mitya-field.jpg"
-				alt={
-					locale === 'be'
-						? 'Міця на фоне поля ўвечары'
-						: locale === 'ru'
-							? 'Митя на фоне поля вечером'
-							: 'Mitya in a field at dusk'
-				}
-				loading="eager"
-			/>
-		</div>
-		<article class="page-content">
-			<slot />
-		</article>
-	</section>
-
-	<section
-		class="boat-scene"
-		aria-label={
-			locale === 'be'
-				? 'Верш і малюнак чоўна'
-				: locale === 'ru'
-					? 'Стихотворение и рисунок лодки'
-					: 'Poem and boat illustration'
-		}
-	>
-		<figure class="boat-sketch">
-			<img
-				src="/images/boat-sketch.jpg"
-				alt={
-					locale === 'be'
-						? 'Малюнак чоўна, які плыве да месяца'
-						: locale === 'ru'
-							? 'Рисунок лодки, плывущей к луне'
-							: 'A drawing of a boat sailing toward the moon'
-				}
-				loading="lazy"
-			/>
-		</figure>
-		{epigraph && (
-			<figure class="epigraph epigraph--side">
-				<blockquote>
-					{epigraph.lines.map((line) => <span>{line || "\u00a0"}</span>)}
-				</blockquote>
-				<figcaption>{epigraph.author}</figcaption>
-			</figure>
-		)}
-	</section>
+  <section
+    class="boat-scene"
+    aria-label={locale === "be"
+      ? "Верш і малюнак чоўна"
+      : locale === "ru"
+        ? "Стихотворение и рисунок лодки"
+        : "Poem and boat illustration"}
+  >
+    <figure class="boat-sketch">
+      <img
+        src="/images/boat-sketch.jpg"
+        alt={locale === "be"
+          ? "Малюнак чоўна, які плыве да месяца"
+          : locale === "ru"
+            ? "Рисунок лодки, плывущей к луне"
+            : "A drawing of a boat sailing toward the moon"}
+        loading="lazy"
+      />
+    </figure>
+    {
+      epigraph && (
+        <figure class="epigraph epigraph--side">
+          <blockquote>
+            {epigraph.lines.map((line) => (
+              <span>{line || "\u00a0"}</span>
+            ))}
+          </blockquote>
+          <figcaption>{epigraph.author}</figcaption>
+        </figure>
+      )
+    }
+  </section>
 </main>
 
 <style>
-	.about-page {
-		display: grid;
-		align-content: start;
-		gap: clamp(1.25rem, 3vh, 2rem);
-		width: min(100%, 68rem);
-		flex: 1;
-		margin-inline: auto;
-		padding-block: clamp(5rem, 10vh, 7rem);
-	}
+  .about-page {
+    display: grid;
+    align-content: start;
+    gap: clamp(1.25rem, 3vh, 2rem);
+    width: min(100%, 68rem);
+    flex: 1;
+    margin-inline: auto;
+    padding-block: clamp(5rem, 10vh, 7rem);
+  }
 
-	.back-link {
-		width: fit-content;
-		color: var(--muted);
-		font-family: system-ui, sans-serif;
-		font-size: 0.9rem;
-		text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-		text-underline-offset: 0.25em;
-	}
+  .back-link {
+    width: fit-content;
+    color: var(--muted);
+    font-family: system-ui, sans-serif;
+    font-size: 0.9rem;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 0.25em;
+  }
 
-	h1 {
-		margin: 0;
-		font-size: clamp(3.5rem, 10vw, 7rem);
-		font-weight: 400;
-		letter-spacing: -0.075em;
-		line-height: 0.98;
-	}
+  h1 {
+    margin: 0;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+  }
 
-	.epigraph {
-		margin: 0;
-		color: var(--muted);
-	}
+  .epigraph {
+    margin: 0;
+    color: var(--muted);
+  }
 
-	.epigraph--top {
-		width: fit-content;
-		margin-left: clamp(0rem, 8vw, 7rem);
-	}
+  .epigraph--top {
+    width: fit-content;
+    margin-left: clamp(0rem, 8vw, 7rem);
+  }
 
-	.epigraph blockquote {
-		margin: 0;
-		font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-		font-style: italic;
-		line-height: 1.6;
-	}
+  .epigraph blockquote {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-style: italic;
+    line-height: 1.6;
+  }
 
-	.epigraph blockquote span {
-		display: block;
-	}
+  .epigraph blockquote span {
+    display: block;
+  }
 
-	.epigraph figcaption {
-		margin-top: 0.65rem;
-		color: var(--accent);
-		font-family: system-ui, sans-serif;
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
-		text-align: right;
-	}
+  .epigraph figcaption {
+    margin-top: 0.65rem;
+    color: var(--accent);
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-align: right;
+  }
 
-	.profile {
-		position: relative;
-		isolation: isolate;
-	}
+  .profile {
+    position: relative;
+    isolation: isolate;
+  }
 
-	.profile-photo {
-		position: absolute;
-		z-index: -1;
-		top: 0;
-		right: 0;
-		width: min(55%, 34rem);
-		height: min(52rem, 100%);
-		overflow: hidden;
-		pointer-events: none;
-	}
+  .profile-photo {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: min(55%, 34rem);
+    height: min(52rem, 100%);
+    overflow: hidden;
+    pointer-events: none;
+  }
 
-	.profile-photo::after {
-		position: absolute;
-		z-index: 1;
-		inset: 0;
-		background:
-			linear-gradient(
-				90deg,
-				var(--sand) 0%,
-				color-mix(in srgb, var(--sand) 45%, transparent) 16%,
-				transparent 48%
-			),
-			linear-gradient(
-				0deg,
-				var(--sand),
-				transparent 18%,
-				transparent 82%,
-				var(--sand)
-			);
-		content: "";
-	}
+  .profile-photo::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        var(--sand) 0%,
+        color-mix(in srgb, var(--sand) 45%, transparent) 16%,
+        transparent 48%
+      ),
+      linear-gradient(
+        0deg,
+        var(--sand),
+        transparent 18%,
+        transparent 82%,
+        var(--sand)
+      );
+    content: "";
+  }
 
-	.profile-photo img {
-		position: relative;
-		z-index: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: 86% 45%;
-		filter: blur(2px) saturate(0.58);
-		transform: scale(1.025);
-	}
+  .profile-photo img {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 86% 45%;
+    filter: blur(2px) saturate(0.58);
+    transform: scale(1.025);
+  }
 
-	.page-content {
-		position: relative;
-		max-width: 46rem;
-		color: var(--muted);
-		font-size: clamp(1.05rem, 2vw, 1.3rem);
-		line-height: 1.65;
-	}
+  .page-content {
+    position: relative;
+    max-width: 46rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.65;
+  }
 
-	.page-content :global(h2) {
-		margin-block: 2rem 0.7rem;
-		color: var(--ink);
-		font-size: 1.2em;
-		font-weight: 400;
-	}
+  .page-content :global(h2) {
+    margin-block: 2rem 0.7rem;
+    color: var(--ink);
+    font-size: 1.2em;
+    font-weight: 400;
+  }
 
-	.page-content :global(p) {
-		margin-block: 0 1rem;
-	}
+  .page-content :global(p) {
+    margin-block: 0 1rem;
+  }
 
-	.page-content :global(.about-note) {
-		margin-top: -0.4rem;
-		color: var(--muted);
-		font-size: 0.88em;
-	}
+  .page-content :global(.about-note) {
+    margin-top: -0.4rem;
+    color: var(--muted);
+    font-size: 0.88em;
+  }
 
-	.page-content :global(.about-history) {
-		margin-block: 2rem 0.7rem;
-		color: var(--muted);
-	}
+  .page-content :global(.about-history) {
+    margin-block: 2rem 0.7rem;
+    color: var(--muted);
+  }
 
-	.page-content :global(.about-history summary) {
-		width: fit-content;
-		color: var(--ink);
-		cursor: pointer;
-		font-size: 1.2em;
-		list-style-position: outside;
-	}
+  .page-content :global(.about-history summary) {
+    width: fit-content;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 1.2em;
+    list-style-position: outside;
+  }
 
-	.page-content :global(.about-history[open] summary) {
-		margin-bottom: 0.7rem;
-	}
+  .page-content :global(.about-history[open] summary) {
+    margin-bottom: 0.7rem;
+  }
 
-	.page-content :global(.about-history p) {
-		margin-block: 0 1rem;
-	}
+  .page-content :global(.about-history p) {
+    margin-block: 0 1rem;
+  }
 
-	.page-content :global(ul) {
-		display: grid;
-		gap: 0.6rem;
-		padding-left: 1.2em;
-	}
+  .page-content :global(ul) {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.2em;
+  }
 
-	.page-content :global(a) {
-		color: var(--ink);
-		text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-		text-underline-offset: 0.25em;
-	}
+  .page-content :global(a) {
+    color: var(--ink);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 0.25em;
+  }
 
-	.boat-sketch {
-		position: relative;
-		width: 100%;
-		margin: 0;
-	}
+  .boat-sketch {
+    position: relative;
+    width: 100%;
+    margin: 0;
+  }
 
-	.boat-sketch::after {
-		position: absolute;
-		z-index: 1;
-		inset: 0;
-		background:
-			linear-gradient(
-				90deg,
-				var(--sand) 0%,
-				transparent 20%,
-				transparent 80%,
-				var(--sand) 100%
-			),
-			linear-gradient(
-				0deg,
-				var(--sand) 0%,
-				transparent 10%,
-				transparent 90%,
-				var(--sand) 100%
-			);
-		content: "";
-		pointer-events: none;
-	}
+  .boat-sketch::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        var(--sand) 0%,
+        transparent 20%,
+        transparent 80%,
+        var(--sand) 100%
+      ),
+      linear-gradient(
+        0deg,
+        var(--sand) 0%,
+        transparent 10%,
+        transparent 90%,
+        var(--sand) 100%
+      );
+    content: "";
+    pointer-events: none;
+  }
 
-	.boat-sketch img {
-		position: relative;
-		z-index: 0;
-		display: block;
-		width: 100%;
-		height: auto;
-	}
+  .boat-sketch img {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 
-	.boat-scene {
-		display: grid;
-		grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.6fr);
-		align-items: center;
-		gap: clamp(1.5rem, 5vw, 4rem);
-		width: min(100%, 60rem);
-		margin: clamp(1rem, 4vw, 3rem) auto 0;
-	}
+  .boat-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.6fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    width: min(100%, 60rem);
+    margin: clamp(1rem, 4vw, 3rem) auto 0;
+  }
 
-	.epigraph--side {
-		width: min(100%, 16rem);
-		justify-self: end;
-		padding-left: 1rem;
-		border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-	}
+  .epigraph--side {
+    width: min(100%, 16rem);
+    justify-self: end;
+    padding-left: 1rem;
+    border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
 
-	.epigraph--side blockquote {
-		font-size: clamp(0.85rem, 1.15vw, 1rem);
-		line-height: 1.55;
-	}
+  .epigraph--side blockquote {
+    font-size: clamp(0.85rem, 1.15vw, 1rem);
+    line-height: 1.55;
+  }
 
-	.epigraph--side figcaption {
-		font-size: 0.68rem;
-	}
+  .epigraph--side figcaption {
+    font-size: 0.68rem;
+  }
 
-	@media (max-width: 600px) {
-		.about-page {
-			padding-block: 5rem 3rem;
-		}
+  @media (max-width: 600px) {
+    .about-page {
+      padding-block: 5rem 3rem;
+    }
 
-		.epigraph--top {
-			margin-left: 1rem;
-		}
+    .epigraph--top {
+      margin-left: 1rem;
+    }
 
-		.profile-photo {
-			width: 52%;
-			height: 24rem;
-			opacity: 0.38;
-		}
+    .profile-photo {
+      width: 52%;
+      height: 24rem;
+      opacity: 0.38;
+    }
 
-		.page-content {
-			max-width: 100%;
-		}
+    .page-content {
+      max-width: 100%;
+    }
 
-		.boat-scene {
-			grid-template-columns: 1fr;
-		}
+    .boat-scene {
+      grid-template-columns: 1fr;
+    }
 
-		.epigraph--side {
-			justify-self: end;
-		}
-	}
+    .epigraph--side {
+      justify-self: end;
+    }
+  }
 </style>
