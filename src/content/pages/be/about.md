@@ -18,17 +18,21 @@ epigraph:
 
 Я Мітя — ваш духоўны друг. Прапаную дапамогу ў гэтай сферы. Мой досвед сціплы, але шчыры і грунтоўны.
 
-## Што за гэтым стаіць
-
-Агульнае апісанне асноўных ідэй ёсць у раздзеле [тэорыі](/be/theory/). А ў [практыце](/be/practice/) непасрэдныя прыклады. А тут — больш дакладна пра магчымыя фарматы [дапамогі](/be/offerings/).
-
-## Удзячнасці
+<details class="quiet-disclosure about-disclosure">
+<summary>Удзячнасці</summary>
 
 Я той, хто ёсць, дзякуючы іншым</br>
 Мая маці падаравала мне жыццё. Мае вучыцелі дапамаглі напоўніць яго сэнсам.</br>
 Дэталі на старонцы [ўдзячнасці](/be/gratitude/).
+</details>
 
-<details class="about-history">
+<details class="quiet-disclosure about-disclosure">
+<summary>Што за гэтым стаіць</summary>
+
+Агульнае апісанне асноўных ідэй ёсць у раздзеле [тэорыі](/be/theory/). А ў [практыце](/be/practice/) непасрэдныя прыклады. А тут — больш дакладна пра магчымыя фарматы [дапамогі](/be/offerings/).
+</details>
+
+<details class="quiet-disclosure about-history">
 <summary>Мая гісторыя</summary>
 
 <p>Распавяду тут пра тое, што наўпрост звязана з тэматыкай сайту.</p>
@@ -48,7 +52,7 @@ epigraph:
 <p>Яна ўжо ёсць і ў табе. Мая мэта - узмацніць яе адчуванне ў кожным.</p>
 </details>
 
-<details class="about-history">
+<details class="quiet-disclosure about-history">
 <summary>Што мне важліва</summary>
 <!-- пра мае каштоўнасці -->
 Гармонія адчуванняў і логікі. </br>
@@ -61,7 +65,9 @@ epigraph:
 <!-- Я рамантык, прагматык і навучаюся праз парадоксы. Бо ім -->
 </details>
 
-## Сувязь
+<details class="quiet-disclosure about-disclosure">
+<summary>Сувязь</summary>
 
 - Email: [jathpr@gmail.com](mailto:jathpr@gmail.com)
 - Instagram: [@mitya_tish](https://www.instagram.com/mitya_tish/)
+</details>

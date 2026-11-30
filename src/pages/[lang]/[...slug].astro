@@ -27,6 +27,7 @@ const { entry } = Astro.props;
 const locale = entry.data.lang;
 const { Content } = await render(entry);
 const isAboutPage = entry.id.endsWith('/about');
+const isPracticeOverview = entry.id === `${locale}/practice`;
 const isAwarenessPage = entry.id.endsWith('/practice/awareness');
 const isBreathingPage = entry.id.endsWith('/practice/breathing');
 const videoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
@@ -51,7 +52,7 @@ const breathingVideoUrl =
 			<Content />
 		</AboutProfile>
 	) : (
-		<main class="content-page">
+		<main class:list={['content-page', isPracticeOverview && 'content-page--practice']}>
 			<PageNavigation locale={locale} />
 			<h1>{entry.data.title}</h1>
 			<article class="page-content">
@@ -90,6 +91,29 @@ const breathingVideoUrl =
 		padding-block: clamp(5rem, 10vh, 7rem);
 	}
 
+	.content-page--practice {
+		grid-template-columns: max-content minmax(0, 1fr);
+		column-gap: clamp(1.5rem, 4vw, 3rem);
+		align-content: center;
+	}
+
+	.content-page--practice :global(.page-navigation) {
+		grid-column: 1 / -1;
+	}
+
+	.content-page--practice h1 {
+		grid-column: 1;
+		grid-row: 2;
+		align-self: start;
+		font-size: clamp(3rem, 7vw, 5rem);
+	}
+
+	.content-page--practice .page-content {
+		grid-column: 2;
+		grid-row: 2;
+		max-width: none;
+	}
+
 	h1 {
 		margin: 0;
 		font-size: clamp(3.5rem, 10vw, 7rem);
@@ -112,6 +136,44 @@ const breathingVideoUrl =
 		font-weight: 400;
 	}
 
+	.page-content :global(details.quiet-disclosure) {
+		margin-block: 1.5rem;
+	}
+
+	.page-content :global(details.quiet-disclosure > summary) {
+		display: flex;
+		width: fit-content;
+		max-width: 100%;
+		align-items: baseline;
+		gap: 0.65rem;
+		color: var(--ink);
+		cursor: pointer;
+		font-size: 1.2em;
+		font-weight: 400;
+		list-style: none;
+	}
+
+	.page-content :global(details.quiet-disclosure > summary::-webkit-details-marker) {
+		display: none;
+	}
+
+	.page-content :global(details.quiet-disclosure > summary::after) {
+		color: var(--accent);
+		content: "+";
+		font-family: system-ui, sans-serif;
+		font-size: 0.72em;
+		opacity: 0.58;
+		transition: opacity 160ms ease;
+	}
+
+	.page-content :global(details.quiet-disclosure[open] > summary::after) {
+		content: "−";
+	}
+
+	.page-content :global(details.quiet-disclosure > summary:hover::after) {
+		opacity: 1;
+	}
+
 	.page-content :global(p) {
 		margin-block: 0 1rem;
 	}
@@ -130,5 +192,17 @@ const breathingVideoUrl =
 
 	.page-content :global([data-video-player]) {
 		margin-top: 2rem;
+	}
+
+	@media (max-width: 850px) {
+		.content-page--practice {
+			grid-template-columns: 1fr;
+		}
+
+		.content-page--practice h1,
+		.content-page--practice .page-content {
+			grid-column: 1;
+			grid-row: auto;
+		}
 	}
 </style>

@@ -181,6 +181,44 @@ const { title, locale, epigraph } = Astro.props;
     font-weight: 400;
   }
 
+  .page-content :global(details.quiet-disclosure) {
+    margin-block: 2rem;
+  }
+
+  .page-content :global(details.quiet-disclosure > summary) {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: baseline;
+    gap: 0.65rem;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 400;
+    list-style: none;
+  }
+
+  .page-content :global(details.quiet-disclosure > summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  .page-content :global(details.quiet-disclosure > summary::after) {
+    color: var(--accent);
+    content: "+";
+    font-family: system-ui, sans-serif;
+    font-size: 0.72em;
+    opacity: 0.58;
+    transition: opacity 160ms ease;
+  }
+
+  .page-content :global(details.quiet-disclosure[open] > summary::after) {
+    content: "−";
+  }
+
+  .page-content :global(details.quiet-disclosure > summary:hover::after) {
+    opacity: 1;
+  }
+
   .page-content :global(p) {
     margin-block: 0 1rem;
   }

@@ -15,41 +15,31 @@ const navigationLabel =
 	class="page-navigation"
 	aria-label={navigationLabel}
 >
-	<button class="back-link" type="button" data-page-back>
-		<span aria-hidden="true">←</span>
-		{messages[locale].back}
-	</button>
-	<a class="home-link" href={`/${locale}/`}>
+	<a class="section-link" href={`/${locale}/theory/`}>
+		{messages[locale].navigation.theory}
+	</a>
+	<a class="home-link" href={`/${locale}/`} aria-label={messages[locale].home}>
 		<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 			<path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6V10Z" />
 		</svg>
 		{messages[locale].home}
 	</a>
+	<a class="section-link" href={`/${locale}/practice/`}>
+		{messages[locale].navigation.practice}
+	</a>
 </nav>
-
-<script>
-	document.querySelectorAll<HTMLButtonElement>('[data-page-back]').forEach((button) => {
-		button.addEventListener('click', () => {
-			if (window.history.length > 1) {
-				window.history.back();
-				return;
-			}
-
-			window.location.assign(button.nextElementSibling?.getAttribute('href') ?? '/');
-		});
-	});
-</script>
 
 <style>
 	.page-navigation {
-		display: flex;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
-		gap: 1.1rem;
+		gap: 1rem;
 		font-family: system-ui, sans-serif;
 		font-size: 0.9rem;
 	}
 
-	.back-link,
+	.section-link,
 	.home-link {
 		display: inline-flex;
 		width: fit-content;
@@ -64,8 +54,12 @@ const navigationLabel =
 		text-underline-offset: 0.25em;
 	}
 
-	.back-link {
-		cursor: pointer;
+	.section-link:last-child {
+		justify-self: end;
+	}
+
+	.home-link {
+		justify-self: center;
 	}
 
 	.home-link svg {
@@ -77,7 +71,7 @@ const navigationLabel =
 		stroke-width: 1.5;
 	}
 
-	.back-link:hover,
+	.section-link:hover,
 	.home-link:hover {
 		color: var(--ink);
 		text-decoration: underline;

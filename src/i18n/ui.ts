@@ -18,7 +18,6 @@ export const messages: Record<
 		awarenessLink: string;
 		videoUnavailable: string;
 		videoPlaceholderSubtitle: string;
-		back: string;
 		home: string;
 		toggleTheme: string;
 		navigation: {
@@ -36,7 +35,6 @@ export const messages: Record<
 		awarenessLink: 'Прысутнасць',
 		videoUnavailable: 'Відэа часова недаступнае.',
 		videoPlaceholderSubtitle: 'Гэта навык быць. Тое, што ўжо ёсць у кожнага, але не кожны заўважае.',
-		back: 'Назад',
 		home: 'Дамоў',
 		toggleTheme: 'Змяніць тэму сайта',
 		navigation: {
@@ -53,7 +51,6 @@ export const messages: Record<
 		awarenessLink: 'Присутствие',
 		videoUnavailable: 'Видео временно недоступно.',
 		videoPlaceholderSubtitle: 'Это навык быть. Он уже есть у каждого, но не каждый его замечает.',
-		back: 'Назад',
 		home: 'Домой',
 		toggleTheme: 'Сменить тему сайта',
 		navigation: {
@@ -70,7 +67,6 @@ export const messages: Record<
 		awarenessLink: 'Awareness',
 		videoUnavailable: 'The video is temporarily unavailable.',
 		videoPlaceholderSubtitle: 'Presence is the ability to be. It is already here in everyone, though not everyone notices it.',
-		back: 'Back',
 		home: 'Home',
 		toggleTheme: 'Toggle site theme',
 		navigation: {

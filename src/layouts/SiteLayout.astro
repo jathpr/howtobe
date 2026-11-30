@@ -53,7 +53,20 @@ const pathForLocale = (language: (typeof locales)[number]) =>
                 fill="none"
                 aria-hidden="true"
               >
+                <defs>
+                  <clipPath id="moon-disc-clip">
+                    <circle cx="24" cy="24" r="15" />
+                  </clipPath>
+                </defs>
                 <circle cx="24" cy="24" r="15" />
+                <circle
+                  class="moon-phase"
+                  cx="60"
+                  cy="24"
+                  r="15"
+                  clip-path="url(#moon-disc-clip)"
+                />
+                <circle class="moon-outline" cx="24" cy="24" r="15" />
               </svg>
             </button>
           </header>
@@ -107,7 +120,6 @@ const pathForLocale = (language: (typeof locales)[number]) =>
                     <details class="nav-group">
                       <summary>{messages[locale].navigation.theory}</summary>
                       <div class="nav-submenu">
-                        <a href="/be/theory/">Пра тэорыю</a>
                         <a href="/be/theory/approach/">Падыход</a>
                         <a href="/be/theory/journey/">Шлях</a>
                         <a href="/be/theory/locate/">Дзе я зараз?</a>
@@ -118,7 +130,6 @@ const pathForLocale = (language: (typeof locales)[number]) =>
                     <details class="nav-group">
                       <summary>{messages[locale].navigation.practice}</summary>
                       <div class="nav-submenu">
-                        <a href="/be/practice/">Пра практыку</a>
                         <a href="/be/practice/preparations/">Падрыхтоўка</a>
                         <a href="/be/practice/motivation/">Матывацыя</a>
                         <a href="/be/practice/breathing/">Дыханне</a>
@@ -158,17 +169,21 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     --ink: #302c25;
     --muted: #746b5c;
     --accent: #8b6c42;
+    --theme-transition-duration: 3s;
+    --boat-bottom-offset: -0.37rem;
     --site-background:
       radial-gradient(
         ellipse at 82% 18%,
         rgb(255 255 255 / 38%),
         transparent 29%
       ),
-      linear-gradient(145deg, rgb(255 255 255 / 22%), transparent 62%),
-      var(--sand);
+      linear-gradient(145deg, rgb(255 255 255 / 22%), transparent 62%);
     font-family: Georgia, "Times New Roman", serif;
     color: var(--ink);
-    background: var(--sand);
+    background-color: var(--sand);
+    transition:
+      color var(--theme-transition-duration) ease,
+      background-color var(--theme-transition-duration) ease;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
@@ -179,23 +194,40 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     --ink: #38383b;
     --muted: #65656a;
     --accent: #766b6b;
-    --site-background:
-      radial-gradient(
-        ellipse at 82% 18%,
-        rgb(255 255 255 / 55%),
-        transparent 29%
-      ),
-      linear-gradient(145deg, rgb(255 255 255 / 26%), transparent 62%),
-      var(--sand);
   }
 
   * {
     box-sizing: border-box;
   }
 
+  :where(
+    body,
+    a,
+    button,
+    summary,
+    h1,
+    h2,
+    .page-content,
+    .site-footer,
+    .nav-submenu,
+    .header-moon circle,
+    .boat-hull,
+    .boat-sail,
+    .boat-mast
+  ) {
+    transition:
+      color var(--theme-transition-duration) ease,
+      background-color var(--theme-transition-duration) ease,
+      border-color var(--theme-transition-duration) ease,
+      fill var(--theme-transition-duration) ease,
+      stroke var(--theme-transition-duration) ease;
+  }
+
   body {
     min-height: 100vh;
     margin: 0;
+    background-color: var(--sand);
+    color: var(--ink);
   }
 
   a {
@@ -210,7 +242,16 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     min-height: 100svh;
     overflow: hidden;
     padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 7vw, 7rem) 7rem;
-    background: var(--site-background);
+    background-color: var(--sand);
+    background-image: var(--site-background);
+    transition: background-color var(--theme-transition-duration) ease;
+  }
+
+  .site-shell.is-content-fit {
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
   .site-header,
@@ -253,6 +294,42 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     fill: rgb(255 255 255 / 52%);
     stroke: var(--accent);
     stroke-width: 1.3;
+  }
+
+  .header-moon .moon-phase {
+    fill: var(--sand);
+    stroke: none;
+    transform-box: view-box;
+  }
+
+  .header-moon .moon-outline {
+    fill: none;
+  }
+
+  .theme-toggle:disabled {
+    cursor: wait;
+    opacity: 0.8;
+  }
+
+  .theme-toggle.is-transitioning .moon-phase {
+    animation: moon-cycle var(--theme-transition-duration) ease-in-out;
+  }
+
+  @keyframes moon-cycle {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    50% {
+      transform: translateX(-75%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --theme-transition-duration: 0s;
+    }
   }
 
   .boat-hull,
@@ -342,7 +419,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     padding: 0.9rem clamp(1.25rem, 7vw, 7rem);
     min-height: 3.5rem;
     border-top: 1px solid color-mix(in srgb, var(--muted) 18%, transparent);
-    background: color-mix(in srgb, var(--sand) 86%, transparent);
+    background-color: color-mix(in srgb, var(--sand) 86%, transparent);
     backdrop-filter: blur(14px);
     color: var(--muted);
     font-size: 0.75rem;
@@ -361,7 +438,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   .footer-boat {
     position: absolute;
     z-index: 2;
-    bottom: -0.534rem;
+    bottom: var(--boat-bottom-offset);
     left: -2.5rem;
     width: 2.5rem;
     height: auto;
@@ -449,10 +526,26 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   const themeToggle =
     document.querySelector<HTMLButtonElement>(".theme-toggle");
   themeToggle?.addEventListener("click", () => {
+    if (themeToggle.disabled) return;
+
     const nextTheme =
       document.documentElement.dataset.theme === "sketch" ? "sand" : "sketch";
+    const rootStyles = window.getComputedStyle(document.documentElement);
+    const durationValue = rootStyles
+      .getPropertyValue("--theme-transition-duration")
+      .trim();
+    const durationMs = durationValue.endsWith("ms")
+      ? Number.parseFloat(durationValue)
+      : Number.parseFloat(durationValue) * 1000;
+
+    themeToggle.disabled = true;
+    themeToggle.classList.add("is-transitioning");
     document.documentElement.dataset.theme = nextTheme;
     localStorage.setItem("site-theme", nextTheme);
+    window.setTimeout(() => {
+      themeToggle.disabled = false;
+      themeToggle.classList.remove("is-transitioning");
+    }, durationMs);
   });
 
   const navGroups = Array.from(
@@ -489,5 +582,23 @@ const pathForLocale = (language: (typeof locales)[number]) =>
 
     boat.style.left = "-2.5rem";
     window.setTimeout(startSailing, boatWaitDuration);
+  }
+
+  const siteShell = document.querySelector<HTMLElement>(".site-shell");
+  const pageMain = siteShell?.querySelector<HTMLElement>("main");
+  if (siteShell && pageMain) {
+    const updatePageFit = () => {
+      window.requestAnimationFrame(() => {
+        siteShell.classList.toggle(
+          "is-content-fit",
+          siteShell.scrollHeight <= window.innerHeight,
+        );
+      });
+    };
+
+    updatePageFit();
+    window.addEventListener("resize", updatePageFit);
+    document.addEventListener("toggle", updatePageFit, true);
+    new ResizeObserver(updatePageFit).observe(pageMain);
   }
 </script>
