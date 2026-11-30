@@ -23,7 +23,7 @@ Astro запусціць лакальны сервер, звычайна на <h
 - `src/components/VideoPlayer.astro` — агульны натыўны відэапрайгравальнік для практык.
 - `src/content.config.ts` — схема Markdown-старонак і іх праверка.
 - `src/content/pages/{be,ru,en}/` — кантэнт асобна для кожнай мовы; шлях файла вызначае URL. Напрыклад, `be/theory/kindness.md` становіцца `/be/theory/kindness/`.
-- `src/pages/[lang]/awareness.astro` — старонка відэа для кожнай мовы. Крыніца відэа задаецца праз `PUBLIC_VIDEO_BASE_URL`.
+- `src/content/pages/<lang>/practice/awareness.md` — старонка прысутнасці на кожнай мове. Крыніца відэа задаецца праз `PUBLIC_VIDEO_BASE_URL`.
 - `src/pages/[lang]/[...slug].astro` — дадае відэа дыхання да беларускай практыкі.
 - `src/i18n/ui.ts` — пераклады кароткіх элементаў інтэрфейсу і спіс падтрымліваемых моў.
 - `src/layouts/SiteLayout.astro` — агульная HTML-абалонка; выставіць правільны `lang` і метададзеныя старонкі.
@@ -113,7 +113,7 @@ npx wrangler r2 object put howtobe-media/awareness/new-video.mp4 \
 
 `--remote` важны: без яго Wrangler можа запісаць файл толькі ў лакальнае сховішча для распрацоўкі. Вялікі файл можа загружацца доўга; калі Cloudflare адказвае `429 Too Many Requests`, пачакай перад паўторнай спробай або загрузі яго праз Dashboard. Пасля загрузкі правер, што Worker аддае `200` для `HEAD` і `206` для запыту з `Range`.
 
-Для відэа выкарыстоўваюцца URL Worker-а `awareness/awareness.mp4` (прысутнасць), `awareness/breath.mp4` (дыханне) і `awareness/demo_be.mp4` (дэманстрацыя для іншых моў). Пакуль Cloudflare не дазваляе стварыць правільна названы аб'ект (`429 Too Many Requests` у Wrangler і `403` у Dashboard), Worker перанакіроўвае першы URL на наяўны аб'ект `awareness/awarness.mp4`. Пасля паспяховага стварэння правільнай копіі ў R2 змяні гэтае супастаўленне ў `cloudflare/video-worker/src/index.js` на `awareness/awareness.mp4` і толькі тады выдалі стары аб'ект.
+Для відэа выкарыстоўваюцца URL Worker-а `awareness/awareness.mp4` (прысутнасць), `awareness/breath.mp4` (дыханне) і `awareness/demo_be.mp4` (дэманстрацыя для іншых моў). Публічны URL `awareness/awareness.mp4` супастаўляецца з аб'ектам R2 з тым жа дакладным ключом. Пасля змены маршруту разгарні Worker і правер, што `HEAD` вяртае `200`, а запыт з `Range` — `206`.
 
 R2 — не hard cap па кошце: падпіска каштуе $0 у межах квоты, але Cloudflare спаганяе плату за выкарыстанне звыш яе. Захоўвай сумарна менш за 10 GB у Standard storage. Бясплатныя 10 GB-месяцаў — гэта сярэдні аб'ём захоўвання за месяц; цяперашні файл займае каля 0,035 GB. Перадача з R2 не мае платы за bandwidth. Не пераключай Worker на платны план, калі патрэбная блакіроўка пасля бясплатнага ліміту.
 

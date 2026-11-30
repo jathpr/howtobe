@@ -42,21 +42,22 @@ const { src, unavailableText, placeholderSubtitle } = Astro.props;
 	)}
 </div>
 
-<script>
-	document.querySelectorAll<HTMLVideoElement>('[data-video-player] video').forEach((video) => {
-		const notice = video.parentElement?.querySelector<HTMLElement>('[data-video-error]');
-		const source = video.querySelector('source');
+<script data-astro-rerun>
+	document.querySelectorAll('[data-video-player] video').forEach((video) => {
+		const media = /** @type {HTMLVideoElement} */ (video);
+		const notice = /** @type {HTMLElement | null} */ (media.parentElement?.querySelector('[data-video-error]') ?? null);
+		const source = media.querySelector('source');
 		const showUnavailable = () => {
-			video.hidden = true;
+			media.hidden = true;
 			if (notice) notice.hidden = false;
 		};
-		video.addEventListener('error', showUnavailable);
+		media.addEventListener('error', showUnavailable);
 		source?.addEventListener('error', showUnavailable);
-		if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+		if (media.error || media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
 			showUnavailable();
 		}
 		window.setTimeout(() => {
-			if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+			if (media.error || media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
 				showUnavailable();
 			}
 		}, 1500);

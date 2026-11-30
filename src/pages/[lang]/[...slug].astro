@@ -73,17 +73,19 @@ const breathingVideoUrl =
 </SiteLayout>
 
 {isAwarenessPage && (
-	<script>
-		const slot = document.querySelector('[data-video-slot]');
-		const player = document.querySelector('[data-video-player]');
-		if (slot && player) slot.replaceWith(player);
+	<script data-astro-rerun>
+		(() => {
+			const slot = document.querySelector('[data-video-slot]');
+			const player = document.querySelector('[data-video-player]');
+			if (slot && player) slot.replaceWith(player);
+		})();
 	</script>
 )}
 
 <style>
 	.content-page {
 		display: grid;
-		align-content: center;
+		align-content: start;
 		gap: clamp(1.25rem, 3vh, 2rem);
 		width: min(100%, 56rem);
 		flex: 1;
@@ -118,6 +120,10 @@ const breathingVideoUrl =
 		font-weight: 400;
 		letter-spacing: -0.075em;
 		line-height: 0.98;
+	}
+
+	.content-page > h1 {
+		min-height: clamp(3.5rem, 10vw, 7rem);
 	}
 
 	.page-content {

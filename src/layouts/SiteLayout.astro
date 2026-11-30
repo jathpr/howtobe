@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import type { Locale } from "../i18n/ui";
 import { languageNames, locales, messages } from "../i18n/ui";
 
@@ -29,6 +30,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title} — howtobe</title>
+    <ClientRouter />
     <script is:inline>
       const savedTheme = localStorage.getItem("site-theme");
       document.documentElement.dataset.theme =
@@ -41,7 +43,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     {
       showChrome ? (
         <>
-          <header class="site-header">
+          <header class="site-header" transition:persist="site-header">
             <button
               class="theme-toggle"
               type="button"
@@ -182,9 +184,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     font-family: Georgia, "Times New Roman", serif;
     color: var(--ink);
     background-color: var(--sand);
-    transition:
-      color var(--theme-transition-duration) ease,
-      background-color var(--theme-transition-duration) ease;
+    background-color: var(--sand);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
@@ -201,21 +201,19 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     box-sizing: border-box;
   }
 
-  :where(
-    body,
-    a,
-    button,
-    summary,
-    h1,
-    h2,
-    .page-content,
-    .site-footer,
-    .nav-submenu,
-    .header-moon circle,
-    .boat-hull,
-    .boat-sail,
-    .boat-mast
-  ) {
+  :root.is-theme-transitioning body,
+  :root.is-theme-transitioning a,
+  :root.is-theme-transitioning button,
+  :root.is-theme-transitioning summary,
+  :root.is-theme-transitioning h1,
+  :root.is-theme-transitioning h2,
+  :root.is-theme-transitioning .page-content,
+  :root.is-theme-transitioning .site-footer,
+  :root.is-theme-transitioning .nav-submenu,
+  :root.is-theme-transitioning .header-moon circle,
+  :root.is-theme-transitioning .boat-hull,
+  :root.is-theme-transitioning .boat-sail,
+  :root.is-theme-transitioning .boat-mast {
     transition:
       color var(--theme-transition-duration) ease,
       background-color var(--theme-transition-duration) ease,
@@ -245,6 +243,9 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 7vw, 7rem) 7rem;
     background-color: var(--sand);
     background-image: var(--site-background);
+  }
+
+  :root.is-theme-transitioning .site-shell {
     transition: background-color var(--theme-transition-duration) ease;
   }
 
@@ -307,7 +308,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   }
 
   .theme-toggle:disabled {
-    cursor: pointer;
+    pointer-events: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -507,93 +508,145 @@ const pathForLocale = (language: (typeof locales)[number]) =>
 </style>
 
 <script>
-  const themeToggle =
-    document.querySelector<HTMLButtonElement>(".theme-toggle");
-  const moonPhase = document.querySelector<SVGCircleElement>(".moon-phase");
-  const moonSvg = document.querySelector<SVGSVGElement>(".header-moon");
-  themeToggle?.addEventListener("click", () => {
-    if (themeToggle.disabled) return;
+  let themeTimer: number | undefined;
+  let boatTimer: number | undefined;
+  let boatAnimation: Animation | undefined;
+  let pageFitObserver: ResizeObserver | undefined;
 
-    const nextTheme =
-      document.documentElement.dataset.theme === "sketch" ? "sand" : "sketch";
-    const rootStyles = window.getComputedStyle(document.documentElement);
-    const durationValue = rootStyles
-      .getPropertyValue("--theme-transition-duration")
-      .trim();
-    const durationMs = durationValue.endsWith("ms")
-      ? Number.parseFloat(durationValue)
-      : Number.parseFloat(durationValue) * 1000;
+  const updatePageFit = () => {
+    const siteShell = document.querySelector<HTMLElement>(".site-shell");
+    if (!siteShell?.querySelector("main")) return;
 
-    themeToggle.disabled = true;
-    if (moonPhase && moonSvg) {
-      const travelDistance = 36 * (moonSvg.getBoundingClientRect().width / 48);
-      moonPhase.animate(
-        [
-          { transform: "translateX(0px)" },
-          { transform: `translateX(-${travelDistance}px)` },
-          { transform: "translateX(0px)" },
-        ],
-        { duration: durationMs, easing: "ease-in-out" },
+    window.requestAnimationFrame(() => {
+      siteShell.classList.toggle(
+        "is-content-fit",
+        siteShell.scrollHeight <= window.innerHeight,
       );
-    }
-    document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("site-theme", nextTheme);
-    window.setTimeout(() => {
-      themeToggle.disabled = false;
-    }, durationMs);
-  });
+    });
+  };
 
-  const navGroups = Array.from(
-    document.querySelectorAll<HTMLDetailsElement>(".nav-group"),
-  );
-  navGroups.forEach((group) => {
-    group.addEventListener("toggle", () => {
-      if (!group.open) return;
-      navGroups.forEach((otherGroup) => {
-        if (otherGroup !== group) otherGroup.open = false;
+  window.addEventListener("resize", updatePageFit);
+  document.addEventListener("toggle", updatePageFit, true);
+
+  const setupPage = () => {
+    pageFitObserver?.disconnect();
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("site-theme");
+    root.dataset.theme =
+      savedTheme === "sand" || savedTheme === "sketch"
+        ? savedTheme
+        : (root.dataset.defaultTheme ?? "sand");
+
+    const themeToggle =
+      document.querySelector<HTMLButtonElement>(".theme-toggle");
+    const moonPhase = document.querySelector<SVGCircleElement>(".moon-phase");
+    themeToggle?.setAttribute(
+      "aria-label",
+      root.lang === "be"
+        ? "Змяніць тэму сайта"
+        : root.lang === "ru"
+          ? "Сменить тему сайта"
+          : "Toggle site theme",
+    );
+
+    if (themeToggle && !themeToggle.dataset.themeListener) {
+      themeToggle.dataset.themeListener = "true";
+      themeToggle.addEventListener("click", () => {
+        if (themeToggle.disabled) return;
+
+        const nextTheme =
+          root.dataset.theme === "sketch" ? "sand" : "sketch";
+        const durationValue = window
+          .getComputedStyle(root)
+          .getPropertyValue("--theme-transition-duration")
+          .trim();
+        const durationMs = durationValue.endsWith("ms")
+          ? Number.parseFloat(durationValue)
+          : Number.parseFloat(durationValue) * 1000;
+
+        themeToggle.disabled = true;
+        root.classList.add("is-theme-transitioning");
+        root.dataset.theme = nextTheme;
+        localStorage.setItem("site-theme", nextTheme);
+
+        if (themeTimer !== undefined) window.clearTimeout(themeTimer);
+        themeTimer = window.setTimeout(() => {
+          themeToggle.disabled = false;
+          root.classList.remove("is-theme-transitioning");
+          themeTimer = undefined;
+        }, durationMs);
+
+        if (moonPhase && durationMs > 0) {
+          const startedAt = performance.now();
+          const fullMoonX = 60;
+          const newMoonX = 24;
+          const animateMoon = (now: number) => {
+            const progress = Math.min((now - startedAt) / durationMs, 1);
+            const eased = 0.5 - Math.cos(progress * Math.PI) / 2;
+            const phase = eased <= 0.5 ? eased * 2 : (1 - eased) * 2;
+            moonPhase.cx.baseVal.value =
+              fullMoonX + (newMoonX - fullMoonX) * phase;
+
+            if (progress < 1) {
+              window.requestAnimationFrame(animateMoon);
+            } else {
+              moonPhase.cx.baseVal.value = fullMoonX;
+            }
+          };
+
+          window.requestAnimationFrame(animateMoon);
+        }
+      });
+    }
+
+    const navGroups = Array.from(
+      document.querySelectorAll<HTMLDetailsElement>(".nav-group"),
+    );
+    navGroups.forEach((group) => {
+      group.addEventListener("toggle", () => {
+        if (!group.open) return;
+        navGroups.forEach((otherGroup) => {
+          if (otherGroup !== group) otherGroup.open = false;
+        });
       });
     });
-  });
 
-  const boat = document.querySelector<HTMLElement>(".footer-boat");
-  if (boat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // Adjust these two durations to speed up or slow down the boat cycle.
-    const boatWaitDuration = 3 * 60 * 1000;
-    const boatSailDuration = 7 * 60 * 1000;
+    if (boatTimer !== undefined) window.clearTimeout(boatTimer);
+    boatAnimation?.cancel();
+    const boat = document.querySelector<HTMLElement>(".footer-boat");
+    if (boat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Adjust these two durations to speed up or slow down the boat cycle.
+      const boatWaitDuration = 3 * 60 * 1000;
+      const boatSailDuration = 7 * 60 * 1000;
 
-    const startSailing = () => {
-      boat.style.opacity = "1";
-      const animation = boat.animate([{ left: "-2.5rem" }, { left: "100%" }], {
-        duration: boatSailDuration,
-        easing: "linear",
-      });
-      animation.onfinish = () => {
-        boat.style.opacity = "0";
-        boat.style.left = "-2.5rem";
-        animation.cancel();
-        window.setTimeout(startSailing, boatWaitDuration);
+      const startSailing = () => {
+        boat.style.opacity = "1";
+        const animation = boat.animate([{ left: "-2.5rem" }, { left: "100%" }], {
+          duration: boatSailDuration,
+          easing: "linear",
+        });
+        boatAnimation = animation;
+        animation.onfinish = () => {
+          boat.style.opacity = "0";
+          boat.style.left = "-2.5rem";
+          animation.cancel();
+          boatTimer = window.setTimeout(startSailing, boatWaitDuration);
+        };
       };
-    };
 
-    boat.style.left = "-2.5rem";
-    window.setTimeout(startSailing, boatWaitDuration);
-  }
+      boat.style.left = "-2.5rem";
+      boatTimer = window.setTimeout(startSailing, boatWaitDuration);
+    }
 
-  const siteShell = document.querySelector<HTMLElement>(".site-shell");
-  const pageMain = siteShell?.querySelector<HTMLElement>("main");
-  if (siteShell && pageMain) {
-    const updatePageFit = () => {
-      window.requestAnimationFrame(() => {
-        siteShell.classList.toggle(
-          "is-content-fit",
-          siteShell.scrollHeight <= window.innerHeight,
-        );
-      });
-    };
+    const siteShell = document.querySelector<HTMLElement>(".site-shell");
+    const pageMain = siteShell?.querySelector<HTMLElement>("main");
+    if (siteShell && pageMain) {
+      updatePageFit();
+      pageFitObserver = new ResizeObserver(updatePageFit);
+      pageFitObserver.observe(pageMain);
+    }
+  };
 
-    updatePageFit();
-    window.addEventListener("resize", updatePageFit);
-    document.addEventListener("toggle", updatePageFit, true);
-    new ResizeObserver(updatePageFit).observe(pageMain);
-  }
+  document.addEventListener("astro:page-load", setupPage);
+  setupPage();
 </script>
