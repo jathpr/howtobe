@@ -5,7 +5,9 @@ const timings = {
   footerBoatSail: 7 * 60 * 1000,
   lotusBoatInterval: 60 * 1000,
   lotusBoatSail: 8 * 1000,
-  moonShadowFade: 350,
+  moonShadowSpeedUp: 500,
+  moonShadowHold: 500,
+  moonShadowFade: 700,
 };
 
 let themeTimer: number | undefined;
@@ -59,6 +61,8 @@ const createMoonShadowPath = (progress: number) => {
 const animateMoonShadow = (
   moonShadow: SVGPathElement,
   duration: number,
+  hold: number,
+  fadeDuration: number,
   onComplete: () => void,
 ) => {
   const startedAt = performance.now();
@@ -73,18 +77,20 @@ const animateMoonShadow = (
       return;
     }
 
-    const fade = moonShadow.animate(
-      [{ opacity: 1 }, { opacity: 0 }],
-      {
-        duration: duration === 0 ? 0 : timings.moonShadowFade,
-        easing: "ease-out",
+    window.setTimeout(
+      () => {
+        const fade = moonShadow.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: fadeDuration, easing: "ease-out" },
+        );
+        fade.onfinish = () => {
+          moonShadow.setAttribute("d", "");
+          moonShadow.style.opacity = "";
+          onComplete();
+        };
       },
+      hold,
     );
-    fade.onfinish = () => {
-      moonShadow.setAttribute("d", "");
-      moonShadow.style.opacity = "";
-      onComplete();
-    };
   };
 
   window.requestAnimationFrame(animate);
@@ -98,7 +104,13 @@ const setupThemeToggle = (root: HTMLElement, button: HTMLButtonElement) => {
     if (button.disabled) return;
 
     const nextTheme = root.dataset.theme === "sketch" ? "sand" : "sketch";
-    const duration = getThemeTransitionDuration(root);
+    const themeDuration = getThemeTransitionDuration(root);
+    const shadowDuration = Math.max(
+      0,
+      themeDuration - timings.moonShadowSpeedUp,
+    );
+    const shadowHold = themeDuration === 0 ? 0 : timings.moonShadowHold;
+    const shadowFade = themeDuration === 0 ? 0 : timings.moonShadowFade;
     const moonShadow = document.querySelector<SVGPathElement>(".moon-phase");
 
     button.disabled = true;
@@ -111,10 +123,10 @@ const setupThemeToggle = (root: HTMLElement, button: HTMLButtonElement) => {
       button.disabled = false;
       root.classList.remove("is-theme-transitioning");
       themeTimer = undefined;
-    }, duration + timings.moonShadowFade);
+    }, shadowDuration + shadowHold + shadowFade);
 
     if (moonShadow) {
-      animateMoonShadow(moonShadow, duration, () => {
+      animateMoonShadow(moonShadow, shadowDuration, shadowHold, shadowFade, () => {
         if (themeTimer !== undefined) {
           window.clearTimeout(themeTimer);
         }
@@ -157,7 +169,7 @@ const addMoonPetal = (index: number, finalPetal: boolean) => {
   const angle = finalPetal
     ? 0
     : Math.PI / 4 + (index * Math.PI) / 4;
-  const petalRootRadius = center.radius - 3;
+  const petalRootRadius = center.radius + 3.5;
   const x = center.x + Math.cos(angle) * petalRootRadius;
   const y = center.y + Math.sin(angle) * petalRootRadius;
   const rotation = (angle * 180) / Math.PI + 90;
@@ -166,7 +178,7 @@ const addMoonPetal = (index: number, finalPetal: boolean) => {
   petal.setAttribute("class", "lotus-petal");
   petal.setAttribute(
     "d",
-    "M 0 2 C -6 -4 -6 -12 0 -18 C 6 -12 6 -4 0 2 Z",
+    "M 0 2 C -14 -5 -28 -18 0 -32 C 28 -18 14 -5 0 2 Z",
   );
   petal.setAttribute("transform", `translate(${x} ${y}) rotate(${rotation})`);
   overlay.append(petal);
@@ -175,7 +187,7 @@ const addMoonPetal = (index: number, finalPetal: boolean) => {
   innerPetal.setAttribute("class", "lotus-petal-inner");
   innerPetal.setAttribute(
     "d",
-    "M 0 0 C -3 -4 -3 -10 0 -15 C 3 -10 3 -4 0 0",
+    "M 0 0 C -9 -5 -19 -15 0 -27 C 19 -15 9 -5 0 0",
   );
   innerPetal.setAttribute(
     "transform",

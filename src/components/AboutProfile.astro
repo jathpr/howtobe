@@ -80,6 +80,11 @@ const { title, locale, epigraph } = Astro.props;
     padding-block: clamp(5rem, 10vh, 7rem);
   }
 
+  .about-page :global(.page-navigation) {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+  }
+
   h1 {
     margin: 0;
     font-size: clamp(3.5rem, 10vw, 7rem);
