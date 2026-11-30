@@ -57,7 +57,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
               >
                 <defs>
                   <clipPath id="moon-disc-clip">
-                    <circle cx="24" cy="24" r="15" />
+                    <circle class="moon-disc" cx="24" cy="24" r="15" />
                   </clipPath>
                 </defs>
                 <circle cx="24" cy="24" r="15" />
@@ -69,6 +69,12 @@ const pathForLocale = (language: (typeof locales)[number]) =>
               </svg>
             </button>
           </header>
+
+          <svg
+            class="lunar-petals"
+            aria-hidden="true"
+            transition:persist="lunar-petals"
+          />
 
           <svg
             class="lunar-journey"
@@ -311,14 +317,18 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     stroke-width: 1.3;
   }
 
+  .header-moon .moon-disc {
+    fill: var(--sand-light);
+  }
+
   .header-moon .moon-phase {
     fill: var(--sand);
     stroke: none;
   }
 
+  .lunar-petals,
   .lunar-journey {
     position: fixed;
-    z-index: 21;
     inset: 0;
     width: 100vw;
     height: 100vh;
@@ -326,12 +336,28 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     pointer-events: none;
   }
 
-  .lunar-journey .lotus-petal,
+  .lunar-petals {
+    z-index: 19;
+  }
+
+  .lunar-journey {
+    z-index: 21;
+  }
+
+  .lunar-petals .lotus-petal,
   .lunar-journey .journey-boat {
     fill: var(--sand);
     stroke: var(--accent);
     stroke-linejoin: round;
     stroke-width: 1;
+  }
+
+  .lunar-petals .lotus-petal-inner {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-width: 0.65;
+    opacity: 0.75;
   }
 
   .lunar-journey .moon-track {
@@ -550,48 +576,9 @@ const pathForLocale = (language: (typeof locales)[number]) =>
 </style>
 
 <script>
-  let themeTimer: number | undefined;
-  let boatTimer: number | undefined;
-  let boatAnimation: Animation | undefined;
-  let lotusTimer: number | undefined;
-  let lotusAnimationFrame = 0;
-  let lotusBoatsArrived = 0;
-  let lotusJourneyScheduled = false;
-  let lotusJourneyFinished = false;
-  let moonPhaseProgress = 0;
+  import { setupLunarJourney } from "../scripts/lunar-journey";
+
   let pageFitObserver: ResizeObserver | undefined;
-
-  const renderMoonPhase = (progress: number) => {
-    const moonPhase = document.querySelector<SVGPathElement>(".moon-phase");
-    if (!moonPhase || progress <= 0) {
-      moonPhase?.setAttribute("d", "");
-      return;
-    }
-
-    const radius = 15;
-    const center = 24;
-    const points = 40;
-    const point = (y: number, edge: "limb" | "terminator") => {
-      const ratio = y / radius;
-      const offset = Math.sqrt(Math.max(0, 1 - ratio * ratio)) * radius;
-      const x =
-        edge === "limb"
-          ? center + offset
-          : center + (1 - 2 * progress) * offset;
-      return `${x.toFixed(2)} ${(center + y).toFixed(2)}`;
-    };
-
-    const rightLimb = Array.from({ length: points + 1 }, (_, index) =>
-      point(-radius + (2 * radius * index) / points, "limb"),
-    );
-    const terminator = Array.from({ length: points + 1 }, (_, index) =>
-      point(radius - (2 * radius * index) / points, "terminator"),
-    );
-    moonPhase.setAttribute(
-      "d",
-      `M ${rightLimb.join(" L ")} L ${terminator.join(" L ")} Z`,
-    );
-  };
 
   const updatePageFit = () => {
     const siteShell = document.querySelector<HTMLElement>(".site-shell");
@@ -628,49 +615,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
           : "Toggle site theme",
     );
 
-    if (themeToggle && !themeToggle.dataset.themeListener) {
-      themeToggle.dataset.themeListener = "true";
-      themeToggle.addEventListener("click", () => {
-        if (themeToggle.disabled) return;
-
-        const nextTheme =
-          root.dataset.theme === "sketch" ? "sand" : "sketch";
-        const durationValue = window
-          .getComputedStyle(root)
-          .getPropertyValue("--theme-transition-duration")
-          .trim();
-        const durationMs = durationValue.endsWith("ms")
-          ? Number.parseFloat(durationValue)
-          : Number.parseFloat(durationValue) * 1000;
-
-        themeToggle.disabled = true;
-        root.classList.add("is-theme-transitioning");
-        root.dataset.theme = nextTheme;
-        localStorage.setItem("site-theme", nextTheme);
-
-        if (themeTimer !== undefined) window.clearTimeout(themeTimer);
-        themeTimer = window.setTimeout(() => {
-          themeToggle.disabled = false;
-          root.classList.remove("is-theme-transitioning");
-          themeTimer = undefined;
-        }, durationMs);
-
-        if (moonPhaseProgress < 1 && durationMs > 0) {
-          const startedAt = performance.now();
-          const animateMoon = (now: number) => {
-            const progress = Math.min((now - startedAt) / durationMs, 1);
-            moonPhaseProgress = progress;
-            renderMoonPhase(progress);
-
-            if (progress < 1) {
-              window.requestAnimationFrame(animateMoon);
-            }
-          };
-
-          window.requestAnimationFrame(animateMoon);
-        }
-      });
-    }
+    setupLunarJourney(root, themeToggle);
 
     const navGroups = Array.from(
       document.querySelectorAll<HTMLDetailsElement>(".nav-group"),
@@ -683,208 +628,6 @@ const pathForLocale = (language: (typeof locales)[number]) =>
         });
       });
     });
-
-    if (
-      !lotusJourneyScheduled &&
-      !lotusJourneyFinished &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      if (boatTimer !== undefined) window.clearTimeout(boatTimer);
-      boatAnimation?.cancel();
-      const boat = document.querySelector<HTMLElement>(".footer-boat");
-      if (boat) {
-        // Tune these durations when testing the boat sequence.
-        const boatWaitDuration = 3 * 60 * 1000;
-        const boatSailDuration = 7 * 60 * 1000;
-        const lotusBoatInterval = 60 * 1000;
-        const lotusBoatDuration = 8 * 1000;
-
-        const getMoonCenter = () => {
-          const moon = document.querySelector<SVGSVGElement>(".header-moon");
-          const bounds = moon?.getBoundingClientRect();
-          return bounds
-            ? {
-                x: bounds.left + bounds.width / 2,
-                y: bounds.top + bounds.height / 2,
-                radius: (bounds.width / 48) * 15,
-              }
-            : undefined;
-        };
-
-        const addMoonPetal = (
-          center: { x: number; y: number; radius: number },
-          index: number,
-          finalPetal: boolean,
-        ) => {
-          const overlay = document.querySelector<SVGSVGElement>(".lunar-journey");
-          if (!overlay) return;
-          overlay.setAttribute(
-            "viewBox",
-            `0 0 ${window.innerWidth} ${window.innerHeight}`,
-          );
-
-          const angle = finalPetal
-            ? 0
-            : Math.PI / 4 + (index * Math.PI) / 4;
-          const pointX = center.x + Math.cos(angle) * center.radius;
-          const pointY = center.y + Math.sin(angle) * center.radius;
-          const petal = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "path",
-          );
-          petal.setAttribute("class", "lotus-petal");
-          petal.setAttribute(
-            "d",
-            "M 0 0 C -4 -6 -4 -13 0 -18 C 4 -13 4 -6 0 0 Z",
-          );
-          petal.setAttribute(
-            "transform",
-            `translate(${pointX} ${pointY}) rotate(${(angle * 180) / Math.PI + 90})`,
-          );
-          overlay.append(petal);
-
-          if (finalPetal) return;
-
-          const track = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "path",
-          );
-          track.setAttribute("class", "moon-track");
-          track.setAttribute(
-            "d",
-            `M ${center.x + center.radius} ${center.y} Q ${center.x} ${center.y - center.radius * 0.45} ${center.x - center.radius} ${center.y}`,
-          );
-          overlay.append(track);
-          const trackLength = track.getTotalLength();
-          track.style.strokeDasharray = `${trackLength}`;
-          track.style.strokeDashoffset = `${trackLength}`;
-          const trackAnimation = track.animate(
-            [
-              { strokeDashoffset: trackLength, opacity: 0.75 },
-              { strokeDashoffset: 0, opacity: 0.75, offset: 0.72 },
-              { strokeDashoffset: 0, opacity: 0 },
-            ],
-            { duration: 5000, easing: "ease-out" },
-          );
-          trackAnimation.onfinish = () => track.remove();
-        };
-
-        const finishLotusJourney = () => {
-          lotusJourneyFinished = true;
-          if (boatTimer !== undefined) window.clearTimeout(boatTimer);
-          boatAnimation?.cancel();
-          boat.style.opacity = "0";
-          const overlay = document.querySelector<SVGSVGElement>(".lunar-journey");
-          const center = getMoonCenter();
-          if (!overlay || !center) return;
-
-          overlay.setAttribute(
-            "viewBox",
-            `0 0 ${window.innerWidth} ${window.innerHeight}`,
-          );
-          const glow = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "circle",
-          );
-          glow.setAttribute("class", "moon-glow");
-          glow.setAttribute("cx", `${center.x}`);
-          glow.setAttribute("cy", `${center.y}`);
-          glow.setAttribute("r", `${center.radius * 5}`);
-          glow.setAttribute("fill", "url(#lunar-glow)");
-          glow.setAttribute("opacity", "0");
-          overlay.append(glow);
-          const glowAnimation = glow.animate(
-            [{ opacity: 0 }, { opacity: 0.55 }],
-            {
-              duration: 3000,
-              easing: "ease-out",
-              fill: "forwards",
-            },
-          );
-          glowAnimation.onfinish = () => {
-            glow.style.opacity = "0.55";
-          };
-        };
-
-        const startLotusBoat = () => {
-          if (lotusJourneyFinished) return;
-          const overlay = document.querySelector<SVGSVGElement>(".lunar-journey");
-          const center = getMoonCenter();
-          if (!overlay || !center) return;
-
-          overlay.setAttribute(
-            "viewBox",
-            `0 0 ${window.innerWidth} ${window.innerHeight}`,
-          );
-          const boat = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "path",
-          );
-          boat.setAttribute("class", "journey-boat");
-          boat.setAttribute(
-            "d",
-            "M 0 0 C -5 -7 -4 -15 0 -21 C 4 -15 5 -7 0 0 Z",
-          );
-          overlay.append(boat);
-
-          const startedAt = performance.now();
-          const startX = window.innerWidth + 24;
-          const endX = center.x + center.radius + 3;
-          const fly = (now: number) => {
-            const progress = Math.min(
-              (now - startedAt) / lotusBoatDuration,
-              1,
-            );
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const x = startX + (endX - startX) * eased;
-            boat.setAttribute(
-              "transform",
-              `translate(${x} ${center.y}) rotate(-90)`,
-            );
-
-            if (progress < 1) {
-              lotusAnimationFrame = window.requestAnimationFrame(fly);
-              return;
-            }
-
-            boat.remove();
-            addMoonPetal(center, lotusBoatsArrived, lotusBoatsArrived === 7);
-            lotusBoatsArrived += 1;
-            if (lotusBoatsArrived === 8) {
-              finishLotusJourney();
-            } else {
-              lotusTimer = window.setTimeout(startLotusBoat, lotusBoatInterval);
-            }
-          };
-          lotusAnimationFrame = window.requestAnimationFrame(fly);
-        };
-
-        const startSailing = () => {
-          boat.style.opacity = "1";
-          const animation = boat.animate(
-            [{ left: "-2.5rem" }, { left: "100%" }],
-            {
-              duration: boatSailDuration,
-              easing: "linear",
-            },
-          );
-          boatAnimation = animation;
-          animation.onfinish = () => {
-            boat.style.opacity = "0";
-            boat.style.left = "-2.5rem";
-            animation.cancel();
-            boatTimer = window.setTimeout(startSailing, boatWaitDuration);
-            if (!lotusJourneyScheduled) {
-              lotusJourneyScheduled = true;
-              lotusTimer = window.setTimeout(startLotusBoat, lotusBoatInterval);
-            }
-          };
-        };
-
-        boat.style.left = "-2.5rem";
-        boatTimer = window.setTimeout(startSailing, boatWaitDuration);
-      }
-    }
 
     const siteShell = document.querySelector<HTMLElement>(".site-shell");
     const pageMain = siteShell?.querySelector<HTMLElement>("main");
