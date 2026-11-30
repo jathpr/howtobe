@@ -18,11 +18,9 @@ export const messages: Record<
 		awarenessLink: string;
 		videoUnavailable: string;
 		videoPlaceholderSubtitle: string;
-		backHome: string;
+		back: string;
+		home: string;
 		toggleTheme: string;
-		startBoat: string;
-		stopBoat: string;
-		resumeBoat: string;
 		navigation: {
 			theory: string;
 			practice: string;
@@ -38,11 +36,9 @@ export const messages: Record<
 		awarenessLink: 'Прысутнасць',
 		videoUnavailable: 'Відэа часова недаступнае.',
 		videoPlaceholderSubtitle: 'Гэта навык быць. Тое, што ўжо ёсць у кожнага, але не кожны заўважае.',
-		backHome: 'Дамоў',
+		back: 'Назад',
+		home: 'Дамоў',
 		toggleTheme: 'Змяніць тэму сайта',
-		startBoat: 'Пачаць рух чоўна',
-		stopBoat: 'Спыніць рух чоўна',
-		resumeBoat: 'Працягнуць рух чоўна',
 		navigation: {
 			theory: 'Тэорыя',
 			practice: 'Практыка',
@@ -57,11 +53,9 @@ export const messages: Record<
 		awarenessLink: 'Присутствие',
 		videoUnavailable: 'Видео временно недоступно.',
 		videoPlaceholderSubtitle: 'Это навык быть. Он уже есть у каждого, но не каждый его замечает.',
-		backHome: 'На главную',
+		back: 'Назад',
+		home: 'Домой',
 		toggleTheme: 'Сменить тему сайта',
-		startBoat: 'Запустить лодку',
-		stopBoat: 'Остановить лодку',
-		resumeBoat: 'Продолжить движение лодки',
 		navigation: {
 			theory: 'Теория',
 			practice: 'Практика',
@@ -76,11 +70,9 @@ export const messages: Record<
 		awarenessLink: 'Awareness',
 		videoUnavailable: 'The video is temporarily unavailable.',
 		videoPlaceholderSubtitle: 'Presence is the ability to be. It is already here in everyone, though not everyone notices it.',
-		backHome: 'Back to home',
+		back: 'Back',
+		home: 'Home',
 		toggleTheme: 'Toggle site theme',
-		startBoat: 'Start the boat',
-		stopBoat: 'Stop the boat',
-		resumeBoat: 'Resume the boat',
 		navigation: {
 			theory: 'Theory',
 			practice: 'Practice',

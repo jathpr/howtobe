@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import AboutProfile from '../../components/AboutProfile.astro';
+import PageNavigation from '../../components/PageNavigation.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { messages } from '../../i18n/ui';
 
@@ -12,7 +13,7 @@ interface Props {
 export async function getStaticPaths() {
 	const pages = await getCollection('pages');
 	return pages
-		.filter((entry) => !entry.id.endsWith('/home') && !entry.id.endsWith('/awareness'))
+		.filter((entry) => !entry.id.endsWith('/home'))
 		.map((entry) => ({
 			params: {
 				lang: entry.data.lang,
@@ -26,10 +27,16 @@ const { entry } = Astro.props;
 const locale = entry.data.lang;
 const { Content } = await render(entry);
 const isAboutPage = entry.id.endsWith('/about');
-const breathingVideoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
+const isAwarenessPage = entry.id.endsWith('/practice/awareness');
+const isBreathingPage = entry.id.endsWith('/practice/breathing');
+const videoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
+const awarenessVideoUrl =
+	videoBaseUrl && isAwarenessPage
+		? `${videoBaseUrl}/${locale === 'be' ? 'awareness/awareness.mp4' : 'awareness/demo_be.mp4'}`
+		: undefined;
 const breathingVideoUrl =
-	entry.id === 'be/breathing' && breathingVideoBaseUrl
-		? `${breathingVideoBaseUrl}/awareness/breath.mp4`
+		locale === 'be' && isBreathingPage && videoBaseUrl
+		? `${videoBaseUrl}/awareness/breath.mp4`
 		: undefined;
 ---
 
@@ -45,17 +52,32 @@ const breathingVideoUrl =
 		</AboutProfile>
 	) : (
 		<main class="content-page">
-			<a class="back-link" href={`/${locale}/`}>← {messages[locale].backHome}</a>
+			<PageNavigation locale={locale} />
 			<h1>{entry.data.title}</h1>
 			<article class="page-content">
 				<Content />
-				{entry.id === 'be/breathing' && (
+				{isAwarenessPage && (
+					<VideoPlayer
+						src={awarenessVideoUrl}
+						unavailableText={messages[locale].videoUnavailable}
+						placeholderSubtitle={messages[locale].videoPlaceholderSubtitle}
+					/>
+				)}
+				{isBreathingPage && locale === 'be' && (
 					<VideoPlayer src={breathingVideoUrl} unavailableText={messages[locale].videoUnavailable} />
 				)}
 			</article>
 		</main>
 	)}
 </SiteLayout>
+
+{isAwarenessPage && (
+	<script>
+		const slot = document.querySelector('[data-video-slot]');
+		const player = document.querySelector('[data-video-player]');
+		if (slot && player) slot.replaceWith(player);
+	</script>
+)}
 
 <style>
 	.content-page {
@@ -66,15 +88,6 @@ const breathingVideoUrl =
 		flex: 1;
 		margin-inline: auto;
 		padding-block: clamp(5rem, 10vh, 7rem);
-	}
-
-	.back-link {
-		width: fit-content;
-		color: var(--muted);
-		font-family: system-ui, sans-serif;
-		font-size: 0.9rem;
-		text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-		text-underline-offset: 0.25em;
 	}
 
 	h1 {

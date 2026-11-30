@@ -63,29 +63,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
 
             <footer class="site-footer">
               <div class="boat-track">
-                {Array.from({ length: 8 }, (_, index) => (
-                  <svg
-                    class:list={[
-                      "boat-wave",
-                      index === 0 && "boat-wave--start",
-                    ]}
-                    data-wave-position={index / 7}
-                    style={`left: calc(${10 + index * (80 / 7)}% + ${8 - index * (40 / 7)}px);`}
-                    viewBox="0 0 48 16"
-                    aria-hidden="true"
-                  >
-                    <path d="M1 8c6-6 12 6 18 0s12 6 18 0 4 0 6 0" />
-                  </svg>
-                ))}
-                <button
-                  class="footer-boat"
-                  type="button"
-                  aria-label={messages[locale].startBoat}
-                  aria-pressed="false"
-                  data-start-label={messages[locale].startBoat}
-                  data-stop-label={messages[locale].stopBoat}
-                  data-resume-label={messages[locale].resumeBoat}
-                >
+                <span class="footer-boat" aria-hidden="true">
                   <svg viewBox="0 0 48 36" fill="none" aria-hidden="true">
                     <path class="boat-hull" d="M7 25h34l-6 7H14l-7-7Z" />
                     <path class="boat-mast" d="M24 24V4" />
@@ -94,7 +72,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
                       d="M21 7 11 22h10V7Zm5 2 9 13h-9V9Z"
                     />
                   </svg>
-                </button>
+                </span>
               </div>
               <nav
                 class="language-nav"
@@ -130,20 +108,22 @@ const pathForLocale = (language: (typeof locales)[number]) =>
                       <summary>{messages[locale].navigation.theory}</summary>
                       <div class="nav-submenu">
                         <a href="/be/theory/">Пра тэорыю</a>
-                        <a href="/be/approach/">Падыход</a>
-                        <a href="/be/journey/">Шлях</a>
-                        <a href="/be/locate/">Дзе я зараз?</a>
+                        <a href="/be/theory/approach/">Падыход</a>
+                        <a href="/be/theory/journey/">Шлях</a>
+                        <a href="/be/theory/locate/">Дзе я зараз?</a>
                         <a href="/be/theory/mind/">Розум</a>
-                        <a href="/be/step-one/">Першы крок</a>
+                        <a href="/be/theory/step-one/">Першы крок</a>
                       </div>
                     </details>
                     <details class="nav-group">
                       <summary>{messages[locale].navigation.practice}</summary>
                       <div class="nav-submenu">
                         <a href="/be/practice/">Пра практыку</a>
-                        <a href="/be/first-step/">Першы крок</a>
-                        <a href="/be/breathing/">Дыханне</a>
-                        <a href="/be/awareness/">Прысутнасць</a>
+                        <a href="/be/practice/preparations/">Падрыхтоўка</a>
+                        <a href="/be/practice/motivation/">Матывацыя</a>
+                        <a href="/be/practice/breathing/">Дыханне</a>
+                        <a href="/be/practice/awareness/">Прысутнасць</a>
+                        <a href="/be/practice/next/">Пасля практыкі</a>
                       </div>
                     </details>
                   </>
@@ -378,40 +358,16 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     pointer-events: none;
   }
 
-  .boat-wave {
-    position: absolute;
-    z-index: 1;
-    bottom: -0.45rem;
-    width: 1.5rem;
-    height: 0.7rem;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .boat-wave path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-linecap: round;
-    stroke-width: 1;
-  }
-
-  .boat-wave--start {
-    opacity: 1;
-  }
-
   .footer-boat {
     position: absolute;
     z-index: 2;
     bottom: -0.534rem;
-    left: 10%;
+    left: -2.5rem;
     width: 2.5rem;
     height: auto;
     overflow: visible;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    pointer-events: auto;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .footer-boat svg {
@@ -419,25 +375,6 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     width: 100%;
     height: auto;
     overflow: visible;
-  }
-
-  .boat-track.is-sailing .footer-boat {
-    animation: footer-boat-sail 420s linear infinite;
-  }
-
-  .boat-track.is-paused .footer-boat,
-  .boat-track.is-paused .boat-wave path {
-    animation-play-state: paused;
-  }
-
-  @keyframes footer-boat-sail {
-    from {
-      left: 10%;
-    }
-
-    to {
-      left: calc(90% - 2.5rem);
-    }
   }
 
   .language-nav,
@@ -530,82 +467,27 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     });
   });
 
-  const boatTrack = document.querySelector<HTMLElement>(".boat-track");
-  const boatButton =
-    boatTrack?.querySelector<HTMLButtonElement>(".footer-boat");
-  const wavePaths = Array.from(
-    boatTrack?.querySelectorAll<SVGPathElement>(".boat-wave path") ?? [],
-  );
-  const waveLength = wavePaths.map((path) => {
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-    return length;
-  });
-  if (wavePaths[0]) {
-    wavePaths[0].style.strokeDashoffset = "0";
+  const boat = document.querySelector<HTMLElement>(".footer-boat");
+  if (boat && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Adjust these two durations to speed up or slow down the boat cycle.
+    const boatWaitDuration = 3 * 60 * 1000;
+    const boatSailDuration = 7 * 60 * 1000;
+
+    const startSailing = () => {
+      boat.style.opacity = "1";
+      const animation = boat.animate([{ left: "-2.5rem" }, { left: "100%" }], {
+        duration: boatSailDuration,
+        easing: "linear",
+      });
+      animation.onfinish = () => {
+        boat.style.opacity = "0";
+        boat.style.left = "-2.5rem";
+        animation.cancel();
+        window.setTimeout(startSailing, boatWaitDuration);
+      };
+    };
+
+    boat.style.left = "-2.5rem";
+    window.setTimeout(startSailing, boatWaitDuration);
   }
-  let waveFrame = 0;
-
-  const updateWaves = () => {
-    if (
-      !boatTrack ||
-      !boatButton ||
-      boatTrack.classList.contains("is-paused")
-    ) {
-      waveFrame = 0;
-      return;
-    }
-
-    const trackRect = boatTrack.getBoundingClientRect();
-    const boatRect = boatButton.getBoundingClientRect();
-    const boatCenter = boatRect.left + boatRect.width / 2 - trackRect.left;
-
-    wavePaths.forEach((path, index) => {
-      const wave = path.closest<SVGSVGElement>(".boat-wave");
-      if (!wave) return;
-
-      const waveRect = wave.getBoundingClientRect();
-      const waveCenter = waveRect.left + waveRect.width / 2 - trackRect.left;
-      const distance = boatCenter - waveCenter;
-      let progress = 0;
-
-      if (distance >= -20 && distance < -10) {
-        progress = (distance + 20) / 10;
-      } else if (distance >= -10 && distance <= 10) {
-        progress = 1;
-      } else if (distance > 10 && distance <= 20) {
-        progress = (20 - distance) / 10;
-      }
-
-      path.style.strokeDashoffset = `${waveLength[index] * (1 - progress)}`;
-    });
-
-    waveFrame = requestAnimationFrame(updateWaves);
-  };
-
-  boatButton?.addEventListener("click", () => {
-    if (!boatTrack.classList.contains("is-sailing")) {
-      boatTrack.classList.add("is-sailing");
-      boatButton.setAttribute("aria-pressed", "true");
-      boatButton.setAttribute("aria-label", boatButton.dataset.stopLabel ?? "");
-      waveFrame = requestAnimationFrame(updateWaves);
-      return;
-    }
-
-    const isPaused = boatTrack.classList.toggle("is-paused");
-    boatButton.setAttribute("aria-pressed", String(!isPaused));
-    boatButton.setAttribute(
-      "aria-label",
-      isPaused
-        ? (boatButton.dataset.resumeLabel ?? "")
-        : (boatButton.dataset.stopLabel ?? ""),
-    );
-    if (isPaused) {
-      cancelAnimationFrame(waveFrame);
-      waveFrame = 0;
-    } else if (!waveFrame) {
-      waveFrame = requestAnimationFrame(updateWaves);
-    }
-  });
 </script>

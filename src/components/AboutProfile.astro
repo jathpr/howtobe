@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../i18n/ui";
-import { messages } from "../i18n/ui";
+import PageNavigation from "./PageNavigation.astro";
 
 interface Props {
   title: string;
@@ -15,9 +15,7 @@ const { title, locale, epigraph } = Astro.props;
 ---
 
 <main class="about-page">
-  <a class="back-link" href={`/${locale}/`}>
-    ← {messages[locale].backHome}
-  </a>
+  <PageNavigation locale={locale} />
   <h1>{title}</h1>
 
   <section class="profile">
@@ -80,15 +78,6 @@ const { title, locale, epigraph } = Astro.props;
     flex: 1;
     margin-inline: auto;
     padding-block: clamp(5rem, 10vh, 7rem);
-  }
-
-  .back-link {
-    width: fit-content;
-    color: var(--muted);
-    font-family: system-ui, sans-serif;
-    font-size: 0.9rem;
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-    text-underline-offset: 0.25em;
   }
 
   h1 {

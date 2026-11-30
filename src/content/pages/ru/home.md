@@ -10,4 +10,4 @@ description: "Рецепт счастья: доброта, вера, мудро�
 
 Попробуйте. Это требует времени, но вкус того стоит.
 
-<a class="journey-link" href="/ru/first-step/">Первый шаг <span aria-hidden="true">↗</span></a>
+<a class="journey-link" href="/ru/practice/first-step/">Первый шаг <span aria-hidden="true">↗</span></a>

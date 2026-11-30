@@ -10,4 +10,4 @@ The preparation mostly consists of observing the breath and being present.
 
 Give it a try. It takes time, but the taste is worth it.
 
-<a class="journey-link" href="/en/first-step/">First step <span aria-hidden="true">↗</span></a>
+<a class="journey-link" href="/en/practice/first-step/">First step <span aria-hidden="true">↗</span></a>

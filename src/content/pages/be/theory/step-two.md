@@ -20,7 +20,7 @@ description: Пачніце з простай практыкі назіранн�
 
 ## Практыка
 
-[Назіранне за дыханнем](/be/breathing/)
+[Назіранне за дыханнем](/be/practice/breathing/)
 
-[Першы крок](/be/step-one/)
-[Трэці крок](/be/step-three/)
+[Першы крок](/be/theory/step-one/)
+[Трэці крок](/be/theory/step-three/)
