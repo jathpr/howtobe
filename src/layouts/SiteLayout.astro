@@ -629,6 +629,37 @@ const pathForLocale = (language: (typeof locales)[number]) =>
       });
     });
 
+    if (!root.dataset.navOutsideHandler) {
+      root.dataset.navOutsideHandler = "true";
+      document.addEventListener("pointerdown", (event) => {
+        const target = event.target;
+        if (!(target instanceof Node)) return;
+
+        const openGroups = Array.from(
+          document.querySelectorAll<HTMLDetailsElement>(".nav-group[open]"),
+        );
+        if (openGroups.length === 0) return;
+
+        const mainNav = openGroups[0].closest<HTMLElement>(".main-nav");
+        if (mainNav?.contains(target)) return;
+
+        const bounds = mainNav?.getBoundingClientRect();
+        if (bounds) {
+          const guard = 12;
+          const insideGuard =
+            event.clientX >= bounds.left - guard &&
+            event.clientX <= bounds.right + guard &&
+            event.clientY >= bounds.top - guard &&
+            event.clientY <= bounds.bottom + guard;
+          if (insideGuard) return;
+        }
+
+        openGroups.forEach((group) => {
+          group.open = false;
+        });
+      });
+    }
+
     const siteShell = document.querySelector<HTMLElement>(".site-shell");
     const pageMain = siteShell?.querySelector<HTMLElement>("main");
     if (siteShell && pageMain) {
