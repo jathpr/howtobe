@@ -40,9 +40,7 @@ const createMoonShadowPath = (progress: number) => {
     const ratio = y / radius;
     const offset = Math.sqrt(Math.max(0, 1 - ratio * ratio)) * radius;
     const x =
-      edge === "limb"
-        ? center + offset
-        : center + (1 - 2 * progress) * offset;
+      edge === "limb" ? center + offset : center + (1 - 2 * progress) * offset;
     return `${x.toFixed(2)} ${(center + y).toFixed(2)}`;
   };
 
@@ -75,20 +73,17 @@ const animateMoonShadow = (
       return;
     }
 
-    window.setTimeout(
-      () => {
-        const fade = moonShadow.animate(
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: fadeDuration, easing: "ease-out" },
-        );
-        fade.onfinish = () => {
-          moonShadow.setAttribute("d", "");
-          moonShadow.style.opacity = "";
-          onComplete();
-        };
-      },
-      hold,
-    );
+    window.setTimeout(() => {
+      const fade = moonShadow.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: fadeDuration,
+        easing: "ease-out",
+      });
+      fade.onfinish = () => {
+        moonShadow.setAttribute("d", "");
+        moonShadow.style.opacity = "";
+        onComplete();
+      };
+    }, hold);
   };
 
   window.requestAnimationFrame(animate);
@@ -117,21 +112,30 @@ const setupThemeToggle = (root: HTMLElement, button: HTMLButtonElement) => {
     localStorage.setItem("site-theme", nextTheme);
 
     if (themeTimer !== undefined) window.clearTimeout(themeTimer);
-    themeTimer = window.setTimeout(() => {
-      button.disabled = false;
-      root.classList.remove("is-theme-transitioning");
-      themeTimer = undefined;
-    }, shadowDuration + shadowHold + shadowFade);
-
-    if (moonShadow) {
-      animateMoonShadow(moonShadow, shadowDuration, shadowHold, shadowFade, () => {
-        if (themeTimer !== undefined) {
-          window.clearTimeout(themeTimer);
-        }
+    themeTimer = window.setTimeout(
+      () => {
         button.disabled = false;
         root.classList.remove("is-theme-transitioning");
         themeTimer = undefined;
-      });
+      },
+      shadowDuration + shadowHold + shadowFade,
+    );
+
+    if (moonShadow) {
+      animateMoonShadow(
+        moonShadow,
+        shadowDuration,
+        shadowHold,
+        shadowFade,
+        () => {
+          if (themeTimer !== undefined) {
+            window.clearTimeout(themeTimer);
+          }
+          button.disabled = false;
+          root.classList.remove("is-theme-transitioning");
+          themeTimer = undefined;
+        },
+      );
     } else {
       button.disabled = false;
       root.classList.remove("is-theme-transitioning");
@@ -172,13 +176,10 @@ const startMoonBoat = () => {
 
   const startedAt = performance.now();
   const startX = window.innerWidth + 24;
-  const endX = center.x + center.radius + 3;
+  const endX = center.x + center.radius + 25;
 
   const fly = (now: number) => {
-    const progress = Math.min(
-      (now - startedAt) / timings.lotusBoatSail,
-      1,
-    );
+    const progress = Math.min((now - startedAt) / timings.lotusBoatSail, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const x = startX + (endX - startX) * eased;
     boat.setAttribute("transform", `translate(${x} ${center.y}) rotate(-90)`);
