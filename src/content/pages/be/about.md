@@ -18,6 +18,7 @@ epigraph:
 <summary>Вітаю</summary>
 
 Я Мітя — ваш духоўны друг. Прапаную дапамогу ў гэтай сферы. Мой досвед сціплы, але шчыры і грунтоўны.
+
 </details>
 
 <details class="quiet-disclosure about-disclosure">
@@ -26,12 +27,14 @@ epigraph:
 Я той, хто ёсць, дзякуючы іншым</br>
 Мая маці падаравала мне жыццё. Мае вучыцелі дапамаглі напоўніць яго сэнсам.</br>
 Дэталі на старонцы [ўдзячнасці](/be/gratitude/).
+
 </details>
 
 <details class="quiet-disclosure about-disclosure">
 <summary>Што за гэтым стаіць</summary>
 
 Агульнае апісанне асноўных ідэй ёсць у раздзеле [тэорыі](/be/theory/). А ў [практыце](/be/practice/) непасрэдныя прыклады. А тут — больш дакладна пра магчымыя фарматы [дапамогі](/be/offerings/).
+
 </details>
 
 <details class="quiet-disclosure about-history">
@@ -75,3 +78,5 @@ epigraph:
 - Email: [jathpr@gmail.com](mailto:jathpr@gmail.com)
 - Instagram: [@mitya_tish](https://www.instagram.com/mitya_tish/)
 </details>
+<!-- Тіт Нат Хан верш -->
+<!-- https://stihi.ru/diary/miillarr/2016-01-17 -->
