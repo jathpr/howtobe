@@ -58,7 +58,13 @@ const gratitudeVideoUrl =
 			<Content />
 		</AboutProfile>
 	) : (
-		<main class:list={['content-page', isPracticeOverview && 'content-page--practice']}>
+		<main
+			class:list={[
+				'content-page',
+				isPracticeOverview && 'content-page--practice',
+				(isOfferingsPage || isGratitudePage) && 'content-page--disclosures',
+			]}
+		>
 			<PageNavigation locale={locale} />
 			<h1>{entry.data.title}</h1>
 			<article class="page-content">
@@ -91,6 +97,16 @@ const gratitudeVideoUrl =
 		(() => {
 			const slot = document.querySelector('[data-video-slot]');
 			const player = document.querySelector('[data-video-player]');
+			if (slot && player) slot.replaceWith(player);
+		})();
+	</script>
+)}
+
+{isGratitudePage && gratitudeVideoUrl && (
+	<script data-astro-rerun>
+		(() => {
+			const slot = document.querySelector('[data-gratitude-video-slot]');
+			const player = document.querySelector('[data-lazy-video]');
 			if (slot && player) slot.replaceWith(player);
 		})();
 	</script>
@@ -158,6 +174,10 @@ const gratitudeVideoUrl =
 		margin-block: 1.5rem;
 	}
 
+	.content-page--disclosures .page-content :global(details.quiet-disclosure) {
+		margin-block: 1rem;
+	}
+
 	.page-content :global(details.journey-step) {
 		margin-left: clamp(1rem, 3vw, 2rem);
 	}
@@ -214,6 +234,10 @@ const gratitudeVideoUrl =
 
 	.page-content :global([data-video-player]) {
 		margin-top: 2rem;
+	}
+
+	.page-content :global(.lazy-video) {
+		margin-top: 1.5rem;
 	}
 
 </style>

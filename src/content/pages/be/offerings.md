@@ -8,14 +8,14 @@ description: Пра паслугі правадыру ў духоўнай пра
 
 Вы можаце напісаць мне, і мы абмяркуем найлепшы варыянт.
 
-<details class="quiet-disclosure about-disclosure">
+<details class="quiet-disclosure">
 <summary>Суправаджэнне ў практыцы</summary>
 
 Тут я буду ў ролі спадарожніку. Чалавека які ўжо хадзіў гэтым шляхам, і можа падказаць найлепшы маршрут у адпаведнасці з вашымі асаблівасцямі. Чым лепш я вас узнаю, тым дакладней будуць мае парады.
 
 </details>
 
-<details class="quiet-disclosure about-disclosure">
+<details class="quiet-disclosure">
 <summary>Курс медытацыі</summary>
 
 Апрабаваны фармат - 21 дзень. Две сустрэчы па гадзіне ў першы і апошні. Праз дзень сустрэчы на 30 хвілін.
@@ -23,19 +23,19 @@ description: Пра паслугі правадыру ў духоўнай пра
 
 </details>
 
-<details class="quiet-disclosure about-disclosure">
+<details class="quiet-disclosure">
 <summary>Разавыя сустрэчы</summary>
 Парада ў практыцы, каб зверыць кірунак і падтрымаць практыку
 </details>
 
-<details class="quiet-disclosure about-disclosure">
+<details class="quiet-disclosure">
 <summary>Курс па асновам будызму <!-- ці не адштурхне беларусаў? --></summary>
 Не апрабаваны фармат. Я не маю адпаведнай кваліфікацыі. Але ўжо некалькі год вывучэнне і практыка будызму - мой асноўны занятак. Магу распавесці пра свой вопыт, і базавыя ідэі.
 
 <!-- спасылка на лекцыі -->
 </details>
 
-<details class="quiet-disclosure about-disclosure">
+<details class="quiet-disclosure">
 <summary>Кошт</summary>
 
 Апорны ўнёсак за сустрэчу: **$20 / гадзіна** — гэта ўстойлівы арыенцір, які пакрывае мае базавыя патрэбы.
