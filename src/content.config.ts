@@ -7,12 +7,6 @@ const pages = defineCollection({
 		lang: z.enum(['be', 'ru', 'en']),
 		title: z.string(),
 		description: z.string(),
-		epigraph: z
-			.object({
-				author: z.string(),
-				lines: z.array(z.string()),
-			})
-			.optional(),
 	}),
 });
 

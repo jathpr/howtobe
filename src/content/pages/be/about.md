@@ -2,16 +2,6 @@
 lang: be
 title: Пра мяне
 description: Пра аўтара сайта і асабісты досвед.
-epigraph:
-  author: Ян Твардоўскі
-  lines:
-    - Можа верыш так сабе
-    - лепш
-    - горш
-    - як чарапаха памаленьку
-    - ""
-    - павер нарэшце па-сапраўднаму
-    - ўпоцемку
 ---
 
 <details class="quiet-disclosure about-disclosure" open>
@@ -77,4 +67,24 @@ epigraph:
 <!-- Тіт Нат Хан верш -->
 <!-- https://stihi.ru/diary/miillarr/2016-01-17 -->
 
-Пасляслоўе
+<details class="quiet-disclosure about-disclosure afterword">
+<summary>Пасляслоўе</summary>
+
+<figure class="afterword-content">
+<blockquote>
+Можа верыш так сабе<br />
+лепш<br />
+горш<br />
+як чарапаха памаленьку<br />
+<br />
+павер нарэшце па-сапраўднаму<br />
+ўпоцемку
+</blockquote>
+
+<figcaption>Ян Твардоўскі</figcaption>
+
+<div class="afterword-image">
+<img src="/images/boat-sketch.jpg" alt="Малюнак чоўна, які плыве да месяца" loading="lazy" />
+</div>
+</figure>
+</details>

@@ -6,13 +6,9 @@ import PageNavigation from "./PageNavigation.astro";
 interface Props {
   title: string;
   locale: Locale;
-  epigraph?: {
-    author: string;
-    lines: string[];
-  };
 }
 
-const { title, locale, epigraph } = Astro.props;
+const { title, locale } = Astro.props;
 ---
 
 <main class="about-page">
@@ -35,39 +31,6 @@ const { title, locale, epigraph } = Astro.props;
       <slot />
       <ContactDisclosure locale={locale} />
     </article>
-  </section>
-
-  <section
-    class="boat-scene"
-    aria-label={locale === "be"
-      ? "Верш і малюнак чоўна"
-      : locale === "ru"
-        ? "Стихотворение и рисунок лодки"
-        : "Poem and boat illustration"}
-  >
-    <figure class="boat-sketch">
-      <img
-        src="/images/boat-sketch.jpg"
-        alt={locale === "be"
-          ? "Малюнак чоўна, які плыве да месяца"
-          : locale === "ru"
-            ? "Рисунок лодки, плывущей к луне"
-            : "A drawing of a boat sailing toward the moon"}
-        loading="lazy"
-      />
-    </figure>
-    {
-      epigraph && (
-        <figure class="epigraph epigraph--side">
-          <blockquote>
-            {epigraph.lines.map((line) => (
-              <span>{line || "\u00a0"}</span>
-            ))}
-          </blockquote>
-          <figcaption>{epigraph.author}</figcaption>
-        </figure>
-      )
-    }
   </section>
 </main>
 
@@ -95,39 +58,10 @@ const { title, locale, epigraph } = Astro.props;
     line-height: 0.98;
   }
 
-  .epigraph {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .epigraph--top {
-    width: fit-content;
-    margin-left: clamp(0rem, 8vw, 7rem);
-  }
-
-  .epigraph blockquote {
-    margin: 0;
-    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-    font-style: italic;
-    line-height: 1.6;
-  }
-
-  .epigraph blockquote span {
-    display: block;
-  }
-
-  .epigraph figcaption {
-    margin-top: 0.65rem;
-    color: var(--accent);
-    font-family: system-ui, sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-align: right;
-  }
-
   .profile {
     position: relative;
     isolation: isolate;
+    container-type: inline-size;
   }
 
   .profile-photo {
@@ -136,7 +70,7 @@ const { title, locale, epigraph } = Astro.props;
     top: 0;
     right: 0;
     width: min(55%, 34rem);
-    height: min(52rem, 100%);
+    height: min(52rem, 80vh);
     overflow: hidden;
     pointer-events: none;
     -webkit-mask-image:
@@ -195,6 +129,8 @@ const { title, locale, epigraph } = Astro.props;
 
   .page-content {
     position: relative;
+    display: flex;
+    flex-direction: column;
     max-width: 46rem;
     color: var(--muted);
     font-size: clamp(1.05rem, 2vw, 1.3rem);
@@ -209,7 +145,20 @@ const { title, locale, epigraph } = Astro.props;
   }
 
   .page-content :global(details.quiet-disclosure) {
-    margin-block: 2rem;
+    margin-block: 1rem;
+  }
+
+  .page-content :global(.contact-disclosure),
+  .page-content :global(.afterword) {
+    margin-block: 1rem;
+  }
+
+  .page-content :global(.contact-disclosure) {
+    order: 1;
+  }
+
+  .page-content :global(.afterword) {
+    order: 2;
   }
 
   .page-content :global(details.quiet-disclosure > summary) {
@@ -257,7 +206,7 @@ const { title, locale, epigraph } = Astro.props;
   }
 
   .page-content :global(.about-history) {
-    margin-block: 2rem 0.7rem;
+    margin-block: 1rem;
     color: var(--muted);
   }
 
@@ -289,15 +238,26 @@ const { title, locale, epigraph } = Astro.props;
     text-underline-offset: 0.25em;
   }
 
-  .boat-sketch {
+  .page-content :global(.afterword-content) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
     position: relative;
-    width: 100%;
-    margin: 0;
+    left: calc(50% + max(0px, (100cqw - 46rem) / 2));
+    width: min(60rem, calc(100vw - 3rem));
+    margin: 1rem 0 0;
+    transform: translateX(-50%);
+    color: var(--muted);
   }
 
-  .boat-sketch::after {
+  .page-content :global(.afterword-image) {
+    position: relative;
+    width: 100%;
+  }
+
+  .page-content :global(.afterword-image)::after {
     position: absolute;
-    z-index: 1;
     inset: 0;
     background:
       linear-gradient(
@@ -318,37 +278,27 @@ const { title, locale, epigraph } = Astro.props;
     pointer-events: none;
   }
 
-  .boat-sketch img {
-    position: relative;
-    z-index: 0;
+  .page-content :global(.afterword-image img) {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .boat-scene {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.6fr);
-    align-items: center;
-    gap: clamp(1.5rem, 5vw, 4rem);
-    width: min(100%, 60rem);
-    margin: clamp(1rem, 4vw, 3rem) auto 0;
+  .page-content :global(.afterword-content blockquote) {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
   }
 
-  .epigraph--side {
-    width: min(100%, 16rem);
-    justify-self: end;
-    padding-left: 1rem;
-    border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  }
-
-  .epigraph--side blockquote {
-    font-size: clamp(0.85rem, 1.15vw, 1rem);
-    line-height: 1.55;
-  }
-
-  .epigraph--side figcaption {
-    font-size: 0.68rem;
+  .page-content :global(.afterword-content figcaption) {
+    margin-top: -1.25rem;
+    color: var(--accent);
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-align: center;
   }
 
   @media (max-width: 600px) {
@@ -356,25 +306,63 @@ const { title, locale, epigraph } = Astro.props;
       padding-block: 5rem 3rem;
     }
 
-    .epigraph--top {
-      margin-left: 1rem;
-    }
-
     .profile-photo {
-      width: 52%;
-      height: 24rem;
+      position: relative;
+      top: auto;
+      right: auto;
+      z-index: 0;
+      width: min(100%, 22rem);
+      height: min(24rem, 85vw);
+      margin: 0 auto 0.75rem;
+      -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgb(0 0 0 / 3%) 18%,
+          rgb(0 0 0 / 10%) 36%,
+          rgb(0 0 0 / 32%) 58%,
+          #000 78%,
+          #000 100%
+        ),
+        linear-gradient(
+          0deg,
+          transparent 0%,
+          rgb(0 0 0 / 4%) 12%,
+          rgb(0 0 0 / 42%) 23%,
+          #000 34%,
+          #000 64%,
+          rgb(0 0 0 / 48%) 78%,
+          transparent 100%
+      );
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(
+          90deg,
+          transparent 0%,
+          rgb(0 0 0 / 3%) 18%,
+          rgb(0 0 0 / 10%) 36%,
+          rgb(0 0 0 / 32%) 58%,
+          #000 78%,
+          #000 100%
+        ),
+        linear-gradient(
+          0deg,
+          transparent 0%,
+          rgb(0 0 0 / 4%) 12%,
+          rgb(0 0 0 / 42%) 23%,
+          #000 34%,
+          #000 64%,
+          rgb(0 0 0 / 48%) 78%,
+          transparent 100%
+      );
+      mask-composite: intersect;
     }
 
     .page-content {
       max-width: 100%;
     }
 
-    .boat-scene {
-      grid-template-columns: 1fr;
-    }
-
-    .epigraph--side {
-      justify-self: end;
+    .page-content :global(.afterword-content) {
+      gap: 1.25rem;
     }
   }
 </style>
