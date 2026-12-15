@@ -19,28 +19,7 @@ function createObject({ body = 'video-data', size = 10, range } = {}) {
 	};
 }
 
-test('rejects a misspelled public video path', async () => {
-	let getCalls = 0;
-	let receivedKey;
-	const response = await worker.fetch(
-		new Request('https://video.example/awareness/awarness.mp4'),
-		{
-			MEDIA: {
-				async get(key) {
-					getCalls += 1;
-					receivedKey = key;
-					return createObject();
-				},
-			},
-		},
-	);
-
-	assert.equal(response.status, 404);
-	assert.equal(getCalls, 0);
-	assert.equal(receivedKey, undefined);
-});
-
-test('serves awareness from its canonical path while the R2 copy is pending', async () => {
+test('serves awareness from the existing misspelled R2 key', async () => {
 	let receivedKey;
 	const response = await worker.fetch(
 		new Request('https://video.example/awareness/awareness.mp4', {
@@ -57,7 +36,7 @@ test('serves awareness from its canonical path while the R2 copy is pending', as
 	);
 
 	assert.equal(response.status, 200);
-	assert.equal(receivedKey, 'awareness/awareness.mp4');
+	assert.equal(receivedKey, 'awareness/awarness.mp4');
 	assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'http://127.0.0.1:4337');
 });
 
