@@ -496,7 +496,19 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   }
 
   @media (max-width: 600px) {
+    body {
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+
     .site-shell {
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
       padding-inline: 1.35rem;
       padding-bottom: 6.25rem;
     }

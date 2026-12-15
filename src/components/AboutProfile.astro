@@ -12,8 +12,10 @@ const { title, locale } = Astro.props;
 ---
 
 <main class="about-page">
-  <PageNavigation locale={locale} />
-  <h1>{title}</h1>
+  <div class="about-heading">
+    <PageNavigation locale={locale} />
+    <h1>{title}</h1>
+  </div>
 
   <section class="profile">
     <div class="profile-photo">
@@ -48,6 +50,11 @@ const { title, locale } = Astro.props;
   .about-page :global(.page-navigation) {
     width: min(100%, 56rem);
     margin-inline: auto;
+  }
+
+  .about-heading {
+    display: grid;
+    gap: clamp(1.25rem, 3vh, 2rem);
   }
 
   h1 {
@@ -303,7 +310,26 @@ const { title, locale } = Astro.props;
 
   @media (max-width: 600px) {
     .about-page {
-      padding-block: 5rem 3rem;
+      min-height: 0;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 0.45rem;
+      padding-block: 0;
+    }
+
+    .about-heading {
+      gap: 0.45rem;
+    }
+
+    .about-heading :global(.page-navigation) {
+      width: calc(100% - 5.25rem);
+      margin-inline: 0;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+    }
+
+    .about-heading h1 {
+      max-width: calc(100% - 5.25rem);
+      font-size: clamp(2.2rem, 10vw, 3rem);
     }
 
     .profile-photo {
@@ -355,6 +381,17 @@ const { title, locale } = Astro.props;
           transparent 100%
       );
       mask-composite: intersect;
+    }
+
+    .profile {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-width: none;
+    }
+
+    .profile::-webkit-scrollbar {
+      display: none;
     }
 
     .page-content {
