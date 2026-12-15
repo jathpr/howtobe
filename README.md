@@ -93,7 +93,7 @@ Worker знаходзіцца ў `cloudflare/video-worker/`; яго можна �
 
 1. Адкрый Cloudflare Dashboard → **R2** → bucket `howtobe-media`. Пакінь bucket прыватным і не ўключай `r2.dev` public access.
 2. Загрузі файл у адпаведны шлях, напрыклад `awareness/new-video.mp4`. У Dashboard гэта можна зрабіць кнопкай загрузкі; шлях задаецца імем аб'екта.
-3. Дадай дакладны ключ аб'екта ў спіс `VIDEO_KEYS` у `cloudflare/video-worker/src/index.js`.
+3. Дадай дакладны ключ аб'екта ў мапу `VIDEO_OBJECTS` у `cloudflare/video-worker/src/index.js`.
 4. Разгарні Worker з кораня рэпазіторыя:
 
    ```sh
@@ -113,7 +113,7 @@ npx wrangler r2 object put howtobe-media/awareness/new-video.mp4 \
 
 `--remote` важны: без яго Wrangler можа запісаць файл толькі ў лакальнае сховішча для распрацоўкі. Вялікі файл можа загружацца доўга; калі Cloudflare адказвае `429 Too Many Requests`, пачакай перад паўторнай спробай або загрузі яго праз Dashboard. Пасля загрузкі правер, што Worker аддае `200` для `HEAD` і `206` для запыту з `Range`.
 
-Для відэа выкарыстоўваюцца URL Worker-а `awareness/awareness.mp4` (прысутнасць), `awareness/breath.mp4` (дыханне) і `awareness/demo_be.mp4` (дэманстрацыя для іншых моў). Публічны URL `awareness/awareness.mp4` супастаўляецца з аб'ектам R2 з тым жа дакладным ключом. Пасля змены маршруту разгарні Worker і правер, што `HEAD` вяртае `200`, а запыт з `Range` — `206`.
+Для відэа выкарыстоўваюцца URL Worker-а `awareness/awareness.mp4` (прысутнасць), `awareness/breath.mp4` (дыханне), `awareness/demo_be.mp4` (дэманстрацыя для іншых моў) і `Mina.mp4` (відэа на старонцы падзяк). Публічны URL аб'екта супастаўляецца з ключом R2 з дакладным улікам рэгістра. Пасля змены спісу маршрутаў разгарні Worker і правер, што `HEAD` вяртае `200`, а запыт з `Range` — `206`.
 
 R2 — не hard cap па кошце: падпіска каштуе $0 у межах квоты, але Cloudflare спаганяе плату за выкарыстанне звыш яе. Захоўвай сумарна менш за 10 GB у Standard storage. Бясплатныя 10 GB-месяцаў — гэта сярэдні аб'ём захоўвання за месяц; цяперашні файл займае каля 0,035 GB. Перадача з R2 не мае платы за bandwidth. Не пераключай Worker на платны план, калі патрэбная блакіроўка пасля бясплатнага ліміту.
 

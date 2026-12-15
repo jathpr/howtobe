@@ -71,23 +71,10 @@ const pathForLocale = (language: (typeof locales)[number]) =>
           </header>
 
           <svg
-            class="lunar-petals"
-            aria-hidden="true"
-            transition:persist="lunar-petals"
-          />
-
-          <svg
             class="lunar-journey"
             aria-hidden="true"
             transition:persist="lunar-journey"
-          >
-            <defs>
-              <radialGradient id="lunar-glow">
-                <stop offset="0" stop-color="white" stop-opacity="0.5" />
-                <stop offset="1" stop-color="white" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-          </svg>
+          />
 
           <div class="site-shell">
             <slot />
@@ -326,7 +313,6 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     stroke: none;
   }
 
-  .lunar-petals,
   .lunar-journey {
     position: fixed;
     inset: 0;
@@ -336,39 +322,15 @@ const pathForLocale = (language: (typeof locales)[number]) =>
     pointer-events: none;
   }
 
-  .lunar-petals {
-    z-index: 19;
-  }
-
   .lunar-journey {
     z-index: 21;
   }
 
-  .lunar-petals .lotus-petal,
   .lunar-journey .journey-boat {
     fill: var(--sand);
     stroke: var(--accent);
     stroke-linejoin: round;
     stroke-width: 1;
-  }
-
-  .lunar-petals .lotus-petal-inner {
-    fill: none;
-    stroke: var(--accent);
-    stroke-linecap: round;
-    stroke-width: 0.65;
-    opacity: 0.75;
-  }
-
-  .lunar-journey .moon-track {
-    fill: none;
-    stroke: var(--accent);
-    stroke-linecap: round;
-    stroke-width: 1.1;
-  }
-
-  .lunar-journey .moon-glow {
-    pointer-events: none;
   }
 
   .header-moon .moon-outline {

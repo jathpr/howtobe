@@ -1,0 +1,22 @@
+---
+import type { Locale } from "../i18n/ui";
+import { messages } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<details class="quiet-disclosure about-disclosure">
+  <summary>{messages[locale].contact}</summary>
+
+  <ul>
+    <li>Email: <a href="mailto:jathpr@gmail.com">jathpr@gmail.com</a></li>
+    <li>
+      Instagram:
+      <a href="https://www.instagram.com/mitya_tish/">@mitya_tish</a>
+    </li>
+  </ul>
+</details>

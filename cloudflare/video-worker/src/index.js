@@ -2,6 +2,7 @@ const VIDEO_OBJECTS = new Map([
 	['awareness/demo_be.mp4', 'awareness/demo_be.mp4'],
 	['awareness/awareness.mp4', 'awareness/awareness.mp4'],
 	['awareness/breath.mp4', 'awareness/breath.mp4'],
+	['Mina.mp4', 'Mina.mp4'],
 ]);
 const ALLOWED_ORIGINS = new Set([
 	'https://jathpr.github.io',

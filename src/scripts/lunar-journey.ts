@@ -3,8 +3,9 @@ const svgNamespace = "http://www.w3.org/2000/svg";
 const timings = {
   footerBoatWait: 3 * 60 * 1000,
   footerBoatSail: 7 * 60 * 1000,
-  lotusBoatInterval: 60 * 1000,
-  lotusBoatSail: 8 * 1000,
+  // The extra minute makes moon-bound boats recur every 31 minutes.
+  footerBoatWaitAfterMoonBoat: 4 * 60 * 1000,
+  moonBoatSail: 8 * 1000,
   moonBoatFade: 15 * 60 * 1000,
   moonShadowSpeedUp: 500,
   moonShadowHold: 500,
@@ -179,7 +180,7 @@ const startMoonBoat = () => {
   const endX = center.x + center.radius + 25;
 
   const fly = (now: number) => {
-    const progress = Math.min((now - startedAt) / timings.lotusBoatSail, 1);
+    const progress = Math.min((now - startedAt) / timings.moonBoatSail, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
     const x = startX + (endX - startX) * eased;
     boat.setAttribute("transform", `translate(${x} ${center.y}) rotate(-90)`);
@@ -213,13 +214,16 @@ const startFooterBoat = (footerBoat: HTMLElement) => {
     animation.cancel();
     completedFooterBoats += 1;
 
-    if (completedFooterBoats % 3 === 0) {
+    const moonBoatDue = completedFooterBoats % 3 === 0;
+    if (moonBoatDue) {
       startMoonBoat();
     }
 
     footerBoatTimer = window.setTimeout(
       () => startFooterBoat(footerBoat),
-      timings.footerBoatWait,
+      moonBoatDue
+        ? timings.footerBoatWaitAfterMoonBoat
+        : timings.footerBoatWait,
     );
   };
 };

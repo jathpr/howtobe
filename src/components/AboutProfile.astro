@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../i18n/ui";
+import ContactDisclosure from "./ContactDisclosure.astro";
 import PageNavigation from "./PageNavigation.astro";
 
 interface Props {
@@ -32,6 +33,7 @@ const { title, locale, epigraph } = Astro.props;
     </div>
     <article class="page-content">
       <slot />
+      <ContactDisclosure locale={locale} />
     </article>
   </section>
 
@@ -137,37 +139,57 @@ const { title, locale, epigraph } = Astro.props;
     height: min(52rem, 100%);
     overflow: hidden;
     pointer-events: none;
-  }
-
-  .profile-photo::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    background:
+    -webkit-mask-image:
       linear-gradient(
         90deg,
-        var(--sand) 0%,
-        color-mix(in srgb, var(--sand) 45%, transparent) 16%,
-        transparent 48%
+        transparent 0%,
+        rgb(0 0 0 / 3%) 24%,
+        rgb(0 0 0 / 10%) 44%,
+        rgb(0 0 0 / 32%) 63%,
+        #000 80%,
+        #000 100%
       ),
       linear-gradient(
         0deg,
-        var(--sand),
-        transparent 18%,
-        transparent 82%,
-        var(--sand)
+        transparent 0%,
+        rgb(0 0 0 / 4%) 14%,
+        rgb(0 0 0 / 42%) 25%,
+        #000 36%,
+        #000 70%,
+        rgb(0 0 0 / 48%) 83%,
+        transparent 100%
       );
-    content: "";
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        rgb(0 0 0 / 3%) 24%,
+        rgb(0 0 0 / 10%) 44%,
+        rgb(0 0 0 / 32%) 63%,
+        #000 80%,
+        #000 100%
+      ),
+      linear-gradient(
+        0deg,
+        transparent 0%,
+        rgb(0 0 0 / 4%) 14%,
+        rgb(0 0 0 / 42%) 25%,
+        #000 36%,
+        #000 70%,
+        rgb(0 0 0 / 48%) 83%,
+        transparent 100%
+      );
+    mask-composite: intersect;
   }
 
   .profile-photo img {
-    position: relative;
-    z-index: 0;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 86% 45%;
-    filter: blur(2px) saturate(0.58);
+    filter: saturate(0.58);
     transform: scale(1.025);
   }
 
@@ -341,7 +363,6 @@ const { title, locale, epigraph } = Astro.props;
     .profile-photo {
       width: 52%;
       height: 24rem;
-      opacity: 0.38;
     }
 
     .page-content {

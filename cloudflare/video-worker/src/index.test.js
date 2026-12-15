@@ -79,6 +79,24 @@ test('streams the breathing video from its configured R2 key', async () => {
 	assert.equal(receivedKey, 'awareness/breath.mp4');
 });
 
+test('streams Mina from its configured R2 key', async () => {
+	let receivedKey;
+	const response = await worker.fetch(
+		new Request('https://video.example/Mina.mp4'),
+		{
+			MEDIA: {
+				async get(key) {
+					receivedKey = key;
+					return createObject();
+				},
+			},
+		},
+	);
+
+	assert.equal(response.status, 200);
+	assert.equal(receivedKey, 'Mina.mp4');
+});
+
 test('passes byte ranges to R2 and returns a partial response', async () => {
 	let receivedRange;
 	const response = await worker.fetch(

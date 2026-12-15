@@ -2,6 +2,8 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import AboutProfile from '../../components/AboutProfile.astro';
+import ContactDisclosure from '../../components/ContactDisclosure.astro';
+import LazyVideoPlayer from '../../components/LazyVideoPlayer.astro';
 import PageNavigation from '../../components/PageNavigation.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 import { messages } from '../../i18n/ui';
@@ -28,8 +30,10 @@ const locale = entry.data.lang;
 const { Content } = await render(entry);
 const isAboutPage = entry.id.endsWith('/about');
 const isPracticeOverview = entry.id === `${locale}/practice`;
+const isOfferingsPage = entry.id.endsWith('/offerings');
 const isAwarenessPage = entry.id.endsWith('/practice/awareness');
 const isBreathingPage = entry.id.endsWith('/practice/breathing');
+const isGratitudePage = entry.id.endsWith('/gratitude');
 const videoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
 const awarenessVideoUrl =
 	videoBaseUrl && isAwarenessPage
@@ -39,6 +43,8 @@ const breathingVideoUrl =
 		locale === 'be' && isBreathingPage && videoBaseUrl
 		? `${videoBaseUrl}/awareness/breath.mp4`
 		: undefined;
+const gratitudeVideoUrl =
+	videoBaseUrl && isGratitudePage ? `${videoBaseUrl}/Mina.mp4` : undefined;
 ---
 
 <SiteLayout
@@ -57,6 +63,7 @@ const breathingVideoUrl =
 			<h1>{entry.data.title}</h1>
 			<article class="page-content">
 				<Content />
+				{isOfferingsPage && <ContactDisclosure locale={locale} />}
 				{isAwarenessPage && (
 					<VideoPlayer
 						src={awarenessVideoUrl}
@@ -66,6 +73,13 @@ const breathingVideoUrl =
 				)}
 				{isBreathingPage && locale === 'be' && (
 					<VideoPlayer src={breathingVideoUrl} unavailableText={messages[locale].videoUnavailable} />
+				)}
+				{isGratitudePage && gratitudeVideoUrl && (
+					<LazyVideoPlayer
+						src={gratitudeVideoUrl}
+						playLabel={messages[locale].playVideo}
+						unavailableText={messages[locale].videoUnavailable}
+					/>
 				)}
 			</article>
 		</main>
