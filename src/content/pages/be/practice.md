@@ -8,4 +8,4 @@ description: "Практычныя крокі: падрыхтоўка, назі�
 
 - Перад: [падрыхтоўка](/be/practice/preparations/) і [матывацыя](/be/practice/motivation/).
 - Практыка: [назіранне за дыханнем](/be/practice/breathing/) і [прысутнасць](/be/practice/awareness/).
-- Пасля: [што далей?](/be/practice/next/)
+- Пасля: [апосля](/be/practice/next/).
