@@ -2,6 +2,8 @@ const VIDEO_OBJECTS = new Map([
 	['awareness/demo_be.mp4', 'awareness/demo_be.mp4'],
 	['awareness/awareness.mp4', 'awareness/awarness.mp4'],
 	['awareness/breath.mp4', 'awareness/breath.mp4'],
+	['en/awareness.mp4', 'en/awareness.mp4'],
+	['en/breathing.mp4', 'en/breathing.mp4'],
 	['ru/awareness.mp4', 'ru/awareness.mp4'],
 	['ru/breathing.mp4', 'ru/breathing.mp4'],
 	['Mina.mp4', 'Mina.mp4'],

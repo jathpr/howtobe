@@ -42,12 +42,18 @@ const awarenessVideoUrl =
 					? 'awareness/awareness.mp4'
 					: locale === 'ru'
 						? 'ru/awareness.mp4'
-						: 'awareness/demo_be.mp4'
+						: 'en/awareness.mp4'
 			}`
 		: undefined;
 const breathingVideoUrl =
 	videoBaseUrl && isBreathingPage
-		? `${videoBaseUrl}/${locale === 'ru' ? 'ru/breathing.mp4' : 'awareness/breath.mp4'}`
+		? `${videoBaseUrl}/${
+				locale === 'be'
+					? 'awareness/breath.mp4'
+					: locale === 'ru'
+						? 'ru/breathing.mp4'
+						: 'en/breathing.mp4'
+			}`
 		: undefined;
 const gratitudeVideoUrl =
 	videoBaseUrl && isGratitudePage ? `${videoBaseUrl}/Mina.mp4` : undefined;
