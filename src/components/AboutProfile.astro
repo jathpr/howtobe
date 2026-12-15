@@ -12,28 +12,28 @@ const { title, locale } = Astro.props;
 ---
 
 <main class="about-page">
-  <div class="about-heading">
-    <PageNavigation locale={locale} />
+  <PageNavigation locale={locale} />
+  <div class="page-scroll">
     <h1>{title}</h1>
-  </div>
 
-  <section class="profile">
-    <div class="profile-photo">
-      <img
-        src="/images/mitya-field.jpg"
-        alt={locale === "be"
-          ? "Міця на фоне поля ўвечары"
-          : locale === "ru"
-            ? "Митя на фоне поля вечером"
-            : "Mitya in a field at dusk"}
-        loading="eager"
-      />
-    </div>
-    <article class="page-content">
-      <slot />
-      <ContactDisclosure locale={locale} />
-    </article>
-  </section>
+    <section class="profile">
+      <div class="profile-photo">
+        <img
+          src="/images/mitya-field.jpg"
+          alt={locale === "be"
+            ? "Міця на фоне поля ўвечары"
+            : locale === "ru"
+              ? "Митя на фоне поля вечером"
+              : "Mitya in a field at dusk"}
+          loading="eager"
+        />
+      </div>
+      <article class="page-content">
+        <slot />
+        <ContactDisclosure locale={locale} />
+      </article>
+    </section>
+  </div>
 </main>
 
 <style>
@@ -47,14 +47,8 @@ const { title, locale } = Astro.props;
     padding-block: clamp(5rem, 10vh, 7rem);
   }
 
-  .about-page :global(.page-navigation) {
-    width: min(100%, 56rem);
-    margin-inline: auto;
-  }
-
-  .about-heading {
-    display: grid;
-    gap: clamp(1.25rem, 3vh, 2rem);
+  .page-scroll {
+    display: contents;
   }
 
   h1 {
@@ -313,22 +307,23 @@ const { title, locale } = Astro.props;
     .about-page {
       min-height: 0;
       grid-template-rows: auto minmax(0, 1fr);
-      gap: 0.45rem;
+      gap: 0.5rem;
       padding-block: 0;
     }
 
-    .about-heading {
-      gap: 0.45rem;
+    .page-scroll {
+      display: block;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-width: none;
     }
 
-    .about-heading :global(.page-navigation) {
-      width: calc(100% - 5.25rem);
-      margin-inline: 0;
-      gap: 0.35rem;
-      font-size: 0.72rem;
+    .page-scroll::-webkit-scrollbar {
+      display: none;
     }
 
-    .about-heading h1 {
+    h1 {
       max-width: calc(100% - 5.25rem);
       font-size: clamp(2.2rem, 10vw, 3rem);
     }
@@ -382,17 +377,6 @@ const { title, locale } = Astro.props;
           transparent 100%
       );
       mask-composite: intersect;
-    }
-
-    .profile {
-      min-height: 0;
-      overflow-y: auto;
-      overscroll-behavior-y: contain;
-      scrollbar-width: none;
-    }
-
-    .profile::-webkit-scrollbar {
-      display: none;
     }
 
     .page-content {

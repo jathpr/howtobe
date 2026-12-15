@@ -509,8 +509,16 @@ const pathForLocale = (language: (typeof locales)[number]) =>
       overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior-y: contain;
-      padding-inline: 1.35rem;
-      padding-bottom: 6.25rem;
+      padding: clamp(1.25rem, 4vw, 3rem) 1.35rem 6.25rem;
+    }
+
+    .site-shell:has(.page-navigation) {
+      overflow: hidden;
+      padding-top: 6.25rem;
+    }
+
+    .site-shell:has(.page-navigation) > main {
+      min-height: 0;
     }
 
     .theme-toggle {
@@ -583,6 +591,7 @@ const pathForLocale = (language: (typeof locales)[number]) =>
       }
 
       const scrollContainer =
+        details.closest<HTMLElement>(".page-scroll") ??
         details.closest<HTMLElement>(".profile") ??
         document.querySelector<HTMLElement>(".site-shell");
       const summary = details.querySelector<HTMLElement>(":scope > summary");

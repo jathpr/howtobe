@@ -66,28 +66,30 @@ const gratitudeVideoUrl =
 			]}
 		>
 			<PageNavigation locale={locale} />
-			<h1>{entry.data.title}</h1>
-			<article class="page-content">
-				<Content />
-				{isOfferingsPage && <ContactDisclosure locale={locale} />}
-				{isAwarenessPage && (
-					<VideoPlayer
-						src={awarenessVideoUrl}
-						unavailableText={messages[locale].videoUnavailable}
-						placeholderSubtitle={messages[locale].videoPlaceholderSubtitle}
-					/>
-				)}
-				{isBreathingPage && locale === 'be' && (
-					<VideoPlayer src={breathingVideoUrl} unavailableText={messages[locale].videoUnavailable} />
-				)}
-				{isGratitudePage && gratitudeVideoUrl && (
-					<LazyVideoPlayer
-						src={gratitudeVideoUrl}
-						playLabel={messages[locale].playVideo}
-						unavailableText={messages[locale].videoUnavailable}
-					/>
-				)}
-			</article>
+			<div class="page-scroll">
+				<h1>{entry.data.title}</h1>
+				<article class="page-content">
+					<Content />
+					{isOfferingsPage && <ContactDisclosure locale={locale} />}
+					{isAwarenessPage && (
+						<VideoPlayer
+							src={awarenessVideoUrl}
+							unavailableText={messages[locale].videoUnavailable}
+							placeholderSubtitle={messages[locale].videoPlaceholderSubtitle}
+						/>
+					)}
+					{isBreathingPage && locale === 'be' && (
+						<VideoPlayer src={breathingVideoUrl} unavailableText={messages[locale].videoUnavailable} />
+					)}
+					{isGratitudePage && gratitudeVideoUrl && (
+						<LazyVideoPlayer
+							src={gratitudeVideoUrl}
+							playLabel={messages[locale].playVideo}
+							unavailableText={messages[locale].videoUnavailable}
+						/>
+					)}
+				</article>
+			</div>
 		</main>
 	)}
 </SiteLayout>
@@ -132,16 +134,28 @@ const gratitudeVideoUrl =
 		grid-column: 1 / -1;
 	}
 
-	.content-page--practice h1 {
+	.content-page--practice .page-scroll {
+		display: grid;
 		grid-column: 1;
 		grid-row: 2;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+	}
+
+	.content-page--practice h1 {
+		grid-column: 1;
+		grid-row: 1;
 		align-self: start;
 	}
 
 	.content-page--practice .page-content {
 		grid-column: 1;
-		grid-row: 3;
+		grid-row: 2;
 		max-width: none;
+	}
+
+	.page-scroll {
+		display: contents;
 	}
 
 	h1 {
@@ -238,6 +252,34 @@ const gratitudeVideoUrl =
 
 	.page-content :global(.lazy-video) {
 		margin-top: 1.5rem;
+	}
+
+	@media (max-width: 600px) {
+		.content-page {
+			grid-template-rows: auto minmax(0, 1fr);
+			min-height: 0;
+			gap: 0.5rem;
+			padding-block: 0;
+		}
+
+		.page-scroll,
+		.content-page--practice .page-scroll {
+			display: block;
+			grid-column: auto;
+			grid-row: auto;
+			min-height: 0;
+			overflow-y: auto;
+			overscroll-behavior-y: contain;
+			scrollbar-width: none;
+		}
+
+		.page-scroll::-webkit-scrollbar {
+			display: none;
+		}
+
+		.content-page > .page-scroll > h1 {
+			min-height: 0;
+		}
 	}
 
 </style>
