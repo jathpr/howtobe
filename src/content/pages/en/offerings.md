@@ -7,9 +7,9 @@ description: About guidance in spiritual practice.
 You can write to me, and we will discuss the best option.
 
 <details class="quiet-disclosure">
-<summary>Practice companionship</summary>
+<summary>Guidance in practice</summary>
 
-I will take the role of a companion — someone who has already walked this path and can suggest a suitable route according to your individual circumstances. The better I get to know you, the more accurate my guidance will be.
+I’ll be your companion in practice — someone who has already walked this path and can suggest a route suited to your circumstances. The better I get to know you, the more precisely I can guide you.
 
 </details>
 
@@ -22,8 +22,8 @@ This is enough to experience the “flavor” of the practice and establish a ha
 </details>
 
 <details class="quiet-disclosure">
-<summary>Single meetings</summary>
-Practice guidance to check direction and support your practice.
+<summary>One-off sessions</summary>
+A practice consultation to check your direction and support your practice.
 </details>
 
 <details class="quiet-disclosure">
@@ -35,7 +35,7 @@ This format is not yet tested. I do not have the appropriate qualifications. Yet
 <details class="quiet-disclosure">
 <summary>Cost</summary>
 
-A suggested contribution for a meeting: **60 ₽ / hour** — a sustainable reference point that covers my basic needs.
+A suggested contribution for a meeting: **30€ / hour** — a sustainable reference point that covers my basic needs.
 
 If you need support or are able to support others, please write to me directly.</br>
 What truly matters is your sincere wish to engage in practice.

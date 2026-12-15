@@ -7,7 +7,7 @@ description: About the author and personal experience.
 <details class="quiet-disclosure about-disclosure" open>
 <summary>Hello</summary>
 
-I’m Mitya, your spiritual friend. I offer [guidance](/en/offerings/) in this area. My experience is modest, but sincere and thoughtful.
+I’m Mitya, your spiritual friend. I offer [guidance](/en/offerings/) in this area. My experience is modest, but sincere and thorough.
 
 </details>
 
@@ -29,7 +29,7 @@ Read more on the [gratitude](/en/gratitude/) page.
 
 <p>As a child, I trusted adults. I did not understand many things, but that trust supported me. Later I realised they did not have what my spirit was longing for.</p>
 
-<p>Then I looked for faith in religion and found it. But it did not hold what was waiting for me that day, and many questions remained unanswered.</p>
+<p>Then I looked for faith in religion and found it. Yet religion did not offer what I needed in the present, and many questions remained unanswered.</p>
 
 <p>Love and ideals gave me a lot at every stage. Each one also showed me that something was missing.</p>
 
@@ -41,11 +41,11 @@ Read more on the [gratitude](/en/gratitude/) page.
 <details class="quiet-disclosure about-history">
 <summary>What matters to me</summary>
 
-<p>Harmony between feeling and reason.</p>
+<p>Harmony between feelings and logic.</p>
 
 <p><strong>Feelings</strong> are everything that arises within us, the colours of the mind. They include emotions, sensations, and something more — what connects us with the present.</p>
 
-<p><strong>Reason</strong> is coherence and sound judgment. It helps us understand cause and effect, create the causes of happiness, and avoid creating the causes of suffering.</p>
+<p><strong>Logic</strong> is coherence and sound judgment. It helps us understand cause and effect, create the causes of happiness, and avoid creating the causes of suffering.</p>
 
 <p><strong>Harmony</strong> is their union: a way forward that lets us live each moment fully.</p>
 </details>
