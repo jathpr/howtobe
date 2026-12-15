@@ -1,10 +1,11 @@
 ---
 lang: en
 title: Practice
-description: "Practical steps: observing the breath and being present."
+description: "Practical steps: preparation, observing the breath, and presence."
 ---
 
-Practice helps you gain your own experience. Begin with either of these:
+Formal practice is what we do to reconnect with ourselves.
 
-- [Breathing](/en/practice/breathing/)
-- [Awareness](/en/practice/awareness/)
+- Before: [preparation](/en/practice/preparations/) and [intention](/en/practice/motivation/).
+- During: [observing the breath](/en/practice/breathing/) and [presence](/en/practice/awareness/).
+- After: [closing the practice](/en/practice/next/).
