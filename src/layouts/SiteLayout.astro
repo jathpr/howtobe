@@ -567,7 +567,43 @@ const pathForLocale = (language: (typeof locales)[number]) =>
   };
 
   window.addEventListener("resize", updatePageFit);
-  document.addEventListener("toggle", updatePageFit, true);
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      updatePageFit();
+
+      const details = event.target;
+      if (
+        !(details instanceof HTMLDetailsElement) ||
+        !details.open ||
+        !details.matches(".quiet-disclosure") ||
+        !window.matchMedia("(max-width: 600px)").matches
+      ) {
+        return;
+      }
+
+      const scrollContainer =
+        details.closest<HTMLElement>(".profile") ??
+        document.querySelector<HTMLElement>(".site-shell");
+      const summary = details.querySelector<HTMLElement>(":scope > summary");
+      if (!scrollContainer || !summary) return;
+
+      window.requestAnimationFrame(() => {
+        const containerTop = scrollContainer.getBoundingClientRect().top;
+        const summaryTop = summary.getBoundingClientRect().top;
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        scrollContainer.scrollTo({
+          top:
+            scrollContainer.scrollTop + summaryTop - containerTop - 8,
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
+      });
+    },
+    true,
+  );
 
   const setupPage = () => {
     pageFitObserver?.disconnect();

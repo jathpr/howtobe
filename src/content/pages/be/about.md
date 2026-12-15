@@ -84,7 +84,13 @@ description: Пра аўтара сайта і асабісты досвед.
 <figcaption>Ян Твардоўскі</figcaption>
 
 <div class="afterword-image">
-<img src="/images/boat-sketch.jpg" alt="Малюнак чоўна, які плыве да месяца" loading="lazy" />
+<img
+src="/images/boat-sketch.jpg"
+alt="Малюнак чоўна, які плыве да месяца"
+width="1365"
+height="768"
+loading="lazy"
+/>
 </div>
 </figure>
 </details>
