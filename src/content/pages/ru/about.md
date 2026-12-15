@@ -55,7 +55,12 @@ description: Об авторе сайта и личном опыте.
 
 <figure class="afterword-content">
 <blockquote>
-Стихотворение Яна Твардовского оставлю [в оригинале](https://stihi.ru/diary/miillarr/2016-01-17).
+Может, веришь так себе —<br />
+лучше,<br />
+хуже,<br />
+как черепаха, потихоньку…<br /><br />
+Поверь наконец по-настоящему<br />
+на ощупь.
 </blockquote>
 
 <figcaption>Ян Твардовский</figcaption>
