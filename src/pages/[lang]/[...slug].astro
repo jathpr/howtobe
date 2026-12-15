@@ -37,11 +37,17 @@ const isGratitudePage = entry.id.endsWith('/gratitude');
 const videoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
 const awarenessVideoUrl =
 	videoBaseUrl && isAwarenessPage
-		? `${videoBaseUrl}/${locale === 'be' ? 'awareness/awareness.mp4' : 'awareness/demo_be.mp4'}`
+		? `${videoBaseUrl}/${
+				locale === 'be'
+					? 'awareness/awareness.mp4'
+					: locale === 'ru'
+						? 'ru/awareness.mp4'
+						: 'awareness/demo_be.mp4'
+			}`
 		: undefined;
 const breathingVideoUrl =
-		locale === 'be' && isBreathingPage && videoBaseUrl
-		? `${videoBaseUrl}/awareness/breath.mp4`
+	videoBaseUrl && isBreathingPage
+		? `${videoBaseUrl}/${locale === 'ru' ? 'ru/breathing.mp4' : 'awareness/breath.mp4'}`
 		: undefined;
 const gratitudeVideoUrl =
 	videoBaseUrl && isGratitudePage ? `${videoBaseUrl}/Mina.mp4` : undefined;
@@ -78,8 +84,12 @@ const gratitudeVideoUrl =
 							placeholderSubtitle={messages[locale].videoPlaceholderSubtitle}
 						/>
 					)}
-					{isBreathingPage && locale === 'be' && (
-						<VideoPlayer src={breathingVideoUrl} unavailableText={messages[locale].videoUnavailable} />
+					{isBreathingPage && (
+						<VideoPlayer
+							src={breathingVideoUrl}
+							unavailableText={messages[locale].videoUnavailable}
+							placeholderSubtitle={messages[locale].breathingPlaceholderSubtitle}
+						/>
 					)}
 					{isGratitudePage && gratitudeVideoUrl && (
 						<LazyVideoPlayer
@@ -94,7 +104,7 @@ const gratitudeVideoUrl =
 	)}
 </SiteLayout>
 
-{isAwarenessPage && (
+{(isAwarenessPage || isBreathingPage) && (
 	<script data-astro-rerun>
 		(() => {
 			const slot = document.querySelector('[data-video-slot]');

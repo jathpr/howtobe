@@ -79,6 +79,27 @@ test('streams the breathing video from its configured R2 key', async () => {
 	assert.equal(receivedKey, 'awareness/breath.mp4');
 });
 
+test('streams Russian practice videos from their language-specific R2 keys', async () => {
+	const receivedKeys = [];
+
+	for (const path of ['ru/awareness.mp4', 'ru/breathing.mp4']) {
+		const response = await worker.fetch(
+			new Request(`https://video.example/${path}`),
+			{
+				MEDIA: {
+					async get(key) {
+						receivedKeys.push(key);
+						return createObject();
+					},
+				},
+			},
+		);
+		assert.equal(response.status, 200);
+	}
+
+	assert.deepEqual(receivedKeys, ['ru/awareness.mp4', 'ru/breathing.mp4']);
+});
+
 test('streams Mina from its configured R2 key', async () => {
 	let receivedKey;
 	const response = await worker.fetch(
