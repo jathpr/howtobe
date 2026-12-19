@@ -10,4 +10,4 @@ description: О важном.
 
 - [Подход](/ru/theory/approach/) — карта
 - [Путь](/ru/theory/journey/) — маршрут
-- [Как понять, где я сейчас](/ru/theory/locate/) — ориентир
+- [Где я](/ru/theory/locate/) — позиционирование
