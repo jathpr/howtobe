@@ -1,301 +1,299 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import AboutProfile from '../../components/AboutProfile.astro';
-import ContactDisclosure from '../../components/ContactDisclosure.astro';
-import LazyVideoPlayer from '../../components/LazyVideoPlayer.astro';
-import PageNavigation from '../../components/PageNavigation.astro';
-import VideoPlayer from '../../components/VideoPlayer.astro';
-import { messages } from '../../i18n/ui';
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import AboutProfile from "../../components/AboutProfile.astro";
+import ContactDisclosure from "../../components/ContactDisclosure.astro";
+import LazyVideoPlayer from "../../components/LazyVideoPlayer.astro";
+import PageNavigation from "../../components/PageNavigation.astro";
+import VideoPlayer from "../../components/VideoPlayer.astro";
+import { messages } from "../../i18n/ui";
 
 interface Props {
-	entry: CollectionEntry<'pages'>;
+  entry: CollectionEntry<"pages">;
 }
 
 export async function getStaticPaths() {
-	const pages = await getCollection('pages');
-	return pages
-		.filter((entry) => !entry.id.endsWith('/home'))
-		.map((entry) => ({
-			params: {
-				lang: entry.data.lang,
-				slug: entry.id.slice(entry.data.lang.length + 1),
-			},
-			props: { entry },
-		}));
+  const pages = await getCollection("pages");
+  return pages
+    .filter((entry) => !entry.id.endsWith("/home"))
+    .map((entry) => ({
+      params: {
+        lang: entry.data.lang,
+        slug: entry.id.slice(entry.data.lang.length + 1),
+      },
+      props: { entry },
+    }));
 }
 
 const { entry } = Astro.props;
 const locale = entry.data.lang;
 const { Content } = await render(entry);
-const isAboutPage = entry.id.endsWith('/about');
+const isAboutPage = entry.id.endsWith("/about");
 const isPracticeOverview = entry.id === `${locale}/practice`;
-const isOfferingsPage = entry.id.endsWith('/offerings');
-const isAwarenessPage = entry.id.endsWith('/practice/awareness');
-const isBreathingPage = entry.id.endsWith('/practice/breathing');
-const isGratitudePage = entry.id.endsWith('/gratitude');
-const videoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, '');
+const isOfferingsPage = entry.id.endsWith("/offerings");
+const isAwarenessPage = entry.id.endsWith("/practice/awareness");
+const isBreathingPage = entry.id.endsWith("/practice/breathing");
+const isGratitudePage = entry.id.endsWith("/gratitude");
+const videoBaseUrl = import.meta.env.PUBLIC_VIDEO_BASE_URL?.replace(/\/+$/, "");
 const awarenessVideoUrl =
-	videoBaseUrl && isAwarenessPage
-		? `${videoBaseUrl}/${
-				locale === 'be'
-					? 'awareness/awareness.mp4'
-					: locale === 'ru'
-						? 'ru/awareness.mp4'
-						: 'en/awareness.mp4'
-			}`
-		: undefined;
+  videoBaseUrl && isAwarenessPage
+    ? `${videoBaseUrl}/${
+        locale === "be"
+          ? "by/awareness.mp4"
+          : locale === "ru"
+            ? "ru/awareness.mp4"
+            : "en/awareness.mp4"
+      }`
+    : undefined;
 const breathingVideoUrl =
-	videoBaseUrl && isBreathingPage
-		? `${videoBaseUrl}/${
-				locale === 'be'
-					? 'awareness/breath.mp4'
-					: locale === 'ru'
-						? 'ru/breathing.mp4'
-						: 'en/breathing.mp4'
-			}`
-		: undefined;
+  videoBaseUrl && isBreathingPage
+    ? `${videoBaseUrl}/${
+        locale === "be"
+          ? "by/breath.mp4"
+          : locale === "ru"
+            ? "ru/breath.mp4"
+            : "en/breathing.mp4"
+      }`
+    : undefined;
 const gratitudeVideoUrl =
-	videoBaseUrl && isGratitudePage ? `${videoBaseUrl}/Mina.mp4` : undefined;
+  videoBaseUrl && isGratitudePage ? `${videoBaseUrl}/Mina.mp4` : undefined;
 ---
 
 <SiteLayout
-	locale={locale}
-	title={entry.data.title}
-	description={entry.data.description}
-	theme="sand"
+  locale={locale}
+  title={entry.data.title}
+  description={entry.data.description}
+  theme="sand"
 >
-	{isAboutPage ? (
-		<AboutProfile title={entry.data.title} locale={locale}>
-			<Content />
-		</AboutProfile>
-	) : (
-		<main
-			class:list={[
-				'content-page',
-				isPracticeOverview && 'content-page--practice',
-				(isOfferingsPage || isGratitudePage) && 'content-page--disclosures',
-			]}
-		>
-			<PageNavigation locale={locale} />
-			<div class="page-scroll">
-				<h1>{entry.data.title}</h1>
-				<article class="page-content">
-					<Content />
-					{isOfferingsPage && <ContactDisclosure locale={locale} />}
-					{isAwarenessPage && (
-						<VideoPlayer
-							src={awarenessVideoUrl}
-							unavailableText={messages[locale].videoUnavailable}
-							placeholderSubtitle={messages[locale].videoPlaceholderSubtitle}
-						/>
-					)}
-					{isBreathingPage && (
-						<VideoPlayer
-							src={breathingVideoUrl}
-							unavailableText={messages[locale].videoUnavailable}
-							placeholderSubtitle={messages[locale].breathingPlaceholderSubtitle}
-						/>
-					)}
-					{isGratitudePage && gratitudeVideoUrl && (
-						<LazyVideoPlayer
-							src={gratitudeVideoUrl}
-							playLabel={messages[locale].playVideo}
-							unavailableText={messages[locale].videoUnavailable}
-						/>
-					)}
-				</article>
-			</div>
-		</main>
-	)}
+  {isAboutPage ? (
+    <AboutProfile title={entry.data.title} locale={locale}>
+      <Content />
+    </AboutProfile>
+  ) : (
+    <main
+      class:list={[
+        "content-page",
+        isPracticeOverview && "content-page--practice",
+        (isOfferingsPage || isGratitudePage) && "content-page--disclosures",
+      ]}
+    >
+      <PageNavigation locale={locale} />
+      <div class="page-scroll">
+        <h1>{entry.data.title}</h1>
+        <article class="page-content">
+          <Content />
+          {isOfferingsPage && <ContactDisclosure locale={locale} />}
+          {isAwarenessPage && (
+            <VideoPlayer
+              src={awarenessVideoUrl}
+              unavailableText={messages[locale].videoUnavailable}
+              placeholderSubtitle={messages[locale].videoPlaceholderSubtitle}
+            />
+          )}
+          {isBreathingPage && (
+            <VideoPlayer
+              src={breathingVideoUrl}
+              unavailableText={messages[locale].videoUnavailable}
+              placeholderSubtitle={
+                messages[locale].breathingPlaceholderSubtitle
+              }
+            />
+          )}
+          {isGratitudePage && gratitudeVideoUrl && (
+            <LazyVideoPlayer
+              src={gratitudeVideoUrl}
+              playLabel={messages[locale].playVideo}
+              unavailableText={messages[locale].videoUnavailable}
+            />
+          )}
+        </article>
+      </div>
+    </main>
+  )}
 </SiteLayout>
 
-{(isAwarenessPage || isBreathingPage) && (
-	<script data-astro-rerun>
-		(() => {
-			const slot = document.querySelector('[data-video-slot]');
-			const player = document.querySelector('[data-video-player]');
-			if (slot && player) slot.replaceWith(player);
-		})();
-	</script>
-)}
+{(isAwarenessPage || isBreathingPage) && <script data-astro-rerun>
+  (() => {
+    const slot = document.querySelector("[data-video-slot]");
+    const player = document.querySelector("[data-video-player]");
+    if (slot && player) slot.replaceWith(player);
+  })();
+</script>}
 
-{isGratitudePage && gratitudeVideoUrl && (
-	<script data-astro-rerun>
-		(() => {
-			const slot = document.querySelector('[data-gratitude-video-slot]');
-			const player = document.querySelector('[data-lazy-video]');
-			if (slot && player) slot.replaceWith(player);
-		})();
-	</script>
-)}
+{isGratitudePage && gratitudeVideoUrl && <script data-astro-rerun>
+  (() => {
+    const slot = document.querySelector("[data-gratitude-video-slot]");
+    const player = document.querySelector("[data-lazy-video]");
+    if (slot && player) slot.replaceWith(player);
+  })();
+</script>}
 
 <style>
-	.content-page {
-		display: grid;
-		align-content: start;
-		gap: clamp(1.25rem, 3vh, 2rem);
-		width: min(100%, 56rem);
-		flex: 1;
-		margin-inline: auto;
-		padding-block: clamp(5rem, 10vh, 7rem);
-	}
+  .content-page {
+    display: grid;
+    align-content: start;
+    gap: clamp(1.25rem, 3vh, 2rem);
+    width: min(100%, 56rem);
+    flex: 1;
+    margin-inline: auto;
+    padding-block: clamp(5rem, 10vh, 7rem);
+  }
 
-	.content-page--practice {
-		grid-template-columns: minmax(0, 1fr);
-		align-content: start;
-	}
+  .content-page--practice {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
 
-	.content-page--practice :global(.page-navigation) {
-		grid-column: 1 / -1;
-	}
+  .content-page--practice :global(.page-navigation) {
+    grid-column: 1 / -1;
+  }
 
-	.content-page--practice .page-scroll {
-		display: grid;
-		grid-column: 1;
-		grid-row: 2;
-		grid-template-columns: minmax(0, 1fr);
-		align-content: start;
-	}
+  .content-page--practice .page-scroll {
+    display: grid;
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
 
-	.content-page--practice h1 {
-		grid-column: 1;
-		grid-row: 1;
-		align-self: start;
-	}
+  .content-page--practice h1 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
 
-	.content-page--practice .page-content {
-		grid-column: 1;
-		grid-row: 2;
-		max-width: none;
-	}
+  .content-page--practice .page-content {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+  }
 
-	.page-scroll {
-		display: contents;
-	}
+  .page-scroll {
+    display: contents;
+  }
 
-	h1 {
-		margin: 0;
-		font-size: clamp(3.5rem, 10vw, 7rem);
-		font-weight: 400;
-		letter-spacing: -0.075em;
-		line-height: 0.98;
-	}
+  h1 {
+    margin: 0;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+  }
 
-	.content-page > h1 {
-		min-height: clamp(3.5rem, 10vw, 7rem);
-	}
+  .content-page > h1 {
+    min-height: clamp(3.5rem, 10vw, 7rem);
+  }
 
-	.page-content {
-		max-width: 42rem;
-		color: var(--muted);
-		font-size: clamp(1.05rem, 2vw, 1.3rem);
-		line-height: 1.65;
-	}
+  .page-content {
+    max-width: 42rem;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.65;
+  }
 
-	.page-content :global(h2) {
-		margin-block: 2rem 0.7rem;
-		color: var(--ink);
-		font-size: 1.2em;
-		font-weight: 400;
-	}
+  .page-content :global(h2) {
+    margin-block: 2rem 0.7rem;
+    color: var(--ink);
+    font-size: 1.2em;
+    font-weight: 400;
+  }
 
-	.page-content :global(details.quiet-disclosure) {
-		margin-block: 1.5rem;
-	}
+  .page-content :global(details.quiet-disclosure) {
+    margin-block: 1.5rem;
+  }
 
-	.content-page--disclosures .page-content :global(details.quiet-disclosure) {
-		margin-block: 1rem;
-	}
+  .content-page--disclosures .page-content :global(details.quiet-disclosure) {
+    margin-block: 1rem;
+  }
 
-	.page-content :global(details.journey-step) {
-		margin-left: clamp(1rem, 3vw, 2rem);
-	}
+  .page-content :global(details.journey-step) {
+    margin-left: clamp(1rem, 3vw, 2rem);
+  }
 
-	.page-content :global(details.quiet-disclosure > summary) {
-		display: flex;
-		width: fit-content;
-		max-width: 100%;
-		align-items: baseline;
-		gap: 0.65rem;
-		color: var(--ink);
-		cursor: pointer;
-		font-size: 1.2em;
-		font-weight: 400;
-		list-style: none;
-	}
+  .page-content :global(details.quiet-disclosure > summary) {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: baseline;
+    gap: 0.65rem;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 400;
+    list-style: none;
+  }
 
-	.page-content :global(details.quiet-disclosure > summary::-webkit-details-marker) {
-		display: none;
-	}
+  .page-content
+    :global(details.quiet-disclosure > summary::-webkit-details-marker) {
+    display: none;
+  }
 
-	.page-content :global(details.quiet-disclosure > summary::after) {
-		color: var(--accent);
-		content: "+";
-		font-family: system-ui, sans-serif;
-		font-size: 0.72em;
-		opacity: 0.58;
-		transition: opacity 160ms ease;
-	}
+  .page-content :global(details.quiet-disclosure > summary::after) {
+    color: var(--accent);
+    content: "+";
+    font-family: system-ui, sans-serif;
+    font-size: 0.72em;
+    opacity: 0.58;
+    transition: opacity 160ms ease;
+  }
 
-	.page-content :global(details.quiet-disclosure[open] > summary::after) {
-		content: "−";
-	}
+  .page-content :global(details.quiet-disclosure[open] > summary::after) {
+    content: "−";
+  }
 
-	.page-content :global(details.quiet-disclosure > summary:hover::after) {
-		opacity: 1;
-	}
+  .page-content :global(details.quiet-disclosure > summary:hover::after) {
+    opacity: 1;
+  }
 
-	.page-content :global(p) {
-		margin-block: 0 1rem;
-	}
+  .page-content :global(p) {
+    margin-block: 0 1rem;
+  }
 
-	.page-content :global(ul) {
-		display: grid;
-		gap: 0.6rem;
-		padding-left: 1.2em;
-	}
+  .page-content :global(ul) {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.2em;
+  }
 
-	.page-content :global(a) {
-		color: var(--ink);
-		text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-		text-underline-offset: 0.25em;
-	}
+  .page-content :global(a) {
+    color: var(--ink);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 0.25em;
+  }
 
-	.page-content :global([data-video-player]) {
-		margin-top: 2rem;
-	}
+  .page-content :global([data-video-player]) {
+    margin-top: 2rem;
+  }
 
-	.page-content :global(.lazy-video) {
-		margin-top: 1.5rem;
-	}
+  .page-content :global(.lazy-video) {
+    margin-top: 1.5rem;
+  }
 
-	@media (max-width: 600px) {
-		.content-page {
-			grid-template-rows: auto minmax(0, 1fr);
-			min-height: 0;
-			gap: 0.5rem;
-			padding-block: 0;
-		}
+  @media (max-width: 600px) {
+    .content-page {
+      grid-template-rows: auto minmax(0, 1fr);
+      min-height: 0;
+      gap: 0.5rem;
+      padding-block: 0;
+    }
 
-		.page-scroll,
-		.content-page--practice .page-scroll {
-			display: block;
-			grid-column: auto;
-			grid-row: auto;
-			min-height: 0;
-			overflow-y: auto;
-			overscroll-behavior-y: contain;
-			scrollbar-width: none;
-		}
+    .page-scroll,
+    .content-page--practice .page-scroll {
+      display: block;
+      grid-column: auto;
+      grid-row: auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-width: none;
+    }
 
-		.page-scroll::-webkit-scrollbar {
-			display: none;
-		}
+    .page-scroll::-webkit-scrollbar {
+      display: none;
+    }
 
-		.content-page > .page-scroll > h1 {
-			min-height: 0;
-		}
-	}
-
+    .content-page > .page-scroll > h1 {
+      min-height: 0;
+    }
+  }
 </style>
