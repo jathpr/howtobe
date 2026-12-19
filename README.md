@@ -120,3 +120,7 @@ npx wrangler r2 object put howtobe-media/awareness/new-video.mp4 \
 R2 — не hard cap па кошце: падпіска каштуе $0 у межах квоты, але Cloudflare спаганяе плату за выкарыстанне звыш яе. Захоўвай сумарна менш за 10 GB у Standard storage. Бясплатныя 10 GB-месяцаў — гэта сярэдні аб'ём захоўвання за месяц; цяперашні файл займае каля 0,035 GB. Перадача з R2 не мае платы за bandwidth. Не пераключай Worker на платны план, калі патрэбная блакіроўка пасля бясплатнага ліміту.
 
 Запусці `npm run test:video-worker`, каб праверыць абмежаванне маршруту, `Range`-адказы, `HEAD` і забароненыя метады.
+
+лапка мішкі
+cd /Users/dmitrymartyniuk/workspace/howtobe
+git stash pop stash@{0}
