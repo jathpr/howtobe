@@ -1,12 +1,12 @@
 ---
 lang: en
-title: Hello
-description: "Faith, wisdom, kindness."
+title: Welcome
+description: "faith, wisdom, kindness"
 ---
 
-This site aims to put what matters into simple words and share ways to experience it.
+The purpose of this site is to speak simply about what matters and to share ways to live it.
 
-You can start with the [theory](/en/theory/), [practice](/en/practice/), or [about me](/en/about/).
+You can begin with [theory](/en/theory/), [practice](/en/practice/), or [my introduction](/en/about/).
 
 > Breathe<br />
 > Wonder<br />

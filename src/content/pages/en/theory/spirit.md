@@ -4,34 +4,34 @@ title: Mind
 description: How the words “spirit” and “Mind” are used on this site.
 ---
 
-Spirit is a synonym for Mind. The word “spirit” helps distinguish thoughts and thinking from everything that Mind contains.
+Mind is everything that exists but has no material form.
 
-Spirituality is the space of the spirit: a science of it, with its full range of experiments and results.
+**Spirit is a synonym for Mind**. The word “spirit” helps distinguish thoughts and thinking from everything contained in Mind.
+
+Spirituality is the space of spirit: a study of it, with a whole range of experiments and results.
 
 <details>
-<summary>The nature of mind—clarity and awareness</summary>
+<summary>The nature of mind — clarity and awareness</summary></br>
 
-**Clarity** is the ability to perceive and contain any phenomenon. It is like a mirror's ability to reflect any object.<br />
-**Awareness** is the ability to perceive what is happening in the mind. It is what distinguishes the mind from a mirror, which does not understand what is reflected in it. It is what happens before we name, understand, or react to something: pure perception.<br />
-
-Through the practice of presence, we recognize clarity by allowing everything to arise and pass away. Through the breath, we practice awareness: direct perception, without analysis or reactions.
+**Clarity** is the ability to receive and contain every phenomenon, like a mirror's ability to reflect any object.</br>
+**Awareness** is the ability to understand what is happening in the mind before we name, understand, or react to something. Pure perception.</br>
 
 </details>
 
 <details>
-<summary>Thinking is a function of Mind</summary>
-In everyday conversation, we usually lump them together under the word “mind.” If this is unclear—congratulations.
+<summary>Thinking — a function of Mind</summary></br>
 
-First, we have met to understand this through personal experience.  
-Second, learning not to understand is a necessary skill on the path: do not mistake what you want for what is real, and keep going until you succeed.
+In everyday conversation we usually unite thinking and Mind in one word. If the difference is unclear—congratulations.</br>
+**First**, we have met to understand this through personal experience.</br>
+**Second**, learning not to understand is a necessary skill on the path: do not mistake desire for reality and keep moving toward success.
+</br></br>
+A stork is a bird, but a bird is not only a stork.</br></br>
+
 </details>
 
 <details>
-<summary>Mind is clay; words are pottery</summary>
-This is a metaphor meant to help us feel the difference. Sometimes even our “heads” are filled with thoughts, and sometimes that is convenient: ask for salt, and you are given salt. But sometimes there is so much pottery that there is no room left. We may even forget that we made it ourselves—and forget how to make it.
-</details>
+<summary>Mind is clay; words are ceramics</summary></br>
 
-<details>
-<summary>The source of happiness is within; the source of suffering is within</summary>
+This metaphor is a hint for feeling the difference. Sometimes even “in our head” everything is filled with thoughts—and sometimes that is convenient. Ask for salt and someone gives you salt. But sometimes ceramics pile up so much that there is no room. We may forget that we created it ourselves—and forget how to create.
 
 </details>

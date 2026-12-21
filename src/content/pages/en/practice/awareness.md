@@ -1,19 +1,19 @@
 ---
 lang: en
 title: Presence
-description: A video practice in presence.
+description: A video practice for presence.
 ---
 
-Presence is the ability to be. It is already here in everyone, though not everyone notices it. Like air, like space — something without which we cannot be alive.
+This is the skill of being. It is already present in everyone, but not everyone notices it. Like air or space, it is something without which life is impossible.
 
-The direct experience of presence can be a strong support in life. It cannot be taken away from us, and it is not lost in the hardest or the happiest times.
+The immediate feeling of presence is a very strong support in life. It is something no one can take from us and that is not lost in the hardest or happiest times.
 
-When we learn to feel it, we can carry this experience through any events in life. At the same time, whatever is lost during those events is not presence. This understanding is enough to begin exploring it.
+When we learn to feel it, we can carry this feeling through all of life's events. And at the same time, whatever is lost during events is not presence. This understanding is enough to begin becoming acquainted with it.
 
 <div data-video-slot></div>
 
-## What can be difficult
+## What may be difficult
 
-The most difficult thing is that everything is so simple. The mind is not used to simplicity. It is usually either very active or asleep. We need to learn clarity — the ability to receive whatever is happening without reacting.
+What is most difficult is that everything is too simple. The mind is not used to simplicity. It is usually very active or asleep. We need to learn clarity—the ability to accept what happens without reacting.
 
-With this skill, we can tell which of our actions are reactions and which express our own intention.
+With this skill we can distinguish which of our actions are reactions and which are expressions of our will.

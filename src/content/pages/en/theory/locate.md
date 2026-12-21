@@ -1,23 +1,23 @@
 ---
 lang: en
-title: Where am I now?
-description: Questions to help you understand where you are on the path.
+title: Where I am now
+description: Questions to help recognize your stage on the path.
 ---
 
-## Taking the first step:
+Within the chosen [approach](/en/theory/approach/) you can locate yourself at any point on the [path](/en/theory/journey/). Here are some signs:
 
-- When I do not feel that I have any “control” over happiness and do not have enough of it.
-- When I am constantly tense and my motivation comes from outside. It is hard to spend much time with myself.
-- When my happiness depends entirely on circumstances. I feel terrified at the thought that they might change.
+## Taking the first step
 
-## Taking the second step:
+- You do not feel “control” over happiness and it is insufficient.
+- You are constantly tense and your motives are external. It is difficult to stay with yourself for long.
+- Happiness is entirely dependent on conditions. The thought that they may change feels terrifying.
 
-- When I am satisfied with life but do not feel that I am growing.
+## Taking the second step
 
-## Taking the third step:
+- You are satisfied with life but do not feel momentum. Something is missing.
 
-- When I can taste life and want to fill it with meaning.
+## Taking the third step
 
-These questions do not determine your stage precisely; they help you see the direction.
+- You feel the taste of life and want to fill it with meaning.
 
-[About the path](/en/theory/journey/)
+_These signs do not define a stage exactly; they help reveal a direction._

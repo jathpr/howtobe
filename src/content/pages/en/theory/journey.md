@@ -1,55 +1,49 @@
 ---
 lang: en
-title: The path
-description: Direction, consistency, and continuity in practice.
+title: The Path
+description: Direction, consistency, and steadiness in practice.
 ---
 
-If you keep moving in your chosen direction, steadily and consistently, the result is inevitable.
+If you move in your chosen direction steadily and consistently, the result is inevitable.
 
-<details class="quiet-disclosure">
-<summary>Direction gives you somewhere to go</summary>
+**Direction** determines where to go: **inward**, toward realizing potential and giving life meaning.
 
-<p>Toward yourself: uncovering your potential and giving life meaning.</p>
+**Steadiness** makes practice daily. Two minutes is better than nothing, provided it happens every day.
 
-</details>
+**Consistency** helps you take one step at a time: not skip ahead, not depart from the course, and rely on actual circumstances.
 
-<details class="quiet-disclosure">
-<summary>Steadiness makes practice a daily habit</summary>
+<details class="quiet-disclosure journey-step">
+<summary>First step — notice Mind</summary></br>
 
-<p>Two minutes every day is better than more once in a while.</p>
+<p>The goal is to <strong>live the difference between one's mind and one's ideas about it</strong>. This requires little knowledge: it can be understood through examples and practised.</br>
+When that difference becomes perceptible, <strong>stabilize the feeling</strong>.</p>
 
-</details>
+<p><a href="/en/theory/step-one/">More about the first step</a>.</p>
 
-<details class="quiet-disclosure">
-<summary>Continuity means moving one step at a time</summary>
-
-<p>Do not skip steps or wander off course. Start from where you actually are.</p>
+<p>Code name: <em>distrust</em>. At this stage we do not yet trust practice, but decide to try.</p>
 
 </details>
 
-<details class="quiet-disclosure">
-<summary>The first step is to notice the mind</summary>
+<details class="quiet-disclosure journey-step">
+<summary>Second step — calm Mind</summary></br>
 
-<p>The most important thing here is first to <strong>experience the difference between your mind and your ideas about it</strong>. You do not need a lot of knowledge for this: you can understand it through examples and practice.</p>
-
-<p>Once this difference becomes tangible, it is important to make that feeling steady. <a href="/en/theory/step-one/">More about the first step</a>.</p>
-
-</details>
-
-<details class="quiet-disclosure">
-<summary>The second step is to calm the mind</summary>
-
-<p>At first, the mind will quiet down briefly, then try again to understand, hold on, or change things. Here we continue the practice, noticing how it gradually becomes more reliable and affects our lives.</p>
+<p>At first Mind quiets briefly, then tries again to understand, hold, or change. We <strong>continue practice</strong> and notice how it gradually becomes more reliable and affects our life.</p>
 
 <p><a href="/en/theory/step-two/">More about the second step</a>.</p>
 
+<p>Code name: <em>trust</em>. There is not yet faith, but experience and knowledge are emerging.</p>
+
 </details>
 
-<details class="quiet-disclosure">
-<summary>The third step is to explore the spirit</summary>
+<details class="quiet-disclosure journey-step">
+<summary>Third step — explore Mind</summary></br>
 
-<p>The third stage is to begin exploring the space of the spirit. Knowledge, perspectives, and a teacher play a greater role here.</p>
+<p>Exploration of the space of spirit, grounded in feeling, knowledge, Views, and a teacher.</p>
 
-<p>For now, I will say only this about this level: kindness and wisdom. Wisdom is realizing your nature. Kindness is a direct path to wisdom. <a href="/en/theory/step-three/">More about the third step</a>.</p>
+<p>Briefly but fully: <strong>kindness and wisdom</strong>. Wisdom is realization of our nature. Kindness is the direct path to wisdom.</p>
+
+<a href="/en/theory/step-three/">More about the third step</a>.
+
+<p>The code name is a riddle. Hint: it is time to let go of fear and doubt.</p>
 
 </details>

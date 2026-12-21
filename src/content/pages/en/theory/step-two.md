@@ -1,26 +1,30 @@
 ---
 lang: en
-title: Second step
-description: Begin with the simple practice of observing the breath.
+title: Second Step
+description: Begin with a simple breathing-awareness practice.
 ---
 
-## The aim of this stage
+_to be_
 
-Calm the mind
+## The stage's aim — calm Mind
 
-The aim of the first stage of practice is to experience for yourself the difference between who you are and your ideas about yourself—to go beyond those ideas, at least one step.
-
-## The obstacle
-
-The main obstacle at this stage is a very strong identification with your ideas about yourself: “I am like this” and “I am definitely not like this.”
-
-Relying on faith in our nature, we begin to get to know ourselves by allowing that things may not be exactly as we imagine them.
-
-The aim of this stage is to learn to notice what is not us, but is present.
+Honestly, Mind cannot be calmed. It has never lost its peace. Unlike us.</br>
+When we **recognize Mind and abide with it**, this quiet peace gradually fills us.</br>
+We do not hide from life in peace; instead, step by step we learn to bring it into everyday life.</br>
 
 ## Practice
 
-[Observing the breath](/en/practice/breathing/)
+Formal [practice](/en/practice/) becomes part of every day. It is like charging a phone. We watch throughout the day so the charge of the feeling of essential peace does not fall to zero. If we miss it, we calmly put it on the charger.</br>
 
-[First step](/en/theory/step-one/)  
+[First step](/en/theory/step-one/)
+
 [Third step](/en/theory/step-three/)
+
+[The path](/en/theory/journey/)
+
+<details class="quiet-disclosure">
+<summary>Metaphor of tuning a musical instrument</summary></br>
+
+My favourite metaphor for this stage comes from music. Formal practice is like tuning to a tuning fork. Our everyday mind is an instrument that we adjust from time to time. With experience we cease to depend on the tuning fork or tuner: we notice our own sound and do not play on an out-of-tune instrument.
+
+</details>

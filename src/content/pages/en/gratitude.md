@@ -1,41 +1,42 @@
 ---
 lang: en
 title: Gratitude
-description: The teachers and people who shaped my path.
+description: Teachers and people who shaped my path.
 ---
 
 <details class="quiet-disclosure" open>
 <summary>Teachers</summary>
+</br>
 
-Dolgan Zurgadaev and Yongey Mingyur Rinpoche have had the greatest influence on me. Words cannot express how grateful I am to them. Their influence helped shape my confidence in my own abilities and my commitment to caring for everyone.
+**Dolgan Zurgadaev** and **Yongey Mingyur Rinpoche** have had the greatest influence on me. I lack words to express all my gratitude to these people. Under their influence, faith in my abilities and in caring for all beings took shape.
 
-You can get to know Dolgan Zurgadaev through his personal Instagram account — [ZDV](https://www.instagram.com/zdv_yoga/) — or through his [books](https://www.litres.ru/author/dolgan-zurgadaev/)
+You can get to know Dolgan Zurgadaev through his personal Instagram account — [ZDV](https://www.instagram.com/zdv_yoga/) — or [his books](https://www.litres.ru/author/dolgan-zurgadaev/).
 
-You can learn more about Yongey Mingyur Rinpoche through Tergar. I recommend their meditation course [Joy of Living](https://tergar.ru/programs/joy-of-living/), or his books and [film](https://www.ajoyfulmind.com/).
+Yongey Mingyur Rinpoche is available through Tergar. I recommend their meditation course [Joy of Living](https://tergar.ru/programs/joy-of-living/) or their books and [film](https://www.ajoyfulmind.com/).
 
-Geshe Dordje Damdul gave me a thorough, structured foundation in the basics, philosophy, and psychology of Buddhism, which helped shape my overall understanding.
-Learn about the [Nalanda](https://nalanda.news/tibet/2025/nalanda.php) courses here; Geshe La is their principal teacher.
+**Geshe Dordje Damdul** gave me solid, structured knowledge of Buddhist foundations, philosophy, and psychology. Around this, a broader understanding took shape.
+Information about [Nalanda](https://nalanda.news/tibet/2025/nalanda.php) courses, where Geshe La is the principal teacher, is available here.
 
-I would also like to acknowledge the meditation courses in the tradition of S. N. Goenka and the people who organized them in Belarus. That is where my meditation path began and the foundation of my entire practice was laid.
-You can read about them at [dhamma.org](https://by.dhamma.org/ru/)
+I also want to mention courses in the tradition of **S.N. Goenka** and the organizers of those courses in Belarus. This is how my meditation journey began and how the foundation of all my practice was laid.
+Read about them at [dhamma.org](https://by.dhamma.org/ru/).
 
-Among those who have also had a strong influence on me on the Buddhist path are [Chokyi Nyima Rinpoche](https://dharmasun.org/ru) and [Tsoknyi Rinpoche](https://tsoknyirinpoche.org/). Thich Nhat Hanh, too — here is one of his poems, [“True Names”](https://stihi.ru/diary/miillarr/2016-01-17).
+Others who strongly influenced me on the Buddhist path include [Chokyi Nyima Rinpoche](https://dharmasun.org/ru) and [Tsoknyi Rinpoche](https://tsoknyirinpoche.org/). **Thích Nhất Hạnh**; here is one of his poems, [True Names](https://stihi.ru/diary/miillarr/2016-01-17).
 
-And Misha. At one point, he brought fresh air to my practice, which had grown rigid. Thanks to him, I led group meditations for the first time. Here is his [group](https://t.me/living_practice_community) on Telegram.
+And **Misha**. At one time he brought fresh air into my hardened practice. Thanks to Misha, I first led group meditations. His [group](https://t.me/living_practice_community) is on Telegram.
 
-There are several other great teachers, past and present, whom I feel almost awkward writing about. Yet my admiration for them encourages me on the path, and gratitude nourishes faith.
+There are several other great teachers of the present and past whom I am almost embarrassed to write about. Yet admiration for them strongly encourages me on the path, and gratitude nourishes faith.
 
 </details>
 
 <details class="quiet-disclosure">
-<summary>Those close to me and those who inspire me</summary>
+<summary>Close ones and inspirations</summary>
 
-_\*This section became so emotional that I set it aside for now._
+_*This section became so emotional that I have removed it for now._
 
-If we know each other, you have influenced me. If we don't, that doesn't mean you haven't. </br>
-Most of all, I admire those who live vibrantly, with faith in themselves and care for others. </br></br>
-For now, instead of a list, a brief and not-yet-fully-sincere note:
-I simply love everyone.
+If we know each other, you have influenced me. If we do not know each other, that does not yet mean you have not.</br>
+I most admire those who live vividly with faith in themselves and care for others.</br></br>
+For now, instead of a list: brief and not yet fully honest:</br>
+I simply love everyone
 
 <div data-gratitude-video-slot></div>
 

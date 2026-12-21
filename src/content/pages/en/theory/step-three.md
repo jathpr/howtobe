@@ -1,19 +1,26 @@
 ---
 lang: en
-title: Third step
-description: Begin with the simple practice of observing the breath.
+title: Third Step
+description: Begin with a simple breathing-awareness practice.
 ---
 
-## The aim of this stage
+_Spread your wings\*_
 
-Guide the mind
+## The stage's aim — direct Mind
+
+At the second step we learned to feel the peace of Mind. This is an important condition for moving further. If you have succeeded and wish to continue, write to me.
 
 ## Practice
 
-Plant the seed of faith<br />
+Plant a seed of faith<br />
 In the soil of a calm mind<br />
-Nurture it with kindness<br />
-And grow the tree of wisdom
+Tend it with kindness<br />
+Grow the tree of wisdom
 
-[First step](/en/theory/step-one/)  
-[Third step](/en/theory/step-three/)
+[First step](/en/theory/step-one/)
+
+[Second step](/en/theory/step-two/)
+
+[The path](/en/theory/journey/)
+
+_\*Wisdom is being kind. Kindness is being yourself._

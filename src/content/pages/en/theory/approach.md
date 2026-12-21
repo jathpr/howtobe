@@ -1,17 +1,19 @@
 ---
 lang: en
 title: Approach
-description: How actions, perspectives, and practice are connected.
+description: How actions, views, and practice are connected.
 ---
 
-## Life in three words
+## All life in three words
 
-We are all alive. I will call the whole range of what we do **Actions**.
+We all live. I will call the whole complex of our life activity **Actions**.
 
-At the same time, we all rely on our **Perspectives**.
+We all rely on our **Views**.
 
-But when we decide to change our Perspectives, it does not happen at once. That takes **Practice**.
+When we decide to change our Views, this does not happen immediately. It requires **Practice**.
 
 ## Approach
 
-To get somewhere you have never been, do something you have never done. To change our Actions, we need to change our Perspectives. Practice helps us do that.
+To change Actions, change Views. To do this, Views need to be recognized, explored, and formed. Practice includes all these processes.
+
+_To get somewhere you have not been, do something you have not done._

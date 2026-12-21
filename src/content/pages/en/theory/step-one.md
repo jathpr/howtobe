@@ -1,22 +1,30 @@
 ---
 lang: en
-title: First step
-description: Safety and the conditions needed to begin practicing.
+title: First Step
+description: Safety and conditions for beginning practice.
 ---
 
-## The aim of this stage
+_Move beyond your ideas about yourself._
 
-Notice the mind
+## The stage's aim — notice Mind
 
-At this stage, I would not emphasize formal practice. Until we have at least a minimal sense of inner support and relative safety, our actions may be driven by an unspoken wish to get rid of discomfort. Then, instead of getting to know the mind, we will hunt it—wanting either to hide in it or to bring it under control.
+At this stage formal practice is **minimal**. As long as we lack a reliable sense of inner support and relative safety, the motive is joined by a wish to escape discomfort. Then, instead of becoming acquainted with mind, we hunt it.
 
-So the practice at this level is aimed at creating more support and a greater sense of safety. Sleep, nutrition, physical practices, and examining and changing habits and behavior can all help. These approaches can be combined and adapted to the situation; there is no need to limit yourself to just one.
+This level of practice therefore strengthens **inner support and a sense of safety**. Sleep, nutrition, embodied practices, analysis, and changes in habits or behaviour may help. These methods can be combined and adapted to circumstances; there is no need to rely on only one.
 
-Formal practices will lay the foundation for the second stage and serve as an “island of safety”—a time when we do not need to change anything, only to be clearly present.
+[Formal practices](/en/practice/) lay the foundation for the second stage and become an **island of safety**—times when we need not change anything, only clearly be present.
 
-Formal practices are the same as in the [second step](/en/theory/step-two/).
+[Second step](/en/theory/step-two/)
+
+[Third step](/en/theory/step-three/)
 
 [The path](/en/theory/journey/)
 
-[Second step](/en/theory/step-two/)  
-[Third step](/en/theory/step-three/)
+<details class="quiet-disclosure">
+<summary>Possible obstacles</summary></br>
+
+The main obstacle at this stage is a very strong association of ourselves with our ideas: “I am like this” and “I am definitely not like that.”
+
+Grounded in faith in our nature, we begin to know ourselves while allowing that not everything is exactly as we imagine it.
+
+</details>

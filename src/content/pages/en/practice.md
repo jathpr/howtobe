@@ -1,11 +1,12 @@
 ---
 lang: en
 title: Practice
-description: "Practical steps: preparation, observing the breath, and presence."
+description: "Practical steps: preparation, awareness of breathing, and presence."
 ---
 
-Formal practice is what we do to reconnect with ourselves.
+</br>
+Formal practice is what we do to establish a connection with ourselves.
 
-- Before: [preparation](/en/practice/preparations/) and [intention](/en/practice/motivation/).
-- During: [observing the breath](/en/practice/breathing/) and [presence](/en/practice/awareness/).
-- After: [closing the practice](/en/practice/next/).
+- Before: [preparation](/en/practice/preparations/) and [setting an intention](/en/practice/motivation/).
+- Practice: [awareness of breathing](/en/practice/breathing/) and [presence](/en/practice/awareness/).
+- After: [integration](/en/practice/next/).
