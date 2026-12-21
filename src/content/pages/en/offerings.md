@@ -34,7 +34,7 @@ This format is untested. I do not have the relevant qualifications. Yet several 
 <details class="quiet-disclosure">
 <summary>Cost</summary>
 
-A contribution per meeting: **50r / hour** — a stable reference that covers my basic needs.
+A contribution per meeting: **30€ / hour** — a stable reference that covers my basic needs.
 
 If support is needed, or if you are able to support others, write directly.</br>
 What matters most is a sincere wish to engage in practice.

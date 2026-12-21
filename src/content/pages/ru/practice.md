@@ -4,8 +4,9 @@ title: Практика
 description: "Практические шаги: подготовка, наблюдение за дыханием и присутствие."
 ---
 
-Формальная практика — то, что мы делаем, чтобы наладить связь с собой.
+</br>
+Формальная практика — то, что мы делаем для связи с собой.
 
-- Перед практикой: [подготовка](/ru/practice/preparations/) и [намерение](/ru/practice/motivation/).
-- Практика: [наблюдение за дыханием](/ru/practice/breathing/) и [присутствие](/ru/practice/awareness/).
-- После практики: [завершение](/ru/practice/next/).
+- До: [подготовка](/ru/practice/preparations/) и [намерение](/ru/practice/motivation/).
+- Практика: [осознавание дыхания](/ru/practice/breathing/) и [присутствие](/ru/practice/awareness/).
+- После: [завершение](/ru/practice/next/).
