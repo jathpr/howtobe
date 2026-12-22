@@ -22,7 +22,7 @@ Read about them at [dhamma.org](https://by.dhamma.org/ru/).
 
 Others who strongly influenced me on the Buddhist path include [Chokyi Nyima Rinpoche](https://dharmasun.org/ru) and [Tsoknyi Rinpoche](https://tsoknyirinpoche.org/). **Thích Nhất Hạnh**; here is one of his poems, [True Names](https://stihi.ru/diary/miillarr/2016-01-17).
 
-And **Misha**. At one time he brought fresh air into my hardened practice. Thanks to Misha, I first led group meditations. His [group](https://t.me/living_practice_community) is on Telegram.
+And [Mikhail Seleznev](https://metta.land/#teacher), a teacher of Southern Buddhism. At one time he brought fresh air into my rigid practice. Thanks to him, I led group meditations for the first time.
 
 There are several other great teachers of the present and past whom I am almost embarrassed to write about. Yet admiration for them strongly encourages me on the path, and gratitude nourishes faith.
 
