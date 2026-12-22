@@ -39,6 +39,28 @@ const pathForLocale = (language: (typeof locales)[number]) =>
           ? savedTheme
           : (document.documentElement.dataset.defaultTheme ?? "sand");
     </script>
+    <script is:inline>
+      const configureExternalLinks = () => {
+        document
+          .querySelectorAll('a[href^="http://"], a[href^="https://"]')
+          .forEach((link) => {
+            link.target = "_blank";
+            const rel = new Set((link.rel || "").split(/\s+/).filter(Boolean));
+            rel.add("noopener");
+            rel.add("noreferrer");
+            link.rel = [...rel].join(" ");
+          });
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", configureExternalLinks, {
+          once: true,
+        });
+      } else {
+        configureExternalLinks();
+      }
+      document.addEventListener("astro:page-load", configureExternalLinks);
+    </script>
   </head>
   <body>
     {
